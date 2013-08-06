@@ -1,4 +1,3 @@
-# Getting Started
 ### A brief "getting started" tutorial.
 
 **Note:** This tutorial and much of this wiki's documentation makes use of the `automunkiimport` command-line tool rather than another tool, simply `autopkg`. Both tools rely on the same core engine, but `automunkiimport` has several more powerful options and features, some of which are designed for working with a Munki repository.
