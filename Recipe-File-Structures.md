@@ -1,4 +1,3 @@
-# Recipe file structures
 ### The file structure of recipes.
 
 A recipe can be a simple plist, but it can also be a folder, similar to bundles in OS X, a logical unit that can contain multiple variants of the recipe, custom processors, or additional required resources.
