@@ -1,4 +1,3 @@
-# Running multiple recipes
 ### Options for running multiple recipes with automunkiimport
 
 `automunkiimport` has a couple mechanisms for running multiple recipes in a single command invocation.
