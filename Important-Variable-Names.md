@@ -1,7 +1,6 @@
-# Important variable names
 ### Variables that are important to know about if writing recipes.
 
-Most !AutoPkg recipes to date follow roughly this pattern:
+Most AutoPkg recipes to date follow roughly this pattern:
 
 1. Check some URL to determine what to download
 1. Download it if not already cached
