@@ -11,7 +11,7 @@ Most AutoPkg recipes to date follow roughly this pattern:
 The processors used to perform some of these tasks use several common variable names, listed below:
 
 <table>
-  <tr><td><b>Name</b></td><td><b>Description</b></td></tr>
+  <tr><th>Name</th><th>Description</th></tr>
   <tr><td>url</td><td>The URLDownloader processor will use this for the URL to download. Any custom processor that provides a download URL should use this.</td></tr>
   <tr><td>download_changed</td><td>URLDownloader sets this boolean to True if it determines that we do not have a previously-cached file of this download. `automunkiimport` uses this to report any new downloads for a run.</td></tr>
   <tr><td>pathname</td><td>URLDownloader uses this for the location of the downloaded file. You can refer to this for any post-processing steps in the recipe. You can set this as an input variable, otherwise it will be set automatically based on the tail of the URL.</td></tr>
