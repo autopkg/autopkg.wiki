@@ -10,7 +10,7 @@ Ensure you have Git installed on your system. One way to do this is to install t
 
 Now, git clone the repo (or one of its clones):
 
-`git clone https://code.google.com/p/macautopkg`
+`git clone https://github.com/autopkg/autopkg`
 
 If we're using Munki, we must also define the `MUNKI_REPO` preference as the path where the Munki repository is mounted:
 
@@ -22,13 +22,13 @@ If we're using Munki, we must also define the `MUNKI_REPO` preference as the pat
 
 Change to the newly-cloned project directory:
 
-`cd macautopkg`
+`cd autopkg`
 
 In the first example we'll run `automunkiimport` with a full path to a recipe plist. Note the `-v` verbosity flag, which will print out some useful progress information:
 
     Code/automunkiimport -v Recipes/GoogleChrome/GoogleChrome.plist
     
-    Processing /Users/timothy/git/macautopkg/Recipes/GoogleChrome/GoogleChrome.plist...
+    Processing /Users/timothy/git/autopkg/Recipes/GoogleChrome/GoogleChrome.plist...
     URLDownloader
     URLDownloader: Storing new Last-Modified header: Tue, 21 May 2013 16:00:00 GMT
     URLDownloader: Storing new ETag header: "38699"
@@ -63,7 +63,7 @@ Now, run the same command again:
 
     Code/automunkiimport -v Recipes/GoogleChrome/GoogleChrome.plist
     
-    Processing /Users/timothy/git/macautopkg/Recipes/GoogleChrome/GoogleChrome.plist...
+    Processing /Users/timothy/git/autopkg/Recipes/GoogleChrome/GoogleChrome.plist...
     URLDownloader
     URLDownloader: Item at URL is unchanged.
     URLDownloader: Using existing /Users/timothy/Library/AutoPkg/Cache/com.googlecode.autopkg.munki.google-chrome/downloads/GoogleChrome.dmg
