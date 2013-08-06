@@ -10,7 +10,7 @@ Unix pipes.
 
 To install AutoPkg, unpack the distribution and run
 
-    `sudo ./install.sh`
+`sudo ./install.sh`
 
 This will set up a packaging server and a launchd job so regular users can create packages.
 
@@ -22,8 +22,7 @@ Set MUNKI_REPO in ~/Library/Preferences/com.googlecode.autopkg.plist if you want
 
 # Usage
 
-    `/Library/AutoPkg/autopkg recipe.plist`
-
+`/Library/AutoPkg/autopkg recipe.plist`
 
 # Sample Recipes
 
