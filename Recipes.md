@@ -138,36 +138,34 @@ There currently is no command-line option to print out supported input/output va
 
 This processor's task is to provide a URL for a Mozilla product. From the `MozillaURLPRovider.py` source file:
 
-{{{
-class MozillaURLProvider(Processor):
-    description = "Provides URL to the latest Firefox release."
-    input_variables = {
-        "product_name": {
-            "required": True,
-            "description": 
-                "Product to fetch URL for. One of 'firefox', 'thunderbird'.",
-        },
-        "release": {
-            "required": False,
-            "description": ("Which release to download. Examples: 'latest', "
-                "'latest-10.0esr', 'latest-esr', 'latest-beta'."),
-        },
-        "locale": {
-            "required": False,
-            "description": 
-                    "Which localization to download, default is 'en_US'.",
-        },
-        "base_url": {
-            "required": False,
-            "description": "Default is '%s." % MOZ_BASE_URL,
-        },
-    }
-    output_variables = {
-        "url": {
-            "description": "URL to the latest Mozilla product release.",
-        },
-    }
- }}}
+    class MozillaURLProvider(Processor):
+        description = "Provides URL to the latest Firefox release."
+        input_variables = {
+            "product_name": {
+                "required": True,
+                "description": 
+                    "Product to fetch URL for. One of 'firefox', 'thunderbird'.",
+            },
+            "release": {
+                "required": False,
+                "description": ("Which release to download. Examples: 'latest', "
+                    "'latest-10.0esr', 'latest-esr', 'latest-beta'."),
+            },
+            "locale": {
+                "required": False,
+                "description": 
+                        "Which localization to download, default is 'en_US'.",
+            },
+            "base_url": {
+                "required": False,
+                "description": "Default is '%s." % MOZ_BASE_URL,
+            },
+        }
+        output_variables = {
+            "url": {
+                "description": "URL to the latest Mozilla product release.",
+            },
+        }
 
 Here, `product_name` is the only input variable that's required, and the rest are optional. `url` is the variable that's expected to be set by a processor that provides a download URL, which the `URLDownloader` processor will look to use by default.
 
