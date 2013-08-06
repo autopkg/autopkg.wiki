@@ -1,4 +1,3 @@
-# Recipe Overrides
 ### Overrides and how they work.
 
 ## Introduction
