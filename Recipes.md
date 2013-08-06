@@ -1,4 +1,3 @@
-# Recipes
 ### Details of the recipe format.
 
 ## Overview
@@ -10,7 +9,7 @@ A recipe is an XML plist that contains several sections describing a sequence of
 It should have three sections:
 
 <table>
-  <tr><td>**Key**</td><td>**Type**</td><td>**Description**</td></tr>
+  <tr><th>Key</th><th>Type</th><th>Description</th></tr>
   <tr><td>Description</td><td>String</td><td>A helpful description of what the recipe does, and any application-specific values the admin may with to override.</td></tr>
 </table>
 || Input || Array of anything || A set of variables that the admin can override without needing to directly modify any parameters or logic of the recipe itself. || 
@@ -20,7 +19,7 @@ It should have three sections:
 
 The recipe processing chain maintains an "environment" of variables and their values, which can be thought of similar to shell environment variables, and which are present for the duration of that recipe's execution. Certain variables are present before the processing starts, for example all values in the `Input` section, and application preferences read from AutoPkg's defaults domain.
 
-Each processor has read/write access to the entire environment, and may require certain input variables to perform its task. Often it will set at least one output variable on completion, and these are saved back to the environment and made available to the next processor in the chain. A list of conventional `Input` variables is available on the [[Input Variables|Input Variables]] page.
+Each processor has read/write access to the entire environment, and may require certain input variables to perform its task. Often it will set at least one output variable on completion, and these are saved back to the environment and made available to the next processor in the chain. A list of conventional `Input` variables is available on the [Input Variables](Input-Variables) page.
 
 ### String substitution
 
