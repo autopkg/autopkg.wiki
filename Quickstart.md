@@ -1,4 +1,3 @@
-# AutoPkg preview: Quickstart
 ### Quickstart instructions for the AutoPkg preview release
 
 AutoPkg is a system for automatically preparing software for distribution to
@@ -42,6 +41,7 @@ A few recipes are included for your experimentation. The Munki directory contain
    Downloads the latest TextMate binary and adds it to your munki repository.
 - VLC.plist
    Downloads the latest VLC binary and adds it to your munki repository.
+
 ### Pkg
 
 - AdobeFlashPlayer.plist
