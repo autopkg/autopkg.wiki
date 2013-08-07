@@ -5,7 +5,6 @@ managed clients. Recipes allow you to specify a series of simple actions which
 combined together can perform complex tasks, similar to Automator workflows or
 Unix pipes.
 
-
 # Installation
 
 To install AutoPkg, unpack the distribution and run
@@ -25,29 +24,20 @@ Set MUNKI_REPO in ~/Library/Preferences/com.googlecode.autopkg.plist if you want
 # Usage
 
 `/Library/AutoPkg/autopkg /path/to/recipe.plist`
+`/Library/AutoPkg/automunkiimport [/path/to/recipe.plist|recipe_name]`
 
-# Sample Recipes
+# Getting Recipes
 
-A few recipes are included for your experimentation. The Munki directory contains recipes that import apps into a Munki repository. The Pkg directory contains recipes that create installer packages.
+No recipes are included with the base autopkg tools.
 
-### Munki
+There are many useful recipes at (http://github.com/autopkg/recipes).
 
-- Adium.plist.
-   Downloads the latest Adium binary and adds it to your munki repository.
-- Firefox_SV.plist
-   Downloads the latest sv_SE Firefox and adds it to your munki repository.
-- Spotify.plist
-   Downloads the latest Spotify binary and adds it to your munki repository.
-- TextMate.plist
-   Downloads the latest TextMate binary and adds it to your munki repository.
-- VLC.plist
-   Downloads the latest VLC binary and adds it to your munki repository.
+Current recommendation (using Git):
 
-### Pkg
+    mkdir ~/Library/AutoPkg
+    cd ~/Library/AutoPkg
+    git clone http://github.com/autopkg/recipes Recipes
 
-- AdobeFlashPlayer.plist
-   Downloads the latest Flash Player plugin, unpacks it and extracts the lzma'd plugin by patching the postinstall binary, and creates a vanilla installer pkg.
-- Firefox_SV.plist/Firefox_EN.plist
-   Downloads the latest Firefox and creates an installer package.
-- VLC.plist
-   Downloads the latest VLC binary and creates an installer package.
+This clones the recipes repo into ~/Library/AutoPkg/Recipes, where automunkiimport will find them automatically.
+
+If you don't want to use Git, download the zip file at (https://github.com/autopkg/recipes/archive/master.zip) expand it, and move or copy the contents into ~/Library/AutoPkg/Recipes.
