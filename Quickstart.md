@@ -17,7 +17,9 @@ This will set up a packaging server and a launchd job so regular users can creat
 
 # Configuration
 
-Set MUNKI_REPO in ~/Library/Preferences/com.googlecode.autopkg.plist if you want recipes to populate your munki repository. Has to be XML format for now as it's read with plistlib, and there's a sample file under Test/com.googlecode.autopkg.plist.
+Set MUNKI_REPO in ~/Library/Preferences/com.googlecode.autopkg.plist if you want recipes to populate your munki repository. 
+
+`defaults write com.googlecode.autopkg.plist MUNKI_REPO /path/to/your/munki/repo`
 
 
 # Usage
