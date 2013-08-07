@@ -24,7 +24,7 @@ Set MUNKI_REPO in ~/Library/Preferences/com.googlecode.autopkg.plist if you want
 
 # Usage
 
-`/Library/AutoPkg/autopkg recipe.plist`
+`/Library/AutoPkg/autopkg /path/to/recipe.plist`
 
 # Sample Recipes
 
