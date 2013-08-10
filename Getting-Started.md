@@ -1,6 +1,6 @@
 ### A brief "getting started" tutorial.
 
-**Note:** This tutorial and much of this wiki's documentation makes use of the `automunkiimport` command-line tool rather than another tool, simply `autopkg`. Both tools rely on the same core engine, but `automunkiimport` has several more powerful options and features, some of which are designed for working with a Munki repository.
+**Note:** This tutorial and much of this wiki's documentation makes use of the `automunkiimport` command-line tool. This will likely be soon merged back into a core tool which would replace the need for `automunkiimport`.
 
 This short tutorial assumes you have a working Munki repo configured that you can mount from your admin machine. Munki isn't strictly required to use !AutoPkg - for example, it can simply build packages - but Munki is so far the only supported system that can be "imported into."
 
