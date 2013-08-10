@@ -12,13 +12,20 @@ Now, git clone the repo (or one of its clones):
 
 `git clone https://github.com/autopkg/autopkg`
 
+Let's also clone a set of recipes into the default recipes directory:
+
+    mkdir -p ~/Library/AutoPkg/Recipes
+    git clone https://github.com/autopkg/recipes ~/Library/AutoPkg/Recipes
+
+*note:* There will soon be a simplified method for adding additional recipes and managing their search order, but this will suffice for this guide.
+
 If we're using Munki, we must also define the `MUNKI_REPO` preference as the path where the Munki repository is mounted:
 
-`defaults write com.googlecode.autopkg MUNKI_REPO /path/to/munki_repo`
+`defaults write com.github.autopkg MUNKI_REPO /path/to/munki_repo`
 
 ## First run
 
-**Note:** The directory structure of the recipes is currently in flux. If there is still a `Recipes/Munki` folder, that path should be instead used for this guide and for other Munki recipes until the structure is unified. More details on supported recipe structures [[Recipe File Structures|here]].
+**Note:** The directory structure of the recipes is currently in flux. [[Recipe File Structures|here]].
 
 Change to the newly-cloned project directory:
 
@@ -26,20 +33,20 @@ Change to the newly-cloned project directory:
 
 In the first example we'll run `automunkiimport` with a full path to a recipe plist. Note the `-v` verbosity flag, which will print out some useful progress information:
 
-    Code/automunkiimport -v Recipes/GoogleChrome/GoogleChrome.plist
+    Code/automunkiimport -v ~/Library/AutoPkg/Recipes/GoogleChrome/GoogleChrome.plist
     
-    Processing /Users/timothy/git/autopkg/Recipes/GoogleChrome/GoogleChrome.plist...
+    Processing /Users/timothy/Library/AutoPkg/Recipes/GoogleChrome/GoogleChrome.plist...
     URLDownloader
     URLDownloader: Storing new Last-Modified header: Tue, 21 May 2013 16:00:00 GMT
     URLDownloader: Storing new ETag header: "38699"
-    URLDownloader: Downloaded /Users/timothy/Library/AutoPkg/Cache/com.googlecode.autopkg.munki.google-chrome/downloads/GoogleChrome.dmg
+    URLDownloader: Downloaded /Users/timothy/Library/AutoPkg/Cache/com.github.autopkg.munki.google-chrome/downloads/GoogleChrome.dmg
     EndOfCheckPhase
     MunkiImporter
     MunkiImporter: Copied pkginfo to /Users/timothy/Sites/pkgsinfo/apps/GoogleChrome-27.0.1453.93.plist
     MunkiImporter: Copied pkg to /Users/timothy/Sites/pkgs/apps/GoogleChrome-27.0.1453.93__1.dmg
     
     The following new items were downloaded:
-        /Users/timothy/Library/AutoPkg/Cache/com.googlecode.autopkg.munki.google-chrome/downloads/GoogleChrome.dmg
+        /Users/timothy/Library/AutoPkg/Cache/com.github.autopkg.munki.google-chrome/downloads/GoogleChrome.dmg
     
     The following new items were imported:
         Name                     Version          Catalogs                         Pkginfo Path
@@ -61,12 +68,12 @@ The verbosity level can be increased to expose more internal data.
 
 Now, run the same command again:
 
-    Code/automunkiimport -v Recipes/GoogleChrome/GoogleChrome.plist
+    Code/automunkiimport -v ~/Library/AutoPkg/Recipes/GoogleChrome/GoogleChrome.plist
     
-    Processing /Users/timothy/git/autopkg/Recipes/GoogleChrome/GoogleChrome.plist...
+    Processing /Users/timothy/Library/AutoPkg/Recipes/GoogleChrome/GoogleChrome.plist...
     URLDownloader
     URLDownloader: Item at URL is unchanged.
-    URLDownloader: Using existing /Users/timothy/Library/AutoPkg/Cache/com.googlecode.autopkg.munki.google-chrome/downloads/GoogleChrome.dmg
+    URLDownloader: Using existing /Users/timothy/Library/AutoPkg/Cache/com.github.autopkg.munki.google-chrome/downloads/GoogleChrome.dmg
     EndOfCheckPhase
     MunkiImporter
     MunkiImporter: Item GoogleChrome.dmg already exists in the munki repo as pkgs/apps/GoogleChrome-27.0.1453.93__1.dmg.
