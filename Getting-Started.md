@@ -2,7 +2,7 @@
 
 **Note:** This tutorial and much of this wiki's documentation makes use of the `automunkiimport` command-line tool. This will likely be soon merged back into a core tool which would replace the need for `automunkiimport`.
 
-This short tutorial assumes you have a working Munki repo configured that you can mount from your admin machine. Munki isn't strictly required to use !AutoPkg - for example, it can simply build packages - but Munki is so far the only supported system that can be "imported into."
+This short tutorial assumes you have a working Munki repo configured that you can mount from your admin machine. Munki isn't strictly required to use AutoPkg - for example, it can simply build packages - but Munki is so far the only supported system that can be "imported into."
 
 ## Installation and configuration
 
@@ -82,7 +82,7 @@ Now, run the same command again:
 
 Both the `URLDownloader` and `MunkiImporter` processors contain internal logic to be able to determine whether their task has already been completed, and that they don't need to re-download or re-import the items. To verify that this is the case, try the following:
 
-1. Delete the newly-imported !GoogleChrome pkginfo plist (and if you'd like, the dmg), run makecatalogs, and re-run the above command. It should verify that cached item is unchanged, but that it is missing from the Munki repo, and import it.
+1. Delete the newly-imported GoogleChrome pkginfo plist (and if you'd like, the dmg), run makecatalogs, and re-run the above command. It should verify that cached item is unchanged, but that it is missing from the Munki repo, and import it.
 1. Delete the cached item found in the `~/Library/AutoPkg/Cache` directory, and re-run the command. It should re-cache the file, and as long as the version in the Munki repo maches, it should not re-import.
 1. Repeat 2., but give the `--check` option to `automunkiimport`. This will cause it to re-cache the file and report the download, but not proceed past the `EndOfCheckPhase` processor.
 
