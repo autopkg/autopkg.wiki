@@ -25,7 +25,7 @@ If we're using Munki, we must also define the `MUNKI_REPO` preference as the pat
 
 ## First run
 
-**Note:** The directory structure of the recipes is currently in flux. [[Recipe File Structures|here]].
+**Note:** The directory structure of the recipes is currently in flux. See more info on [Recipe File Structures](Recipe-File-Structures).
 
 Change to the newly-cloned project directory:
 
