@@ -9,7 +9,7 @@ Unix pipes.
 
 To install AutoPkg, unpack the distribution, cd into its root and run
 
-`sudo .Scripts/install.sh`
+`sudo ./Scripts/install.sh`
 
 This will set up a packaging server and a launchd job so regular users can create packages.
 
