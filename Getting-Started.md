@@ -147,7 +147,7 @@ While you can provide a full path to a recipe to run it, you can also just use t
         GoogleChrome             29.0.1547.57     production                       apps/GoogleChrome-29.0.1547.57.plist
  
 This recipe does a few things differently from the GoogleChrome.pkg recipe.
-Since Munki doesn't need Chrome to be repackaged, this recipe simply downloads the latest disk image and imports it into Munki. It does not, however, run `makecatalogs` (which, if you managed a Munki repo, you know is a very important step!) For now, we'll do that manually:
+Since Munki doesn't need Chrome to be repackaged, this recipe simply downloads the latest disk image and imports it into Munki. It does not, however, run `makecatalogs` (which, if you manage a Munki repo, you know is a very important step!) For now, we'll do that manually:
 
    /usr/local/munki/makecatalogs
 
