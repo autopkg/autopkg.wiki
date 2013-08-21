@@ -1,6 +1,6 @@
-### A brief "getting started" tutorial.
+### A brief "getting started" tutorial
 
-Some parts of this short tutorial assume you have a working Munki repo configured that you can mount from your admin machine. Munki isn't strictly required to use AutoPkg - for example, it can simply build packages - but Munki is so far the only supported system that can be "imported into."
+Some parts of this short tutorial assume you have a working Munki repo configured that you can mount from your admin machine. Munki isn't strictly required to use AutoPkg - for example, it can simply build packages - but Munki is so far the only supported system that can be "imported into." If you aren't using Munki, you can still use AutoPkg to find the latest updates, download them, and repackage them (if needed) for deployment -- you would then need to manually import them into whatever software distribution system you are using.
 
 ## Installation and configuration
 
@@ -78,9 +78,9 @@ You can get info on a specific recipe:
         IDENTIFIER = "com.github.autopkg.pkg.googlechrome";
         NAME = GoogleChrome;
 
-### Running a recipe
+## Running a recipe
 
-In the first example we'll run `autopkg` with a full path to a recipe. Note the `-v` verbosity flag, which will print out some useful progress information:
+In our first example we'll run `autopkg` with a full path to a recipe. Note the `-v` verbosity flag, which will print out some useful progress information:
 
     % Code/autopkg run -v ~/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe
     Processing /Users/gneagle/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe...
@@ -111,7 +111,7 @@ In the first example we'll run `autopkg` with a full path to a recipe. Note the 
     The following packages were built:
         /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/GoogleChrome-29.0.1547.57.pkg
 
-Each line of status above is prefixed with a "processor", which are a list of tasks to perform in the recipe. The Google Chrome recipe is a short and simple one:
+Each line of status above is prefixed with a "processor", which are a list of tasks to perform in the recipe. The GoogleChrome.pkg recipe is fairly simple:
 
 1. `URLDownloader` downloads a file at a given URL, and also records available header information given by the web server.
 1. `EndOfCheckPhase` is used only to mark the place in the recipe that constitutes a "check" without doing any further processing. This is used when the `--check` option is given to `autopkg`.
@@ -124,7 +124,7 @@ The verbosity level can be increased to expose more internal data.
 
 ### Running a recipe by name
 
-While you can provide a full path to a recipe to run it, you can also just use the recipe name that appears in the output of `autopkg list-recipes`. This time, let's run a Munki recipe.
+While you can provide a full path to a recipe to run it, you can also just use the recipe name that appears in the output of `autopkg list-recipes`, which is a more convenient way to specify a recipe to run. This time, let's run a Munki recipe.
 
     % Code/autopkg run -v GoogleChrome.munki
     Processing GoogleChrome.munki...
@@ -147,13 +147,13 @@ While you can provide a full path to a recipe to run it, you can also just use t
         GoogleChrome             29.0.1547.57     production                       apps/GoogleChrome-29.0.1547.57.plist
  
 This recipe does a few things differently from the GoogleChrome.pkg recipe.
-Since Munki doesn't need Chrome to be repackaged, this recipe simply downloads the latest disk image and imports it into Munki. It does not, however, run makecatalogs (which, if you managed a Munki repo, you know is a very important step!) For now, we'll do that manually:
+Since Munki doesn't need Chrome to be repackaged, this recipe simply downloads the latest disk image and imports it into Munki. It does not, however, run `makecatalogs` (which, if you managed a Munki repo, you know is a very important step!) For now, we'll do that manually:
 
    /usr/local/munki/makecatalogs
 
 Later we'll see how we can automate this step as well.
 
-### Repeated runs and idempotence
+## Repeated runs and idempotence
 
 Now, run the same command again:
 
@@ -181,7 +181,7 @@ Both the `URLDownloader` and `MunkiImporter` processors contain internal logic t
 
 `autopkg -k force_munkiimport=yes Recipe`
 
-### Running multiple recipes
+## Running multiple recipes
 
 autopkg can run more than one recipe in a given session. 
 
