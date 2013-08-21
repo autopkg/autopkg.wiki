@@ -16,4 +16,4 @@ Often these tasks follow similar patterns for each individual application, and w
 
 A goal of AutoPkg is to be able to define these steps in a "Recipe", which can be defined in an understood (plist-based) format, run automatically instead of by hand, and shared with others.
 
-Next: [Getting Started](getting-started)
+Next: [Getting Started](wiki/Getting-Started)
