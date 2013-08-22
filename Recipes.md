@@ -28,9 +28,9 @@ Any text enclosed in percent-signs (ie. `%RELEASE%`) will be substituted with th
 - a specific version number to fetch for an application's own "update feed info" provider
 - certain values substituted directly into URLs (for example, an application with multiple sparkle feeds for beta and normal releases: `http://some.app/sparkle/%RELEASE%/feed.xml`
 
-## Example: Firefox
+## Example: Firefox.munki
 
-Here's the recipe plist for the Firefox recipe:
+Here's the recipe plist for the Firefox.munki recipe:
 
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
