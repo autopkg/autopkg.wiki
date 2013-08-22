@@ -1,4 +1,4 @@
-### Overrides and how they work.
+#### Overrides and how they work
 
 ## Introduction
 
