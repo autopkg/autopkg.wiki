@@ -1,4 +1,4 @@
-### Input variables and conventions used.
+#### Input variables and conventions used
 
 This is a list of keys and values given in the `Input` section of a recipe, which support being [overridden](Recipe-Overrides) by the admin. They are often strings, but aren't limited to any particular type. Note that only string types can be substituted using `%` signs (see [more on string substitution](Recipes#String_substitution)).
 
