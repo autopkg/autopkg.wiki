@@ -1,4 +1,4 @@
-### A brief "getting started" tutorial
+#### A brief "getting started" tutorial
 
 Some parts of this short tutorial assume you have a working Munki repo configured that you can mount from your admin machine. Munki isn't strictly required to use AutoPkg - for example, it can simply build packages - but Munki is so far the only supported system that can be "imported into." If you aren't using Munki, you can still use AutoPkg to find the latest updates, download them, and repackage them (if needed) for deployment -- you would then need to manually import them into whatever software distribution system you are using.
 
