@@ -10,7 +10,7 @@ It should have three sections:
 
 <table>
   <tr><th>Key</th><th>Type</th><th>Description</th></tr>
-  <tr><td>Description</td><td>String</td><td>A helpful description of what the recipe does, and any application-specific values the admin may with to override.</td></tr>
+  <tr><td>Description</td><td>String</td><td>A helpful description of what the recipe does, and any application-specific values the admin may wish to override.</td></tr>
 <tr><td>Input</td><td>Array of anything</td><td>A set of variables that the admin can override without needing to directly modify any parameters or logic of the recipe itself.</td></tr>
 <tr><td>Process</td><td>Array of dicts</td><td>A sequence of processors used to perform the recipe, along with their parameters.</td></tr>
 </table>
