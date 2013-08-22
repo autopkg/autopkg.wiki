@@ -18,7 +18,7 @@ A goal of AutoPkg is to be able to define these steps in a "Recipe", which can b
 
 ###Table of Contents
 
-* [Introduction](Introduction)
+* [Introduction](Home)
 * [Getting Started](Getting Started)
   * [Quickstart](Quickstart)
 * AutoPkg Reference
