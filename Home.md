@@ -1,6 +1,6 @@
 ###Table of Contents
 
-* [Introduction](#introduction)
+* [Introduction](wiki/Home#Introduction)
 * [Getting Started](wiki/Getting-Started)
   * [Quickstart](wiki/Quickstart)
 * AutoPkg Reference
