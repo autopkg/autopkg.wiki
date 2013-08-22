@@ -8,9 +8,9 @@ For example, if the recipe is Firefox, perhaps you want to fetch a different lan
 
 ## Getting info
 
-Run `automunkiimport --info [name](recipe)` to print out some useful info about the recipe:
+Run `autopkg info [name](recipe)` to print out some useful info about the recipe:
 
-    automunkiimport --info "Firefox"
+    autopkg info Firefox.munki
     
     Description:         Downloads Firefox disk image and imports into Munki.
                          This variation downloads the en_US localization of the Release Channel ("latest") version. You can customize this
@@ -31,7 +31,7 @@ Run `automunkiimport --info [name](recipe)` to print out some useful info about 
     Munki import recipe: True
     Has check phase:     True
     Builds package:      False
-    Recipe file path:    /Users/tsutton/git/macautopkg/Recipes/Munki/Firefox/Firefox.plist
+    Recipe file path:    /Users/tsutton/git/macautopkg/Recipes/Munki/Firefox/Firefox.munki.recipe
     Input values: 
         'FIREFOX_BUILD': 'latest',
         'IDENTIFIER': 'com.googlecode.autopkg.munki.firefox',
@@ -51,19 +51,19 @@ Besides info about what the recipe knows how to do, we get a list of its Input v
 
 We can override these (multiple times) at the command line using the `--key` option:
 
-    automunkiimport \
+    autopkg run \
       --key MUNKI_REPO_SUBDIR=some/custom/location \
       --key RELEASE=latest-10.0esr \
-      Firefox
+      Firefox.munki
 
 
 ## Override file
 
-More likely you'd want to store your local changes in a file so that you only need to specify the recipe, and it will automatically use your set of defined Input variables. Use the `--make-override` to generate a template override file, which will be saved to the currently-configured override search location:
+More likely you'd want to store your local changes in a file so that you only need to specify the recipe, and it will automatically use your set of defined Input variables. Use the `make-override` verb to generate a template override file, which will be saved to the currently-configured override search location:
 
-    automunkiimport --make-override Firefox
+    autopkg make-override Firefox.munki
     
-    Override file saved to /Users/tsutton/Library/AutoPkg/RecipeOverrides/Firefox.plist.
+    Override file saved to /Users/tsutton/Library/AutoPkg/RecipeOverrides/Firefox.munki.recipe.
 
 Let's examine its contents:
 
@@ -101,8 +101,8 @@ Let's examine its contents:
     	</dict>
     	<key>Recipe</key>
     	<dict>
-    		<key>kind</key>
-    		<string>munki</string>
+    		<key>identifier</key>
+                <string>com.github.autopkg.munki.firefox-rc-en_US</string>
     		<key>name</key>
     		<string>Firefox</string>
     	</dict>
@@ -113,6 +113,6 @@ The `Input` key is a complete copy of that of the source recipe's. You may modif
 
 You may also wish to remove keys altogether. For example, for recipes with a stable, known download URL, this URL may be present as an Input variable so that it is easily customizable. All URLs will eventually break and need to be fixed, however, and you may wish to leave it out of your override file entirely if you expect it to be fixed quickly by the recipe maintainer.
 
-The `Recipe` key is metadata to help `automunkiimport` locate the recipe for which this is an override. `name` causes it to search using the same [[Recipe Search Order|recipe search order rules]] used, and `kind` means it will first attempt to locate `_munki.plist` variants for recipes using the [[Recipe File Structures|bundle format]].
+The `Recipe` key is metadata to help `autopkg` locate the recipe for which this is an override. If "identifier" is present, `autopkg` will search all know recipes for one with that identifier; otherwise it will use `name` to search using the same [[Recipe Search Order|recipe search order rules]] used.
 
 Note that any overrides given at the command line will always take precedence over those present in an override file.
