@@ -5,7 +5,7 @@ managed clients. Recipes allow you to specify a series of simple actions which
 combined together can perform complex tasks, similar to Automator workflows or
 Unix pipes.
 
-# Installation
+### Installation
 
 To install AutoPkg, unpack the distribution, cd into its root and run
 
@@ -14,18 +14,18 @@ To install AutoPkg, unpack the distribution, cd into its root and run
 This will set up a packaging server and a launchd job so regular users can create packages.
 
 
-# Configuration
+### Configuration
 
 Set MUNKI_REPO in ~/Library/Preferences/com.googlecode.autopkg.plist if you want recipes to populate your munki repository. 
 
 `defaults write com.github.autopkg.plist MUNKI_REPO /path/to/your/munki/repo`
 
 
-# Usage
+### Usage
 
 `/Library/AutoPkg/autopkg run [/path/to/recipe.plist|recipe_name]`
 
-# Getting Recipes
+### Getting Recipes
 
 No recipes are included with the base autopkg tools.
 
