@@ -175,7 +175,7 @@ This processor downloads a url to the recipe's cache folder and also saves some 
 
 ### EndOfCheckPhase
 
-This is a dummy processor that is used only by `automunkiimport` for the purposes of stopping the recipe processing if the `--check` option was given. This is to allow `automunkiimport` to be run on a schedule and have it not do a full processing run every time, if it deems it not necessary. The assumption here is that if we've cached it, we've already processed the rest of the recipe, which is typically any final post-processing steps and importing it into a repository.
+This is a dummy processor that is used only by `autopkg` for the purposes of stopping the recipe processing if the `--check` option was given. This is to allow `autopkg` to be run on a schedule and have it not do a full processing run every time, if it deems it not necessary. The assumption here is that if we've cached it, we've already processed the rest of the recipe, which is typically any final post-processing steps and importing it into a repository.
 
 ### MunkiImporter
 
