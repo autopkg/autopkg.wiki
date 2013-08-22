@@ -1,4 +1,4 @@
-### Quickstart instructions for the AutoPkg preview release
+#### Quickstart instructions for the AutoPkg preview release
 
 AutoPkg is a system for automatically preparing software for distribution to
 managed clients. Recipes allow you to specify a series of simple actions which
