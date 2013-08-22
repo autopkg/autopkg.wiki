@@ -1,21 +1,22 @@
 ### Options for running multiple recipes with automunkiimport
 
-`automunkiimport` has a couple mechanisms for running multiple recipes in a single command invocation.
+`autopkg` has a couple mechanisms for running multiple recipes in a single command invocation.
 
 Multiple recipe names can be given as separate arguments:
 
-`automunkiimport Firefox TextWrangler VLC`
+`autopkg run Firefox.munki TextWrangler.munki VLC.munki`
 
-And it can also take a `--list` option pointing to a plain text file, with one recipe name per line. Lines in the text file beginning with a `#` will be treated as comments and ignored.
+And it can also take a `--recipe-list` option pointing to a plain text file, with one recipe name per line. Lines in the text file beginning with a `#` will be treated as comments and ignored.
 
-`automunkiimport --recipe-list /path/to/recipe_list.txt`
+`autopkg run --recipe-list /path/to/recipe_list.txt`
 
 In both cases, all downloads and imports will be performed in one operation and the summary will include all recipes:
 
-    automunkiimport Firefox TextWrangler VLC
-    Processing Firefox...
-    Processing TextWrangler...
-    Processing VLC...
+    autopkg run Firefox.munki TextWrangler.munki VLC.munki
+    Processing Firefox.munki...
+    Processing TextWrangler.munki...
+    Processing VLC.munki...
+
     
     The following new items were downloaded:
         /Users/timothy/Library/AutoPkg/Cache/com.googlecode.autopkg.munki.firefox/downloads/Firefox_ESR_EN.dmg
@@ -29,6 +30,6 @@ In both cases, all downloads and imports will be performed in one operation and 
         TextWrangler             4.5.1            ['testing']                      apps/TextWrangler/TextWrangler-4.5.1.plist
         VLC                      2.0.6            ['testing']                      apps/VLC/VLC-2.0.6.plist
 
-You can also use the `--list-recipes` option to output a list of all recipes that were found:
+You can also use the `list-recipes` verb to output a list of all recipes that were found:
 
-`automunkiimport --list-recipes > /path/to/list_of_all_recipes.txt`
+`autopkg list-recipes > /path/to/list_of_all_recipes.txt`
