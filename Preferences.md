@@ -1,4 +1,4 @@
-### Preferences supported by autopkg.
+#### Preferences supported by autopkg
 
 The following preferences can be set to customize behavior of autopkg. All use the domain `com.github.autopkg`, so to set, for example, the cache directory to an alternate location:
 
