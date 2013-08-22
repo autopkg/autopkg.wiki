@@ -1,6 +1,6 @@
-### Preferences supported by autopkg/automunkiimport tools.
+### Preferences supported by autopkg.
 
-The following preferences can be set to customize behavior of autopkg and automunkiimport. All use the domain `com.github.autopkg`, so to set, for example, the cache directory to an alternate location:
+The following preferences can be set to customize behavior of autopkg. All use the domain `com.github.autopkg`, so to set, for example, the cache directory to an alternate location:
 
 `defaults write com.github.autopkg CACHE_DIR /path/to/cache/dir`
 
