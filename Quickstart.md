@@ -23,8 +23,7 @@ Set MUNKI_REPO in ~/Library/Preferences/com.googlecode.autopkg.plist if you want
 
 # Usage
 
-`/Library/AutoPkg/autopkg /path/to/recipe.plist`
-`/Library/AutoPkg/automunkiimport [/path/to/recipe.plist|recipe_name]`
+`/Library/AutoPkg/autopkg run [/path/to/recipe.plist|recipe_name]`
 
 # Getting Recipes
 
@@ -32,12 +31,8 @@ No recipes are included with the base autopkg tools.
 
 There are many useful recipes at (http://github.com/autopkg/recipes).
 
-Current recommendation (using Git):
+You can grab a copy of these recipes to use like so:
 
-    mkdir ~/Library/AutoPkg
-    cd ~/Library/AutoPkg
-    git clone http://github.com/autopkg/recipes Recipes
+`/Library/AutoPkg/autopkg repo-add http://github.com/autopkg/recipes.git`
 
-This clones the recipes repo into ~/Library/AutoPkg/Recipes, where automunkiimport will find them automatically.
-
-If you don't want to use Git, download the zip file at (https://github.com/autopkg/recipes/archive/master.zip) expand it, and move or copy the contents into ~/Library/AutoPkg/Recipes.
+Consider reading the [Getting Started](wiki/Getting-Started) page next!
