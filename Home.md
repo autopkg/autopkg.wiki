@@ -16,4 +16,18 @@ Often these tasks follow similar patterns for each individual application, and w
 
 A goal of AutoPkg is to be able to define these steps in a "Recipe", which can be defined in an understood (plist-based) format, run automatically instead of by hand, and shared with others.
 
-Next: [Getting Started](wiki/Getting-Started)
+Table of Contents
+
+* [Introduction](Introduction)
+* [Getting Started](Getting Started)
+  * [Quickstart](Quickstart)
+* AutoPkg Reference
+  * [Preferences](Preferences)
+  * Recipes
+      * [Recipe format](Recipe format)
+      * [Input Variables](Input Variables)
+      * [Important Variable Names](Important Variable Names)
+      * [Recipe Search Order](Recipe Search Order)
+      * [Recipe Naming Conventions](Recipe Naming Conventions)
+      * [Recipe Overrides](Recipe Overrides)
+  * [Running Multiple Recipes](Running Multiple Recipes)
