@@ -1,5 +1,3 @@
-### The file structure of recipes.
-
 A recipe can be a simple plist, but it can also be a folder, similar to bundles in OS X, a logical unit that can contain multiple variants of the recipe, custom processors, or additional required resources.
 
 Going through each search directory in order, `autopkg` will look for files ending in ".recipe" starting from the root of the directory, and return the first one it finds.
@@ -9,9 +7,9 @@ Going through each search directory in order, `autopkg` will look for files endi
 
 The recipes at http://github.com/autopkg/recipes follow an additional naming convention, and you are encouraged to follow it as well for your own recipes, especially if you will be sharing them with others:
 
-NAME.munki.recipe indicates a recipe intended for use with Munki.
+`NAME.munki.recipe` indicates a recipe intended for use with Munki.
 
-NAME.pkg.recipe indicates a recipe intended to extract or build packages, possibly for use with deployment systems other than Munki.
+`NAME.pkg.recipe` indicates a recipe intended to extract or build packages, possibly for use with deployment systems other than Munki.
 
 Some recipe names:
 
