@@ -1,4 +1,4 @@
-### Options for running multiple recipes with autopkg
+#### Options for running multiple recipes with autopkg
 
 `autopkg` has a couple mechanisms for running multiple recipes in a single command invocation.
 
