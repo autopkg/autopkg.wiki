@@ -1,4 +1,4 @@
-#### Details of the recipe format.
+#### Details of the recipe format
 
 ## Overview
 
