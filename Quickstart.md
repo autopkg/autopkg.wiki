@@ -29,7 +29,7 @@ Set MUNKI_REPO in ~/Library/Preferences/com.googlecode.autopkg.plist if you want
 
 No recipes are included with the base autopkg tools.
 
-There are many useful recipes at (http://github.com/autopkg/recipes).
+There are many useful recipes at http://github.com/autopkg/recipes.
 
 You can grab a copy of these recipes to use like so:
 
