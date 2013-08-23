@@ -13,4 +13,5 @@ The following preferences can be set to customize behavior of autopkg. All use t
   <tr><td>RECIPE_SEARCH_DIRS</td><td>String or array of strings</td><td>`[ '.', '~/Library/AutoPkg/Recipes', '/Library/AutoPkg/Recipes' ]`</td><td>Location(s) that are searched for recipes. If an array, they will be searched in order and the first recipe found will be used.</td></tr>
   <tr><td>RECIPE_OVERRIDE_DIRS</td><td>String or array of strings</td><td>`[ '~/Library/AutoPkg/RecipeOverrides' ]`</td><td>Same as `RECIPE_SEARCH_DIRS` but for override files.</td></tr>
 <tr><td>RECIPE_REPO_DIR</td><td>String</td><td>~/Library/AutoPkg/RecipeRepos</td><td>Parent directory in which to store recipe repos added with `autopkg repo-add`.</td></tr>
+<tr><td>GIT_PATH</td><td>String</td><td>(None)</td><td>Absolute path to a git binary to use for the various 'repo' subcommands using Git. This overrides the default behavior of using the first 'git' executable found in the PATH environment variable, falling back to `/usr/bin/git`.</td></tr>
 </table>
