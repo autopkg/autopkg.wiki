@@ -2,7 +2,6 @@
 
 * [Introduction](wiki#introduction)
 * [Getting Started](wiki/Getting-Started)
-  * [Quickstart](wiki/Quickstart)
 * AutoPkg Reference
   * [Preferences](wiki/Preferences)
   * Recipes
