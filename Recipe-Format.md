@@ -32,99 +32,90 @@ Any text enclosed in percent-signs (ie. `%RELEASE%`) will be substituted with th
 
 Here's the recipe plist for the Firefox.munki recipe:
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-    <plist version="1.0">
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Description</key>
+    <string>Downloads Firefox disk image and imports into Munki.
+Values for FIREFOX_BUILD correspond to directories here: http://download-origin.cdn.mozilla.net/pub/mozilla.org/firefox/releases/
+Some useful values are: 'latest', 'latest-10.0esr', 'latest-esr', 'latest-3.6', 'latest-beta'
+LOCALE corresponds to directories at http://download-origin.cdn.mozilla.net/pub/mozilla.org/firefox/releases/$FIREFOX_BUILD/mac/
+Examples include 'en-US', 'de', 'ja-JP-mac', 'sv-SE', and 'zh-TW'
+No idea if all Firefox builds are available in all the same localizations, so you may need to verify that any particular
+combination is offered.</string>
+    <key>Input</key>
     <dict>
-        <key>Description</key>
-        <string>Downloads Firefox disk image and imports into Munki.
-    This variation downloads the en_US localization of the Release Channel ("latest") version. You can customize this
-    in a RecipeOverride.
-    
-    RELEASE corresponds to directories here: 
-    http://download-origin.cdn.mozilla.net/pub/mozilla.org/firefox/releases/
-    Some useful values are: 'latest', 'latest-10.0esr', 'latest-esr', 'latest-3.6',
-    'latest-beta'
-    
-    LOCALE corresponds to directories at 
-    http://download-origin.cdn.mozilla.net/pub/mozilla.org/firefox/releases/$FIREFOX_BUILD/mac/
-    Examples include 'en-US', 'de', 'ja-JP-mac', 'sv-SE', and 'zh-TW'
-    
-    No idea if all Firefox builds are available in all the same localizations, so
-    you may need to verify that any particular combination of RELEASE and LOCALE
-    is offered.</string>
-        <key>Input</key>
+        <key>IDENTIFIER</key>
+        <string>com.github.autopkg.munki.firefox-rc-en_US</string>
+        <key>RELEASE</key>
+        <string>latest</string>
+        <key>LOCALE</key>
+        <string>en_US</string>
+        <key>MUNKI_REPO_SUBDIR</key>
+        <string>apps/firefox</string>
+        <key>NAME</key>
+        <string>Firefox</string>
+        <key>pkginfo</key>
         <dict>
-            <key>IDENTIFIER</key>
-            <string>com.googlecode.autopkg.munki.firefox-rc-en_US</string>
-            <key>RELEASE</key>
-            <string>latest</string>
-            <key>LOCALE</key>
-            <string>en_US</string>
-            <key>MUNKI_REPO_SUBDIR</key>
-            <string>apps/firefox</string>
-            <key>NAME</key>
-            <string>Firefox</string>
-            <key>pkginfo</key>
-            <dict>
-                <key>catalogs</key>
-                <array>
-                    <string>testing</string>
-                </array>
-                <key>description</key>
-                <string>Mozilla Firefox is a free and open source web browser.</string>
-                <key>display_name</key>
-                <string>Mozilla Firefox</string>
-                <key>name</key>
-                <string>%NAME%</string>
-                <key>unattended_install</key>
-                <true/>
-            </dict>
+            <key>catalogs</key>
+            <array>
+                <string>testing</string>
+            </array>
+            <key>description</key>
+            <string>Mozilla Firefox is a free and open source web browser.</string>
+            <key>display_name</key>
+            <string>Mozilla Firefox</string>
+            <key>name</key>
+            <string>%NAME%</string>
+            <key>unattended_install</key>
+            <true/>
         </dict>
-        <key>Process</key>
-        <array>
-            <dict>
-                <key>Arguments</key>
-                <dict>
-                    <key>product_name</key>
-                    <string>firefox</string>
-                    <key>release</key>
-                    <string>%RELEASE%</string>
-                    <key>locale</key>
-                    <string>%LOCALE%</string>
-                </dict>
-                <key>Processor</key>
-                <string>MozillaURLProvider</string>
-            </dict>
-            <dict>
-                <key>Arguments</key>
-                <dict>
-                    <key>filename</key>
-                    <string>%NAME%.dmg</string>
-                </dict>
-                <key>Processor</key>
-                <string>URLDownloader</string>
-            </dict>
-            <dict>
-                <key>Processor</key>
-                <string>EndOfCheckPhase</string>
-                <key>Arguments</key>
-                <dict/>
-            </dict>
-            <dict>
-                <key>Arguments</key>
-                <dict>
-                    <key>pkg_path</key>
-                    <string>%pathname%</string>
-                    <key>repo_subdirectory</key>
-                    <string>%MUNKI_REPO_SUBDIR%</string>
-                </dict>
-                <key>Processor</key>
-                <string>MunkiImporter</string>
-            </dict>
-        </array>
     </dict>
-    </plist>
+    <key>Process</key>
+    <array>
+        <dict>
+            <key>Arguments</key>
+            <dict>
+                <key>product_name</key>
+                <string>firefox</string>
+                <key>release</key>
+                <string>%RELEASE%</string>
+                <key>locale</key>
+                <string>%LOCALE%</string>
+            </dict>
+            <key>Processor</key>
+            <string>MozillaURLProvider</string>
+        </dict>
+        <dict>
+            <key>Arguments</key>
+            <dict>
+                <key>filename</key>
+                <string>%NAME%.dmg</string>
+            </dict>
+            <key>Processor</key>
+            <string>URLDownloader</string>
+        </dict>
+        <dict>
+            <key>Processor</key>
+            <string>EndOfCheckPhase</string>
+        </dict>
+        <dict>
+            <key>Arguments</key>
+            <dict>
+                <key>pkg_path</key>
+                <string>%pathname%</string>
+                <key>repo_subdirectory</key>
+                <string>%MUNKI_REPO_SUBDIR%</string>
+            </dict>
+            <key>Processor</key>
+            <string>MunkiImporter</string>
+        </dict>
+    </array>
+</dict>
+</plist>
+```
 
 Under `Input`, there are certain conventional variables present in all recipes, such as `IDENTIFIER`, `NAME`, `MUNKI_REPO_SUBDIR` (more on these in a separate page). Others are recipe-specific (or in this case, Mozilla-specific): `RELEASE` and `LOCALE`. The latter two correspond to the release branch and language version, respectively. The purpose of and possible values for these parameters should be described in the `Description` key for the recipe.
 
@@ -138,34 +129,36 @@ There currently is no command-line option to print out supported input/output va
 
 This processor's task is to provide a URL for a Mozilla product. From the `MozillaURLPRovider.py` source file:
 
-    class MozillaURLProvider(Processor):
-        description = "Provides URL to the latest Firefox release."
-        input_variables = {
-            "product_name": {
-                "required": True,
-                "description": 
-                    "Product to fetch URL for. One of 'firefox', 'thunderbird'.",
-            },
-            "release": {
-                "required": False,
-                "description": ("Which release to download. Examples: 'latest', "
-                    "'latest-10.0esr', 'latest-esr', 'latest-beta'."),
-            },
-            "locale": {
-                "required": False,
-                "description": 
-                        "Which localization to download, default is 'en_US'.",
-            },
-            "base_url": {
-                "required": False,
-                "description": "Default is '%s." % MOZ_BASE_URL,
-            },
-        }
-        output_variables = {
-            "url": {
-                "description": "URL to the latest Mozilla product release.",
-            },
-        }
+```python
+class MozillaURLProvider(Processor):
+    description = "Provides URL to the latest Firefox release."
+    input_variables = {
+        "product_name": {
+            "required": True,
+            "description": 
+                "Product to fetch URL for. One of 'firefox', 'thunderbird'.",
+        },
+        "release": {
+            "required": False,
+            "description": ("Which release to download. Examples: 'latest', "
+                "'latest-10.0esr', 'latest-esr', 'latest-beta'."),
+        },
+        "locale": {
+            "required": False,
+            "description": 
+                    "Which localization to download, default is 'en_US'.",
+        },
+        "base_url": {
+            "required": False,
+            "description": "Default is '%s." % MOZ_BASE_URL,
+        },
+    }
+    output_variables = {
+        "url": {
+            "description": "URL to the latest Mozilla product release.",
+        },
+    }
+```
 
 Here, `product_name` is the only input variable that's required, and the rest are optional. `url` is the variable that's expected to be set by a processor that provides a download URL, which the `URLDownloader` processor will look to use by default.
 
