@@ -173,8 +173,8 @@ Now, run the same command again: Code/autopkg run -v GoogleChrome.munki
 
 Both the `URLDownloader` and `MunkiImporter` processors contain internal logic to be able to determine whether their task has already been completed, and that they don't need to re-download or re-import the items. To verify that this is the case, try the following:
 
-1. Delete the newly-imported GoogleChrome pkginfo plist (and if you'd like, the dmg), run `makecatalogs`, and re-run 'Code/autopkg run -v GoogleChrome.munki". It should verify that cached item is unchanged, but that it is missing from the Munki repo, and import it.
-1. Delete the cached item found in the `~/Library/AutoPkg/Cache` directory, and re-run 'Code/autopkg run -v GoogleChrome.munki'. It should re-cache the file, and as long as the version in the Munki repo maches, it should not re-import.
+1. Delete the newly-imported GoogleChrome pkginfo plist (and if you'd like, the dmg), run `makecatalogs`, and re-run `Code/autopkg run -v GoogleChrome.munki`. It should verify that cached item is unchanged, but that it is missing from the Munki repo, and import it.
+1. Delete the cached item found in the `~/Library/AutoPkg/Cache` directory, and re-run `Code/autopkg run -v GoogleChrome.munki`. It should re-cache the file, and as long as the version in the Munki repo maches, it should not re-import.
 1. Repeat 2., but give the `--check` option to `autopkg`. This will cause it to re-cache the file and report the download, but not proceed past the `EndOfCheckPhase` processor.
 
 **Note:** The `MunkiImporter` processor also supports an input variable called `force_munkiimport`, that forces an import if it's set (to anything). This might be useful in testing modifications to recipes. This can be set temporarily using the `-k/--key` option, as in the example below. For info on this override method [here](Overrides#Command-line:_the_-k/--key_option).
