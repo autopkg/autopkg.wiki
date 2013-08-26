@@ -155,7 +155,7 @@ Later we'll see how we can automate this step as well.
 
 ## Repeated runs and idempotence
 
-Now, run the same command again: Code/autopkg run -v GoogleChrome.munki
+Now, run the same command again: `Code/autopkg run -v GoogleChrome.munki`
 
     % Code/autopkg run -v GoogleChrome.munki
     Processing GoogleChrome.munki...
