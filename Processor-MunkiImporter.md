@@ -1,0 +1,39 @@
+# MunkiImporter
+
+## Description
+Imports a pkg or dmg to the Munki repo.
+
+## Input Variables
+- **pkginfo:**
+    - **required:** False
+    - **description:** Dictionary of pkginfo keys to copy to generated pkginfo.
+- **repo\_subdirectory:**
+    - **required:** False
+    - **description:** The subdirectory under pkgs to which the item will be copied, and under pkgsinfo where the pkginfo will be created.
+- **force\_munkiimport:**
+    - **required:** False
+    - **description:** If not False or Null, causes the pkg/dmg to be imported even if there is a matching pkg already in the repo.
+- **additional\_makepkginfo\_options:**
+    - **required:** False
+    - **description:** Array of additional command-line options that will be inserted when calling 'makepkginfo'.
+- **munkiimport\_pkgname:**
+    - **required:** False
+    - **description:** Corresponds to --pkgname option to munkiimport.
+- **pkg\_path:**
+    - **required:** True
+    - **description:** Path to a pkg or dmg to import.
+- **munkiimport\_appname:**
+    - **required:** False
+    - **description:** Corresponds to --appname option to munkiimport.
+
+## Output Variables
+- **pkg\_repo\_path:**
+    - **description:** The repo path where the pkg was written. Empty if item not imported.
+- **munki\_repo\_changed:**
+    - **description:** True if item was imported.
+- **pkginfo\_repo\_path:**
+    - **description:** The repo path where the pkginfo was written. Empty if item not imported.
+- **munki\_info:**
+    - **description:** The pkginfo property list. Empty if item not imported.
+
+
