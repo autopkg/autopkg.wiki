@@ -1,7 +1,7 @@
 # PkgExtractor
 
 ## Description
-None
+Extracts the contents of a bundle-style pkg (possibly on a disk image) to pkgroot.
 
 ## Input Variables
 - **pkg\_path:**
