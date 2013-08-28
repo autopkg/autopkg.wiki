@@ -1,7 +1,7 @@
 ###Table of Contents
 
 * [[Introduction|Home]]
-* [[Getting Started]
+* [[Getting Started]]
 * AutoPkg Reference
   * [[Preferences]]
   * Recipes
