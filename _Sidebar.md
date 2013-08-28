@@ -2,9 +2,9 @@
 
 * [[Introduction|Home]]
 * [[Getting Started]]
-* AutoPkg Reference
+* **AutoPkg Reference**
   * [[Preferences]]
-  * Recipes
+  * **Recipes**
       * [[Recipe Format]]
       * [[Input Variables]]
       * [[Important Variable Names]]
@@ -12,7 +12,7 @@
       * [[Recipe Naming Conventions]]
       * [[Recipe Overrides]]
   * [[Running Multiple Recipes]]
-  * Processors
+  * **Processors**
       * [[AppDmgPkgCreator|Processor-AppDmgPkgCreator]]
       * [[AppDmgVersioner|Processor-AppDmgVersioner]]
       * [[Copier|Processor-Copier]]
