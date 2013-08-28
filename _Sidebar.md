@@ -1,15 +1,15 @@
 ###Table of Contents
 
 * [[Introduction|Home]]
-* [[Getting Started|Getting-Started]]
+* [[Getting Started]
 * AutoPkg Reference
-  * [Preferences](Preferences)
+  * [[Preferences]]
   * Recipes
-      * [Recipe format](Recipe-Format)
-      * [Input Variables](Input-Variables)
-      * [Important Variable Names](Important-Variable-Names)
-      * [Recipe Search Order](Recipe-Search-Order)
-      * [Recipe Naming Conventions](Recipe-Naming-Conventions)
-      * [Recipe Overrides](Recipe-Overrides)
-  * [Running Multiple Recipes](Running-Multiple-Recipes)
+      * [[Recipe Format]]
+      * [[Input Variables]]
+      * [[Important Variable Names]]
+      * [[Recipe Search Order]]
+      * [[Recipe Naming Conventions]]
+      * [[Recipe Overrides]]
+  * [[Running Multiple Recipes]]
 
