@@ -1,6 +1,6 @@
 ###Table of Contents
 
-* [Introduction](Home)
+* [Introduction](wiki)
 * [Getting Started](Getting-Started)
 * AutoPkg Reference
   * [Preferences](Preferences)
