@@ -7,6 +7,8 @@ Going through each search directory in order, `autopkg` will look for files endi
 
 The recipes at http://github.com/autopkg/recipes follow an additional naming convention, and you are encouraged to follow it as well for your own recipes, especially if you will be sharing them with others:
 
+`NAME.download.recipe` indicates a recipe that only downloads a product and does no further processing. These recipes are often the basis for `NAME.munki` and `NAME.pkg` recipes.
+
 `NAME.munki.recipe` indicates a recipe intended for use with Munki.
 
 `NAME.pkg.recipe` indicates a recipe intended to extract or build packages, possibly for use with deployment systems other than Munki.
