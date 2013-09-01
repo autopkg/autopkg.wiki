@@ -6,7 +6,7 @@
 
 These are set in four possible ways:
 
-1. Set the `RECIPE_SEARCH_DIRS` [[preferences|preference]]
+1. Set the `RECIPE_SEARCH_DIRS` [[preference|Preferences]]
 1. Use the `-d/--search-dir` command-line option
 1. Do neither and let it use the defaults: the current directory, followed by `~/Library/AutoPkg/Recipes`, followed by `/Library/AutoPkg/Recipes`
 1. Any recipe repos added via the `repo-add` verb are automatically appended to the `RECIPE_SEARCH_DIRS` preference, which is created if needed.
