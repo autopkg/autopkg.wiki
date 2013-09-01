@@ -4,14 +4,14 @@
 
 A recipe is an XML plist that contains several sections describing a sequence of tasks that can be used to automate tasks involving retrieval, patching, building, packaging, and/or importing some piece of software.
 
-### Sections
-
-It should have three sections:
+### Top-level keys
 
 <table>
   <tr><th>Key</th><th>Type</th><th>Description</th></tr>
-  <tr><td>Description</td><td>String</td><td>A helpful description of what the recipe does, and any application-specific values the admin may wish to override.</td></tr>
+  <tr><td>Description</td><td>String</td><td>(Optional, but highly encouraged) A helpful description of what the recipe does, and any application-specific values the admin may wish to override.</td></tr>
+  <tr><td>Identifier</td><td>String</td><td>A unique string identifying this recipe. A suggested format for the identifier is a reverse-domain string followed by the recipe type and product name. For example, com.github.autopkg.munki.AdobeAIR is an identifier for the AdobeAir.munki recipe in the repo maintained at github.com/autopkg/recipes.</td></tr>
 <tr><td>Input</td><td>Array of anything</td><td>A set of variables that the admin can override without needing to directly modify any parameters or logic of the recipe itself.</td></tr>
+<tr><td>ParentRecipe</td><td>String</td><td>If this recipe inherits Input and Process from another recipe, this exists and is the Identifier of the parent recipe.</td></tr>
 <tr><td>Process</td><td>Array of dicts</td><td>A sequence of processors used to perform the recipe, along with their parameters.</td></tr>
 </table>
 
