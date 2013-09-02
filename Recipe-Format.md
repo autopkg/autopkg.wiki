@@ -29,7 +29,7 @@ Any text enclosed in percent-signs (ie. `%RELEASE%`) will be substituted with th
 - a specific version number to fetch for an application's own "update feed info" provider
 - certain values substituted directly into URLs (for example, an application with multiple sparkle feeds for beta and normal releases: `http://some.app/sparkle/%RELEASE%/feed.xml`
 
-## Example: Firefox.download
+## Example 1: Firefox.download
 
 Here's the recipe plist for the Firefox.download recipe:
 
@@ -146,3 +146,140 @@ This processor downloads a url to the recipe's cache folder and also saves some 
 ### EndOfCheckPhase
 
 This is a dummy processor that is used only by `autopkg` for the purposes of stopping the recipe processing if the `--check` option was given. This is to allow `autopkg` to be run on a schedule and have it not do a full processing run every time, if it deems it not necessary. The assumption here is that if we've cached it, we've already processed the rest of the recipe, which is typically any final post-processing steps and importing it into a repository. Since this step is at the end of this download recipe, it really has no effect; but when a download recipe is used as the basis for a recipe that imports into Munki or builds a package, this step becomes more useful.
+
+## Example 2: Firefox.munki
+
+Firefox.munki builds upon Firefox.download:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Description</key>
+    <string>Downloads Firefox disk image and imports into Munki.
+Values for FIREFOX_BUILD correspond to directories here: http://download-origin.cdn.mozilla.net/pub/mozilla.org/firefox/releases/
+Some useful values are: 'latest', 'latest-10.0esr', 'latest-esr', 'latest-3.6', 'latest-beta'
+LOCALE corresponds to directories at http://download-origin.cdn.mozilla.net/pub/mozilla.org/firefox/releases/$FIREFOX_BUILD/mac/
+Examples include 'en-US', 'de', 'ja-JP-mac', 'sv-SE', and 'zh-TW'
+No idea if all Firefox builds are available in all the same localizations, so you may need to verify that any particular
+combination is offered.</string>
+    <key>Identifier</key>
+    <string>com.github.autopkg.munki.firefox-rc-en_US</string>
+    <key>Input</key>
+    <dict>
+        <key>MUNKI_REPO_SUBDIR</key>
+        <string>apps/firefox</string>
+        <key>NAME</key>
+        <string>Firefox</string>
+        <key>pkginfo</key>
+        <dict>
+            <key>catalogs</key>
+            <array>
+                <string>testing</string>
+            </array>
+            <key>description</key>
+            <string>Mozilla Firefox is a free and open source web browser.</string>
+            <key>display_name</key>
+            <string>Mozilla Firefox</string>
+            <key>name</key>
+            <string>%NAME%</string>
+            <key>unattended_install</key>
+            <true/>
+        </dict>
+    </dict>
+    <key>MinimumVersion</key>
+    <string>0.2.0</string>
+    <key>ParentRecipe</key>
+    <string>com.github.autopkg.download.firefox-rc-en_US</string>
+    <key>Process</key>
+    <array>
+        <dict>
+            <key>Arguments</key>
+            <dict>
+                <key>pkg_path</key>
+                <string>%pathname%</string>
+                <key>repo_subdirectory</key>
+                <string>%MUNKI_REPO_SUBDIR%</string>
+            </dict>
+            <key>Processor</key>
+            <string>MunkiImporter</string>
+        </dict>
+    </array>
+</dict>
+</plist>
+```
+
+This introduces a new top-level key:
+
+### ParentRecipe
+Since this recipe builds upon Firefox.download, rather than duplicating it here, we use it instead. The ParentRecipe for Firefox.munki (identifier: com.github.autopkg.munki.firefox-rc-en_US) is Firefox.download (com.github.autopkg.download.firefox-rc-en_US). Our Input values in this child recipe will replace or add to those for Firefox.download, and any Process steps will be added to the end of the Process for Firefox.download.
+
+Let's look at **Input** and **Process** to understand how these modify the parent recipe.
+
+### Input
+
+**MUNKI_REPO_SUBDIR** is added to the Input dictionary; it specifies the subdirectory of the Munki repo in which to import the item; this is equivalent to the the `--subdirectory` option to the `makepkginfo` and `munkiimport` commands.
+
+**pkginfo** is an input variable used by the MunkiImporter processor. We define it in the Input dictionary so it can by overridden by others who might want to customize some elements.
+
+### Process
+
+All of the steps of the parent recipe are performed first: **MozillaURLProvider** finds the URL to the latest version of Firefox, and **URLDownloader** downloads it. One of the output variables of the **URLDownloader** step is `pathname`, which is the path to the downloaded item.
+
+The Firefox.munki recipe defines one new step, which uses the **MunkiImporter** processor. Let's look at the information for this processor:
+
+```sh
+% ./autopkg processor-info MunkiImporter
+Description: Imports a pkg or dmg to the Munki repo.
+Input variables:
+   pkginfo:
+     required: False
+     description: Dictionary of pkginfo keys to copy to generated pkginfo.
+   repo_subdirectory:
+     required: False
+     description: The subdirectory under pkgs to which the item will be copied, and under pkgsinfo where the pkginfo will be created.
+   force_munkiimport:
+     required: False
+     description: If not False or Null, causes the pkg/dmg to be imported even if there is a matching pkg already in the repo.
+   additional_makepkginfo_options:
+     required: False
+     description: Array of additional command-line options that will be inserted when calling 'makepkginfo'.
+   munkiimport_pkgname:
+     required: False
+     description: Corresponds to --pkgname option to munkiimport.
+   pkg_path:
+     required: True
+     description: Path to a pkg or dmg to import.
+   munkiimport_appname:
+     required: False
+     description: Corresponds to --appname option to munkiimport.
+Output variables:
+   pkg_repo_path:
+     description: The repo path where the pkg was written. Empty if item not imported.
+   munki_repo_changed:
+     description: True if item was imported.
+   pkginfo_repo_path:
+     description: The repo path where the pkginfo was written. Empty if item not imported.
+   munki_info:
+     description: The pkginfo property list. Empty if item not imported.
+```
+
+The `pkg_path` and `repo_subdirectory` input variables are in the step's Arguments array, defined via variable [string substitution](#string-substitution). There's one more input variable that is used; it was defined in the **Input** dictionary: `pkginfo`. **MunkiImporter** then will import our download of Firefox.dmg to apps/firefox in the Munki repo. The following changes/additions will be made to the generated pkginfo:
+
+```xml
+<dict>
+    <key>catalogs</key>
+    <array>
+        <string>testing</string>
+    </array>
+    <key>description</key>
+    <string>Mozilla Firefox is a free and open source web browser.</string>
+    <key>display_name</key>
+    <string>Mozilla Firefox</string>
+    <key>name</key>
+    <string>Firefox</string>
+    <key>unattended_install</key>
+    <true/>
+</dict>
+```
