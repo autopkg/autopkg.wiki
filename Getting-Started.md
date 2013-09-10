@@ -4,35 +4,23 @@ Some parts of this short tutorial assume you have a working Munki repo configure
 
 ## Installation and configuration
 
-Ensure you have Git installed on your system. One way to do this is to install the Xcode Command Line tools. Another way is using the [official Git installer package](http://git-scm.com/download/mac).
+Ensure you have Git installed on your system, for the purpose of adding recipes. One way to do this is to install the Xcode Command Line tools. Another way is using the [official Git installer package](http://git-scm.com/download/mac).
 
-### Get the code
+### Install AutoPkg
 
-Now, git clone the repo (or one of its clones):
+Install the [latest pkg release](https://github.com/autopkg/autopkg/releases). This will also install and load a LaunchDaemon used by AutoPkg's packaging component. This allows AutoPkg to build packages without requiring root privileges.
 
-`git clone https://github.com/autopkg/autopkg`
-
-### Configure MUNKI_REPO
+### Optional: configure for use with Munki
 
 If we're using Munki, we must also define the `MUNKI_REPO` preference as the path where the Munki repository is mounted:
 
 `defaults write com.github.autopkg MUNKI_REPO /path/to/munki_repo`
 
-### Install autopkgserver
-
-Change to the newly-cloned project directory:
-
-`cd autopkg`
-
-To build packages, autopkg needs a service that runs as root. Install it:
-
-`sudo Scripts/install.sh`
-
-*Note the use of `sudo` here. This is a rare exception, and needed only to install the autopkgserver as root so it can build packages for you. All other autopkg operations should be performed as a non-privileged user.*
+Also, ensure the latest [Munki tools](https://code.google.com/p/munki/downloads/list) are installed.
 
 ### Install some recipes
 
-    Code/autopkg repo-add http://github.com/autopkg/recipes.git
+    autopkg repo-add http://github.com/autopkg/recipes.git
 
 You'll see something like:
 
@@ -49,7 +37,7 @@ You'll see something like:
 
 Now look at what recipes are available:
 
-    Code/autopkg list-recipes
+    autopkg list-recipes
 
 You should see a list of available recipes:
 
@@ -66,7 +54,7 @@ You should see a list of available recipes:
 
 You can get info on a specific recipe:
 
-    % Code/autopkg info GoogleChrome.pkg
+    % autopkg info GoogleChrome.pkg
     Description:         Downloads latest Google Chrome disk image and builds a package.
     Munki import recipe: False
     Has check phase:     True
@@ -82,7 +70,7 @@ You can get info on a specific recipe:
 
 In our first example we'll run `autopkg` with a full path to a recipe. Note the `-v` verbosity flag, which will print out some useful progress information:
 
-    % Code/autopkg run -v ~/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe
+    % autopkg run -v ~/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe
     Processing /Users/gneagle/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe...
     URLDownloader
     URLDownloader: Storing new Last-Modified header: Tue, 20 Aug 2013 16:50:00 GMT
@@ -126,7 +114,7 @@ The verbosity level can be increased to expose more internal data.
 
 While you can provide a full path to a recipe to run it, you can also just use the recipe name that appears in the output of `autopkg list-recipes`, which is a more convenient way to specify a recipe to run. This time, let's run a Munki recipe.
 
-    % Code/autopkg run -v GoogleChrome.munki
+    % autopkg run -v GoogleChrome.munki
     Processing GoogleChrome.munki...
     URLDownloader
     URLDownloader: Storing new Last-Modified header: Tue, 20 Aug 2013 16:50:00 GMT
@@ -155,9 +143,9 @@ Later we'll see how we can automate this step as well.
 
 ## Repeated runs and idempotence
 
-Now, run the same command again: `Code/autopkg run -v GoogleChrome.munki`
+Now, run the same command again: `autopkg run -v GoogleChrome.munki`
 
-    % Code/autopkg run -v GoogleChrome.munki
+    % autopkg run -v GoogleChrome.munki
     Processing GoogleChrome.munki...
     URLDownloader
     URLDownloader: Item at URL is unchanged.
@@ -173,8 +161,8 @@ Now, run the same command again: `Code/autopkg run -v GoogleChrome.munki`
 
 Both the `URLDownloader` and `MunkiImporter` processors contain internal logic to be able to determine whether their task has already been completed, and that they don't need to re-download or re-import the items. To verify that this is the case, try the following:
 
-1. Delete the newly-imported GoogleChrome pkginfo plist (and if you'd like, the dmg), run `makecatalogs`, and re-run `Code/autopkg run -v GoogleChrome.munki`. It should verify that cached item is unchanged, but that it is missing from the Munki repo, and import it.
-1. Delete the cached item found in the `~/Library/AutoPkg/Cache` directory, and re-run `Code/autopkg run -v GoogleChrome.munki`. It should re-cache the file, and as long as the version in the Munki repo maches, it should not re-import.
+1. Delete the newly-imported GoogleChrome pkginfo plist (and if you'd like, the dmg), run `makecatalogs`, and re-run `autopkg run -v GoogleChrome.munki`. It should verify that cached item is unchanged, but that it is missing from the Munki repo, and import it.
+1. Delete the cached item found in the `~/Library/AutoPkg/Cache` directory, and re-run `autopkg run -v GoogleChrome.munki`. It should re-cache the file, and as long as the version in the Munki repo maches, it should not re-import.
 1. Repeat 2., but give the `--check` option to `autopkg`. This will cause it to re-cache the file and report the download, but not proceed past the `EndOfCheckPhase` processor.
 
 **Note:** The `MunkiImporter` processor also supports an input variable called `force_munkiimport`, that forces an import if it's set (to anything). This might be useful in testing modifications to recipes. This can be set temporarily using the `-k/--key` option, as in the example below. For info on this override method [here](Overrides#Command-line:_the_-k/--key_option).
@@ -187,7 +175,7 @@ autopkg can run more than one recipe in a given session.
 
 One of the recipes available in the http://github.com/autopkg/recipes.git recipe repo is "MakeCatalogs.munki". It does what you'd expect, but it's behavior is more subtle than just running `makecatalogs`. By default, it checks the results of any recipes that were run in the same session and only does a `makecatalogs` if something new was imported into the Munki repo. So running this recipe by itself is generally not very useful:
 
-    % Code/autopkg run -v MakeCatalogs.munki
+    % autopkg run -v MakeCatalogs.munki
     Processing MakeCatalogs.munki...
     MakeCatalogsProcessor
     MakeCatalogsProcessor: No need to rebuild catalogs.
@@ -197,7 +185,7 @@ One of the recipes available in the http://github.com/autopkg/recipes.git recipe
 
 But if you add this recipe to the end of a run of other recipes that do import something, it does the right thing:
 
-    % Code/autopkg run -v Firefox.munki Thunderbird.munki MakeCatalogs.munki
+    % autopkg run -v Firefox.munki Thunderbird.munki MakeCatalogs.munki
     Processing Firefox.munki...
     MozillaURLProvider
     MozillaURLProvider: Found URL http://download-origin.cdn.mozilla.net/pub/mozilla.org//firefox/releases/latest/mac/en-US/Firefox%2023.0.1.dmg
@@ -240,7 +228,7 @@ But if you add this recipe to the end of a run of other recipes that do import s
 You can see it downloaded and imported Firefox, then Thunderbird, then rebuilt the Munki catalogs.
 If we run these recipes again, we see it skips the tasks that are not needed:
 
-    % Code/autopkg run -v Firefox.munki Thunderbird.munki MakeCatalogs.munki
+    % autopkg run -v Firefox.munki Thunderbird.munki MakeCatalogs.munki
     Processing Firefox.munki...
     MozillaURLProvider
     MozillaURLProvider: Found URL http://download-origin.cdn.mozilla.net/pub/mozilla.org//firefox/releases/latest/mac/en-US/Firefox%2023.0.1.dmg
