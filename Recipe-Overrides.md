@@ -10,109 +10,130 @@ For example, if the recipe is Firefox, perhaps you want to fetch a different lan
 
 Run `autopkg info [name](recipe)` to print out some useful info about the recipe:
 
-    autopkg info Firefox.munki
-    
-    Description:         Downloads Firefox disk image and imports into Munki.
-                         This variation downloads the en_US localization of the Release Channel ("latest") version. You can customize this
-                         in a RecipeOverride.
-                         
-                         RELEASE corresponds to directories here: 
-                         http://download-origin.cdn.mozilla.net/pub/mozilla.org/firefox/releases/
-                         Some useful values are: 'latest', 'latest-10.0esr', 'latest-esr', 'latest-3.6',
-                         'latest-beta'
-                         
-                         LOCALE corresponds to directories at 
-                         http://download-origin.cdn.mozilla.net/pub/mozilla.org/firefox/releases/$FIREFOX_BUILD/mac/
-                         Examples include 'en-US', 'de', 'ja-JP-mac', 'sv-SE', and 'zh-TW'
-                         
-                         No idea if all Firefox builds are available in all the same localizations, so
-                         you may need to verify that any particular combination of RELEASE and LOCALE
-                         is offered.
-    Munki import recipe: True
-    Has check phase:     True
-    Builds package:      False
-    Recipe file path:    /Users/tsutton/git/macautopkg/Recipes/Munki/Firefox/Firefox.munki.recipe
-    Input values: 
-        'FIREFOX_BUILD': 'latest',
-        'IDENTIFIER': 'com.googlecode.autopkg.munki.firefox',
-        'LOCALE': 'en_US',
-        'MUNKI_REPO_SUBDIR': 'apps/Firefox',
-        'NAME': 'Firefox',
-        'RELEASE': 'latest',
-        'pkginfo': {   'catalogs': ['testing'],
-                       'description': 'Mozilla Firefox is a free and open source web browser.',
-                       'display_name': 'Mozilla Firefox',
-                       'name': '%NAME%',
-                       'unattended_install': True}
+```
+Description:         Downloads Firefox disk image and imports into Munki.
+                     Values for FIREFOX_BUILD correspond to directories here: http://download-origin.cdn.mozilla.net/pub/mozilla.org/firefox/releases/
+                     Some useful values are: 'latest', 'latest-10.0esr', 'latest-esr', 'latest-3.6', 'latest-beta'
+                     LOCALE corresponds to directories at http://download-origin.cdn.mozilla.net/pub/mozilla.org/firefox/releases/$FIREFOX_BUILD/mac/
+                     Examples include 'en-US', 'de', 'ja-JP-mac', 'sv-SE', and 'zh-TW'
+                     No idea if all Firefox builds are available in all the same localizations, so you may need to verify that any particular
+                     combination is offered.
+Identifier:          com.github.autopkg.munki.firefox-rc-en_US
+Munki import recipe: True
+Has check phase:     True
+Builds package:      False
+Recipe file path:    /Users/cadmin/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.munki.recipe
+Parent recipe(s):    /Users/cadmin/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.download.recipe
+Input values:
 
-Besides info about what the recipe knows how to do, we get a list of its Input values, in this case `FIREFOX_BUILD`, `RELEASE`, etc.
-
-## Command-line: the -k/--key option
-
-We can override these (multiple times) at the command line using the `--key` option:
-
-    autopkg run \
-      --key MUNKI_REPO_SUBDIR=some/custom/location \
-      --key RELEASE=latest-10.0esr \
-      Firefox.munki
-
+    LOCALE = "en_US";
+    "MUNKI_REPO_SUBDIR" = "apps/firefox";
+    NAME = Firefox;
+    RELEASE = latest;
+    pkginfo =     {
+        catalogs =         (
+            testing
+        );
+        description = "Mozilla Firefox is a free and open source web browser.";
+        "display_name" = "Mozilla Firefox";
+        name = "%NAME%";
+        "unattended_install" = 1;
+    };
+```
 
 ## Override file
 
-More likely you'd want to store your local changes in a file so that you only need to specify the recipe, and it will automatically use your set of defined Input variables. Use the `make-override` verb to generate a template override file, which will be saved to the currently-configured override search location:
+Most of the time you will want to store your local changes in a file so that you only need to specify the recipe name when you want to run it, and it will automatically use your set of defined Input variables.
 
-    autopkg make-override Firefox.munki
-    
-    Override file saved to /Users/tsutton/Library/AutoPkg/RecipeOverrides/Firefox.munki.recipe.
+### Making an override
+
+Use the `make-override` verb to generate a template override file, which will be saved to the currently-configured override search location:
+
+```
+autopkg make-override Firefox.munki
+Override file saved to /Users/cadmin/Library/AutoPkg/RecipeOverrides/Firefox.munki.recipe.
+```
 
 Let's examine its contents:
-
-    <?xml version="1.0" encoding="UTF-8"?>
-    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-    <plist version="1.0">
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Identifier</key>
+    <string>local.munki.Firefox</string>
+    <key>Input</key>
     <dict>
-    	<key>Input</key>
-    	<dict>
-    		<key>IDENTIFIER</key>
-    		<string>com.googlecode.autopkg.munki.firefox-rc-en_US</string>
-    		<key>LOCALE</key>
-    		<string>en_US</string>
-    		<key>MUNKI_REPO_SUBDIR</key>
-    		<string>apps/firefox</string>
-    		<key>NAME</key>
-    		<string>Firefox</string>
-    		<key>RELEASE</key>
-    		<string>latest</string>
-    		<key>pkginfo</key>
-    		<dict>
-    			<key>catalogs</key>
-    			<array>
-    				<string>testing</string>
-    			</array>
-    			<key>description</key>
-    			<string>Mozilla Firefox is a free and open source web browser.</string>
-    			<key>display_name</key>
-    			<string>Mozilla Firefox</string>
-    			<key>name</key>
-    			<string>%NAME%</string>
-    			<key>unattended_install</key>
-    			<true/>
-    		</dict>
-    	</dict>
-    	<key>Recipe</key>
-    	<dict>
-    		<key>identifier</key>
-                <string>com.github.autopkg.munki.firefox-rc-en_US</string>
-    		<key>name</key>
-    		<string>Firefox</string>
-    	</dict>
+        <key>LOCALE</key>
+        <string>en_US</string>
+        <key>MUNKI_REPO_SUBDIR</key>
+        <string>apps/firefox</string>
+        <key>NAME</key>
+        <string>Firefox</string>
+        <key>RELEASE</key>
+        <string>latest</string>
+        <key>pkginfo</key>
+        <dict>
+            <key>catalogs</key>
+            <array>
+                <string>testing</string>
+            </array>
+            <key>description</key>
+            <string>Mozilla Firefox is a free and open source web browser.</string>
+            <key>display_name</key>
+            <string>Mozilla Firefox</string>
+            <key>name</key>
+            <string>%NAME%</string>
+            <key>unattended_install</key>
+            <true/>
+        </dict>
     </dict>
-    </plist>
+    <key>ParentRecipe</key>
+    <string>com.github.autopkg.munki.firefox-rc-en_US</string>
+</dict>
+</plist>
+```
 
-The `Input` key is a complete copy of that of the source recipe's. You may modify these to suit your needs.
+The `Input` key is a complete copy of that of the source recipe's, which you may modify to suit your needs. When a recipe is run, each key in the override's `Input` dict will be merged on top of the recipe's (hence the name "override").
 
-You may also wish to remove keys altogether. For example, for recipes with a stable, known download URL, this URL may be present as an Input variable so that it is easily customizable. All URLs will eventually break and need to be fixed, however, and you may wish to leave it out of your override file entirely if you expect it to be fixed quickly by the recipe maintainer.
+You may also wish to remove keys altogether. For example, for recipes with a stable, known download URL, this URL may be present as an Input variable so that it is easily customizable. All URLs will eventually break and need to be fixed, however, and you may wish to leave it out of your override file entirely if you expect it to be fixed quickly by the recipe maintainer. In other words, if you wish, you may reduce your override's `Input` items to only the items you wish to change from the defaults set by the recipe.
 
-The `Recipe` key is metadata to help `autopkg` locate the recipe for which this is an override. If "identifier" is present, `autopkg` will search all know recipes for one with that identifier; otherwise it will use `name` to search using the same [[Recipe Search Order|recipe search order rules]] used.
+The `ParentRecipe` key points AutoPkg to the identifier of the recipe for which this is an override. This is actually exactly the same mechanism used by the many recipes that inherit `Process` items from a parent recipe.
 
-Note that any overrides given at the command line will always take precedence over those present in an override file.
+### Testing the override
+
+To test the override, open the new override file that was saved to `Library/AutoPkg/RecipeOverrides/Firefox.munki.recipe` with a text editor, and change something. For example, we can change `RELEASE` to `latest-esr`. Save the changes. Now run `autopkg info Firefox.munki` again and look at what's changed (we're cutting out some redundant parts in this sample output below):
+
+```
+---
+Identifier:          local.munki.Firefox
+Munki import recipe: True
+Has check phase:     True
+Builds package:      False
+Recipe file path:    /Users/cadmin/Library/AutoPkg/RecipeOverrides/Firefox.munki.recipe
+Parent recipe(s):    /Users/cadmin/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.munki.recipe
+                     /Users/cadmin/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.download.recipe
+Input values:
+
+    LOCALE = "en_US";
+    "MUNKI_REPO_SUBDIR" = "apps/firefox";
+    NAME = Firefox;
+    RELEASE = "latest-esr";
+---
+```
+
+Verify first that `RELEASE` is set to our overridden value.
+
+More interestingly, notice that the Recipe file path has changed from its source recipe file in `RecipeRepos` to the path of our override. This is because an override is actually a child recipe, in exactly the same way that `Firefox.munki` is a child recipe of the `Firefox.download` recipe.
+
+
+## Command-line: the -k/--key option
+
+A second way to override any input variable is at the command line using the `--key` option:
+
+    autopkg run \
+      --key MUNKI_REPO_SUBDIR=some/custom/location \
+      --key RELEASE=latest-esr \
+      Firefox.munki
+
+Any overrides given at the command line will always take precedence over those present in an override file. You might use this to re-run a recipe but retrieve an alternate beta release, specify a different `MUNKI_REPO` value for testing a recipe, etc.
