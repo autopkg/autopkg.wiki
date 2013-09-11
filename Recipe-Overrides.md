@@ -1,5 +1,3 @@
-## Introduction
-
 Overrides are how you configure certain exposed "Input variables" for a recipe, where you can customize the configuration for your environment. The goal is that when a recipe is updated later by its maintainer(s), you can update your own copy with these changes without overwriting your local changes. You can think of them somewhat like the ".local" config file pattern found throughout UNIX programs that are configured via text files.
 
 For example, if the recipe is Firefox, perhaps you want to fetch a different language version. If the recipe is designed for use with Munki, you will likely want to specify a specific location in your repo's file hierachy, or modify certain pkginfo keys.
