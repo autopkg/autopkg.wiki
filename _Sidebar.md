@@ -39,4 +39,5 @@
       * [[Unarchiver|Processor-Unarchiver]]
       * [[URLDownloader|Processor-URLDownloader]]
       * [[Versioner|Processor-Versioner]]
-
+  * **Development**
+      * [[Packaging releases on GitHub|Packaging-AutoPkg-For-Release-on-GitHub]]
