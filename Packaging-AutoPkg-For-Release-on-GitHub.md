@@ -1,0 +1,43 @@
+AutoPkg is packaged using an AutoPkg recipe, which uses as its source a zipball downloaded from the tip of GitHub master branch.
+
+A package release should be done by taking the following steps (assuming we're releasing version `1.2.3`):
+
+1. Ensure all commits for the final release have been pushed to GitHub.
+1. Ensure your working directory is completely clean.
+1. Ensure `CHANGELOG.md` contains summaries of changes, fixes, features, etc. Add the release date to the header with the current version being released.
+1. Commit and tag the new version:
+```bash
+git add CHANGELOG.md
+git commit -m "v1.2.3"
+git tag v1.2.3
+git push
+git push --tags
+```
+1. Bootstrap the install to ensure we're using the current pkgserver code for the PkgCreator step of the recipe we'll be running:
+```bash
+sudo Scripts/install.sh
+```
+1. Ensure the `AutoPkg.pkg` recipe is available and up to date:
+```bash
+Code/autopkg repo-add https://github.com/autopkg/recipes
+```
+1. Run the packaging recipe:
+```bash
+Code/autopkg run AutoPkg.pkg
+```
+1. Verify the package contents:
+```bash
+lsbom $(pkgutil --bom /path/to/built/autopkg-1.2.3.pkg)
+```
+1. Visit the [tags page](https://github.com/autopkg/autopkg/tags) and draft a new release for the new tag. Attach the newly-built package and copy/paste the notes for this version from the changelog.
+1. Commit an increment to the version files (for example incrementing to `1.2.4`):
+```bash
+/usr/libexec/PlistBuddy -c 'Set :Version 1.2.4' Code/autopkglib/version.plist
+```
+1. Update `CHANGELOG.md` to add "### 1.2.4 (Unreleased)" at the top.
+1. Commit and push the incremented version:
+```bash
+git add Code/autopkglib/version.plist CHANGELOG.md
+git commit -m "Bumping version for development."
+git push
+```
