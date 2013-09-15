@@ -11,6 +11,7 @@
       * [[Recipe Search Order]]
       * [[Recipe Naming Conventions]]
       * [[Recipe Overrides]]
+      * [[Recipe-writing Guidelines|Recipe-Writing-Guidelines]]
   * [[Running Multiple Recipes]]
   * **Processors**
       * [[AppDmgVersioner|Processor-AppDmgVersioner]]
