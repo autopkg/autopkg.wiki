@@ -41,3 +41,7 @@ git add Code/autopkglib/version.plist CHANGELOG.md
 git commit -m "Bumping version for development."
 git push
 ```
+
+### Automation
+
+This entire process should now be possible to fully automate using the GitHub [Releases API](https://github.com/blog/1645-releases-api-preview).
