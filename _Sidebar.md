@@ -14,7 +14,6 @@
       * [[Recipe-writing Guidelines|Recipe-Writing-Guidelines]]
   * [[Running Multiple Recipes]]
   * **Processors**
-      * [[AppDmgPkgCreator|Processor-AppDmgPkgCreator]]
       * [[AppDmgVersioner|Processor-AppDmgVersioner]]
       * [[Copier|Processor-Copier]]
       * [[DmgCreator|Processor-DmgCreator]]
