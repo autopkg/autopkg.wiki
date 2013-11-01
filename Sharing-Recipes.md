@@ -1,0 +1,12 @@
+So you've written your own recipes and want to share them? AutoPkg is adopting the model of [Boxen](https://github.com/boxen/our-boxen#sharing-boxen-modules) to make it easy for people to add their repos to a common location. The AutoPkg GitHub organization will fork your repo and give you full access to the repo, and this means everyone's shared recipe repos will be listed under the AutoPkg org's [GitHub page](https://github.com/autopkg). The repo is still yours, you own the issues and pull requests, and are free to document the recipes as you wish.
+
+Please first check the following in your own repo:
+
+- That your recipes all have unique identifiers that follow the [identifier naming convention](Recipe-Writing-Guidelines#identifiers).
+- That your repo doesn't contain any forked copies of recipes from another repo. Your repo should contain your own recipes only, not be a fork of an existing repo like [autopkg/recipes](https://github.com/autopkg/recipes).
+
+To migrate your repo to the AutoPkg org:
+
+1. [Submit an issue](https://github.com/autopkg/autopkg/issues/new) requesting that we add/fork your repo.
+1. We'll fork it, give it a name like "username-recipes," and give you full write access to the repo. Indicate if whether you'd like a different name for the recipes (for example, if your repo has a specific collection or "category" of software).
+1. Leave your original repo around, but update its README to give the new repo location and a warning that the recipes in the old repo will either go away or no longer be updated at their original location. There's no reason to keep the recipes around at the old location, and people using your old recipe repos will need to update their repos in AutoPkg with the new location.
