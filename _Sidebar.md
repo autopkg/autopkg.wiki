@@ -12,6 +12,7 @@
       * [[Recipe Naming Conventions]]
       * [[Recipe Overrides]]
       * [[Recipe-writing Guidelines|Recipe-Writing-Guidelines]]
+      * [[Sharing Recipes]]
   * [[Running Multiple Recipes]]
   * **Processors**
       * [[AppDmgVersioner|Processor-AppDmgVersioner]]
