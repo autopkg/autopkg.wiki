@@ -1,5 +1,7 @@
 AutoPkg is packaged using an [AutoPkg recipe](https://github.com/autopkg/recipes/tree/master/AutoPkg/AutoPkg.pkg.recipe), which uses as its source a zipball downloaded from the tip of GitHub master branch.
 
+The process below is now [automated](https://github.com/autopkg/autopkg/blob/master/Scripts/autopkg_release.py), but still follows the same steps.
+
 A package release should be done by taking the following steps (assuming we're releasing version `1.2.3`):
 
 1. Ensure all commits for the final release have been pushed to GitHub.
