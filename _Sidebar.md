@@ -2,6 +2,7 @@
 
 * [[Introduction|Home]]
 * [[Getting Started]]
+* [[More Resources]]
 * **AutoPkg Reference**
   * [[Preferences]]
   * **Recipes**
