@@ -4,12 +4,6 @@
 Imports a pkg or dmg to the Munki repo.
 
 ## Input Variables
-- **pkginfo:**
-    - **required:** False
-    - **description:** Dictionary of pkginfo keys to copy to generated pkginfo.
-- **repo\_subdirectory:**
-    - **required:** False
-    - **description:** The subdirectory under pkgs to which the item will be copied, and under pkgsinfo where the pkginfo will be created.
 - **force\_munkiimport:**
     - **required:** False
     - **description:** If not False or Null, causes the pkg/dmg to be imported even if there is a matching pkg already in the repo.
@@ -19,12 +13,21 @@ Imports a pkg or dmg to the Munki repo.
 - **munkiimport\_pkgname:**
     - **required:** False
     - **description:** Corresponds to --pkgname option to munkiimport.
+- **pkginfo:**
+    - **required:** False
+    - **description:** Dictionary of pkginfo keys to copy to generated pkginfo.
 - **pkg\_path:**
     - **required:** True
     - **description:** Path to a pkg or dmg to import.
 - **munkiimport\_appname:**
     - **required:** False
     - **description:** Corresponds to --appname option to munkiimport.
+- **MUNKI\_REPO:**
+    - **required:** True
+    - **description:** Path to a mounted Munki repo.
+- **repo\_subdirectory:**
+    - **required:** False
+    - **description:** The subdirectory under pkgs to which the item will be copied, and under pkgsinfo where the pkginfo will be created.
 
 ## Output Variables
 - **pkg\_repo\_path:**

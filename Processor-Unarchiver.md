@@ -18,5 +18,7 @@ Archive decompressor for zip and common tar-compressed formats.
     - **description:** The archive format. Currently supported: 'zip', 'tar\_gzip', 'tar\_bzip2'. If omitted, the format will try to be guessed by the file extension.
 
 ## Output Variables
+- **destination\_path:**
+    - **description:** Directory where archive was unpacked.
 
 
