@@ -2,6 +2,7 @@
 
 * [[Introduction|Home]]
 * [[Getting Started]]
+* [[More Resources]]
 * **AutoPkg Reference**
   * [[Preferences]]
   * **Recipes**
@@ -12,6 +13,7 @@
       * [[Recipe Naming Conventions]]
       * [[Recipe Overrides]]
       * [[Recipe-writing Guidelines|Recipe-Writing-Guidelines]]
+      * [[Sharing Recipes]]
   * [[Running Multiple Recipes]]
   * **Processors**
       * [[AppDmgVersioner|Processor-AppDmgVersioner]]
