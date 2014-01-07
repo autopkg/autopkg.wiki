@@ -17,6 +17,7 @@
   * [[Running Multiple Recipes]]
   * **Processors**
       * [[AppDmgVersioner|Processor-AppDmgVersioner]]
+      * [[BrewCaskInfoProvider|Processor-BrewCaskInfoProvider]]
       * [[Copier|Processor-Copier]]
       * [[DmgCreator|Processor-DmgCreator]]
       * [[DmgMounter|Processor-DmgMounter]]
@@ -38,6 +39,7 @@
       * [[PkgPayloadUnpacker|Processor-PkgPayloadUnpacker]]
       * [[PkgRootCreator|Processor-PkgRootCreator]]
       * [[PlistEditor|Processor-PlistEditor]]
+      * [[PlistReader|Processor-PlistReader]]
       * [[SparkleUpdateInfoProvider|Processor-SparkleUpdateInfoProvider]]
       * [[StopProcessingIf|Processor-StopProcessingIf]]
       * [[Symlinker|Processor-Symlinker]]
