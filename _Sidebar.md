@@ -2,6 +2,7 @@
 
 * [[Introduction|Home]]
 * [[Getting Started]]
+* [[FAQ]]
 * [[More Resources]]
 * **AutoPkg Reference**
   * [[Preferences]]
