@@ -8,7 +8,7 @@ Ensure you have Git installed on your system, for the purpose of adding recipes.
 
 ### Install AutoPkg
 
-Install the [latest pkg release](https://github.com/autopkg/autopkg/releases). This will also install and load a LaunchDaemon used by AutoPkg's packaging component. This allows AutoPkg to build packages without requiring root privileges.
+Install the [latest pkg release](https://github.com/autopkg/autopkg/releases/latest). This will also install and load a LaunchDaemon used by AutoPkg's packaging component. This allows AutoPkg to build packages without requiring root privileges.
 
 ### Optional: configure for use with Munki
 
