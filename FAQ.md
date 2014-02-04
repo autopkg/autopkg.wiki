@@ -13,3 +13,11 @@ If it detects that any new items were imported into the Munki repo during this r
 AutoPkg doesn't currently have an mechanism to determine in an idempotent way that a built package is identical to one that may already exist in the cache. While a newly-built package version may match that of a cached version, its contents may not, especially if you have just updated a modified recipe or are testing your own.
 
 If the repeated package builds are troublesome or annoying, consider implementing [a mechanism](More-resources) that will only trigger a full run if a new item was first downloaded.
+
+### I would like to customize a pkg recipe to add a custom preinstall/postinstall script. Can this be done with an override?
+
+Not currently. The [[PkgCreator processor|Processor-PkgCreator]] can take a path to a scripts directory, but this is passed in as a [dictionary key](https://github.com/autopkg/autopkg/blob/812565979d73a3859b86ba1f2896dc737ed49c5b/Code/autopkgserver/autopkgserver#L69-L71) to the `pkg_request` variable. This means that the step of the recipe that runs the PkgCreator processor must be replaced with one that provides a path to the scripts directory.
+
+Because an override can't replace an entire step of a recipe, it's necessary to make your own modified copy of the pkg recipe. Making a new recipe and using the pkg recipe as a `ParentRecipe` is possible, however when the steps from the parent recipe run a package will still be built, so the pkg building will happen twice, once by the parent recipe and once in your recipe with its modifications.
+
+It's possible that in the future, there will be a mechanism available to support this. An alternate approach is to package your script(s) separately from the update such that they need not be bundled along with every application update.
