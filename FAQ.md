@@ -6,7 +6,7 @@ There is however, a special recipe, `MakeCatalogs.munki`, that's part of the [au
 
 `autopkg run GoogleChrome.munki MakeCatalogs.munki`
 
-If it detects that any new items were imported into the Munki repo during this run, it rebuilds catalogs. If no new items were imported, it does not.
+If it detects that any new items were imported into the Munki repo during this run, it rebuilds catalogs. If no new items were imported, it does not. If this recipe is run separately from other Munki recipe, it will not detect a need to rebuild catalogs and do nothing.
 
 ### Every time I run a .pkg recipe it keeps building the same package. Why?
 
