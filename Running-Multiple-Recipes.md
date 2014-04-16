@@ -6,7 +6,7 @@ Multiple recipe names can be given as separate arguments:
 
 `autopkg run Firefox.munki TextWrangler.munki VLC.munki`
 
-And it can also take a `--recipe-list` option pointing to a plain text file, with one recipe name per line. Lines in the text file beginning with a `#` will be treated as comments and ignored.
+And it can also take a `--recipe-list` option (or simply `-l`) pointing to a plain text file, with one recipe name per line. Lines in the text file beginning with a `#` will be treated as comments and ignored.
 
 `autopkg run --recipe-list /path/to/recipe_list.txt`
 
