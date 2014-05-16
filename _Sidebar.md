@@ -25,6 +25,7 @@
       * [[EndOfCheckPhase|Processor-EndOfCheckPhase]]
       * [[FileCreator|Processor-FileCreator]]
       * [[FileFinder|Processor-FileFinder]]
+      * [[FileMover|Processor-FileMover]]
       * [[FlatPkgPacker|Processor-FlatPkgPacker]]
       * [[FlatPkgUnpacker|Processor-FlatPkgUnpacker]]
       * [[MunkiCatalogBuilder|Processor-MunkiCatalogBuilder]]
@@ -46,6 +47,7 @@
       * [[Symlinker|Processor-Symlinker]]
       * [[Unarchiver|Processor-Unarchiver]]
       * [[URLDownloader|Processor-URLDownloader]]
+      * [[URLTextSearcher|Processor-URLTextSearcher]]
       * [[Versioner|Processor-Versioner]]
   * **Development**
       * [[Packaging releases on GitHub|Packaging-AutoPkg-For-Release-on-GitHub]]

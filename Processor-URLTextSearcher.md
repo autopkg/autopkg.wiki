@@ -1,0 +1,27 @@
+# URLTextSearcher
+
+## Description
+Downloads a URL and performs a regular expression match on the text.
+
+## Input Variables
+- **url:**
+    - **required:** True
+    - **description:** URL to download
+- **result\_output\_var\_name:**
+    - **required:** False
+    - **description:** The name of the output variable that is returned by the match. If not specified then a default of "match" will be used.
+- **re\_pattern:**
+    - **required:** True
+    - **description:** Regular expression (Python) to match against page.
+- **re\_flags:**
+    - **required:** False
+    - **description:** Optional array of strings of Python regular expression flags. E.g. IGNORECASE.
+- **request\_headers:**
+    - **required:** False
+    - **description:** Optional dictionary of headers to include with the download request.
+
+## Output Variables
+- **result\_output\_var\_name:**
+    - **description:** First matched sub-pattern from input found on the fetched URL. Note the actual name of variable depends on the input variable "result\_output\_var\_name" or is assigned a default of "match."
+
+
