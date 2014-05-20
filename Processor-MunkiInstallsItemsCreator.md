@@ -10,6 +10,12 @@ Generates an installs array for a pkginfo file.
 - **installs\_item\_paths:**
     - **required:** True
     - **description:** Array of paths to create installs items for.
+- **version\_comparison\_key:**
+    - **required:** False
+    - **description:** Set 'version\_comparison\_key' for installs items. If this is a string, it is set to this value for all items given to 'installs\_item\_paths'. If this is a dictionary, takes a mapping of a path as given to 'installs\_item\_paths' to the desired version\_comparison\_key.
+Example:
+{'/Applications/Foo.app': 'CFBundleVersion',
+'/Library/Bar.plugin': 'CFBundleShortVersionString'}
 
 ## Output Variables
 - **additional\_pkginfo:**

@@ -22,9 +22,15 @@ Imports a pkg or dmg to the Munki repo.
 - **munkiimport\_appname:**
     - **required:** False
     - **description:** Corresponds to --appname option to munkiimport.
+- **version\_comparison\_key:**
+    - **required:** False
+    - **description:** String to set 'version\_comparison\_key' for any generated installs items.
 - **MUNKI\_REPO:**
     - **required:** True
     - **description:** Path to a mounted Munki repo.
+- **MUNKI\_PKGINFO\_FILE\_EXTENSION:**
+    - **required:** False
+    - **description:** Extension for output pkginfo files. Default is 'plist'.
 - **repo\_subdirectory:**
     - **required:** False
     - **description:** The subdirectory under pkgs to which the item will be copied, and under pkgsinfo where the pkginfo will be created.
