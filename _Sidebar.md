@@ -19,6 +19,7 @@
   * **Processors**
       * [[AppDmgVersioner|Processor-AppDmgVersioner]]
       * [[BrewCaskInfoProvider|Processor-BrewCaskInfoProvider]]
+      * [[CodeSignatureVerifier|Processor-CodeSignatureVerifier]]
       * [[Copier|Processor-Copier]]
       * [[DmgCreator|Processor-DmgCreator]]
       * [[DmgMounter|Processor-DmgMounter]]
