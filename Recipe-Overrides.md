@@ -1,4 +1,4 @@
-Overrides are how you configure certain exposed "Input variables" for a recipe, where you can customize the configuration for your environment. The goal is that when a recipe is updated later by its maintainer(s), you can update your own copy with these changes without overwriting your local changes. You can think of them somewhat like the ".local" config file pattern found throughout UNIX programs that are configured via text files.
+Overrides are how you configure certain exposed "Input variables" for a recipe, where you can customize the configuration for your environment. This allows for a recipe to be later updated by its maintainer(s) without overwriting your own local configuration changes. You can think of them somewhat like the ".local" config file pattern found throughout UNIX programs that are configured via text files, where you inherit a default configuration but can override specifics.
 
 For example, if the recipe is Firefox, perhaps you want to fetch a different language version. If the recipe is designed for use with Munki, you will likely want to specify a specific location in your repo's file hierachy, or modify certain pkginfo keys.
 
@@ -90,11 +90,13 @@ Let's examine its contents:
 </plist>
 ```
 
+### Input keys and merging
+
 The `Input` key is a complete copy of that of the source recipe's, which you may modify to suit your needs. When a recipe is run, each key in the override's `Input` dict will be merged on top of the recipe's (hence the name "override").
 
-You may also wish to remove keys altogether. For example, for recipes with a stable, known download URL, this URL may be present as an Input variable so that it is easily customizable. All URLs will eventually break and need to be fixed, however, and you may wish to leave it out of your override file entirely if you expect it to be fixed quickly by the recipe maintainer. In other words, if you wish, you may reduce your override's `Input` items to only the items you wish to change from the defaults set by the recipe.
+You may _also_ wish to remove the override's `Input` keys altogether, and instead let AutoPkg use the values that are defined in the original recipe. For example, for recipes with a stable, known download URL, this URL may be present as an Input variable so that it is easily customizable. All URLs will eventually break and need to be fixed, however, and you may wish to leave it out of your override file entirely if you expect it to be fixed quickly by the recipe maintainer. In other words, if you wish, you may reduce your override's `Input` items to include _only the items you wish to change from the defaults_ set by the recipe.
 
-The `ParentRecipe` key points AutoPkg to the identifier of the recipe for which this is an override. This is actually exactly the same mechanism used by the many recipes that inherit `Process` items from a parent recipe.
+The `ParentRecipe` key points AutoPkg to the identifier of the recipe for which this is an override. In fact, an override is no different from a child recipe in its structure and its logic as to how its contents inherit and override its parent's.
 
 ### Testing the override
 
