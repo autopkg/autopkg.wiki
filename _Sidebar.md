@@ -14,7 +14,7 @@
       * [[Recipe Naming Conventions]]
       * [[Recipe Overrides]]
       * [[Recipe-writing Guidelines|Recipe-Writing-Guidelines]]
-      * [[Finding-Recipes]]
+      * [[Finding Recipes]]
       * [[Sharing Recipes]]
   * [[Running Multiple Recipes]]
   * **Processors**
