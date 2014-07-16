@@ -2,9 +2,16 @@
 
 `autopkg` supports a search order system for recipes, so that full paths to recipe files don't need to be entered with every command. 
 
+`autopkg` searches any recipe override directories, followed by recipes in the recipe search directories, described below.
+
+## Recipe override directories
+
+1. The default recipe override directory is `~/Library/AutoPkg/RecipeOverrides`
+1. You may set the RECIPE_OVERRIDE_DIRS [[preference|Preferences]] to an array of directories instead.
+
 ## Search directories
 
-These are set in four possible ways:
+The recipe search directories are set in four possible ways:
 
 1. Set the `RECIPE_SEARCH_DIRS` [[preference|Preferences]]
 1. Use the `-d/--search-dir` command-line option
