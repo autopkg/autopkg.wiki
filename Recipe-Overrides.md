@@ -135,3 +135,11 @@ A second way to override any input variable is at the command line using the `--
       Firefox.munki
 
 Any overrides given at the command line will always take precedence over those present in an override file. You might use this to re-run a recipe but retrieve an alternate beta release, specify a different `MUNKI_REPO` value for testing a recipe, etc.
+
+## Recipe override directories
+
+Recipe overrides are saved to the recipe override directory.
+
+1. The default recipe override directory is `~/Library/AutoPkg/RecipeOverrides`
+1. You may set the RECIPE_OVERRIDE_DIRS [[preference|Preferences]] to an array of directories instead. All directories defined here will be searched when running recipes, but new overrides will be saved only to the first directory in the list.
+1. You may also specify an alternate recipe override directory using the `--override-dir` option to `autopkg`
