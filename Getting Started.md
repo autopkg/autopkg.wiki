@@ -4,7 +4,7 @@ Some parts of this short tutorial assume you have a working Munki repo configure
 
 ## Installation and configuration
 
-AutoPkg requires 10.6 or later. Ensure you have Git installed on your system, for the purpose of adding recipes. One way to do this is to install the Xcode Command Line tools. Another way is using the [official Git installer package](http://git-scm.com/download/mac). If you install the git-scm package on Mavericks or higher; you'll need to set the GIT_PATH preference so autopkg can find the git tool. Typically that would be:
+AutoPkg requires 10.6 or later. Ensure you have Git installed on your system, for the purpose of adding recipes. One way to do this is to install the Xcode Command Line tools. Another way is using the [official Git installer package](http://git-scm.com/download/mac). If you install the git-scm package on Mavericks or higher, you'll need to set the GIT_PATH preference so autopkg can find the git tool. Typically that would be:
 
 ```defaults write com.github.autopkg GIT_PATH /usr/local/git/bin/git```
 
