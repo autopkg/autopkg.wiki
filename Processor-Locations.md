@@ -2,7 +2,7 @@
 
 AutoPkg processors may be located in several places for use by recipes.
 
-## AutoPkg core processors
+### AutoPkg core processors
 These ship with AutoPkg and are available to every recipe. They can be listed using the `list-processors` verb:
 ```
 ➜ autopkg list-processors
@@ -15,7 +15,7 @@ DmgCreator
 ...
 ```
 
-## Recipe processors
+### Recipe processors
 
 Anyone may write their own processor code and place it in a `ProcessorName.py` (where `ProcessorName` is the name of the processor) directory alongside one or more recipes. Recipes can refer to this processor in a Process step's `Processor` key just as they do with core processors. Any processors loaded here will take precedence over core processors.
 
@@ -31,7 +31,7 @@ Both core and recipe processors are defined in a recipe's Process item simply by
 </array>
 ```
 
-## Shared recipe processors
+### Shared recipe processors
 
 As of AutoPkg 0.4.0, it is possible to refer to a recipe processor from any other recipe, along as that recipe is also in the search path. This is done by defining the processor in a way that includes the recipe identifier that will be used to "find" the processor:
 
