@@ -112,6 +112,8 @@ If the processor is not one of the core processors, but is instead a processor i
 
 `autopkg processor-info MozillaURLProvider --recipe Firefox.download`
 
+See [Processor Locations](https://github.com/autopkg/autopkg/wiki/Processor-Locations) for more details on how AutoPkg can locate processors.
+
 We'll look at an example below:
 
 #### MozillaURLProvider
