@@ -17,6 +17,7 @@
       * [[Finding Recipes]]
       * [[Sharing Recipes]]
   * [[Running Multiple Recipes]]
+  * [[Processor Locations|Processor-Locations]]
   * **Processors**
       * [[AppDmgVersioner|Processor-AppDmgVersioner]]
       * [[BrewCaskInfoProvider|Processor-BrewCaskInfoProvider]]
