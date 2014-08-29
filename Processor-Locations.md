@@ -17,7 +17,7 @@ DmgCreator
 
 ### Recipe processors
 
-Anyone may write their own processor code and place it in a `ProcessorName.py` (where `ProcessorName` is the name of the processor) directory alongside one or more recipes. Recipes can refer to this processor in a Process step's `Processor` key just as they do with core processors. Any processors loaded here will take precedence over core processors.
+Anyone may write their own processor code and place it in a `ProcessorName.py` file, where `ProcessorName` is the name of the processor, in a directory alongside one or more recipes. Recipes can refer to this processor in a Process step's `Processor` key just as they do with core processors. Any processors loaded here will take precedence over core processors.
 
 Both core and recipe processors are defined in a recipe's Process item simply by name:
 
