@@ -1,4 +1,6 @@
-AutoPkg processors may be located in several places.
+# Processor Locations
+
+AutoPkg processors may be located in several places for use by recipes.
 
 ## AutoPkg core processors
 These ship with AutoPkg and are available to every recipe. They can be listed using the `list-processors` verb:
