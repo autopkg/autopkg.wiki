@@ -33,7 +33,7 @@ Both core and recipe processors are defined in a recipe's Process item simply by
 
 ### Shared recipe processors
 
-As of AutoPkg 0.4.0, it is possible to refer to a recipe processor from any other recipe, along as that recipe is also in the search path. This is done by defining the processor in a way that includes the recipe identifier that will be used to "find" the processor:
+As of AutoPkg 0.4.0, it is possible to refer to a recipe processor from any other recipe, as long as that recipe is also in the search path. This is done by defining the processor in a way that includes the recipe identifier that will be used to "find" the processor:
 
 ```xml
 <key>Process</key>
