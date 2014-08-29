@@ -1,10 +1,17 @@
 # PlistReader
 
 ## Description
-Extracts values from top-level keys in a plist file, and assigns to arbitrary output variables. This behavior is different from other processors that pre-define all their possible output variables. As it is often used for versioning, it defaults to extracting 'CFBundleShortVersionString' to 'version'. This can be used as a replacement for both the AppDmgVersioner and Versioner processors.
+Extracts values from top-level keys in a plist file, and assigns to
+    arbitrary output variables. This behavior is different from other
+    processors that pre-define all their possible output variables.
+    As it is often used for versioning, it defaults to extracting
+    'CFBundleShortVersionString' to 'version'. This can be used as a replacement
+    for both the AppDmgVersioner and Versioner processors.
 
 ## Input Variables
 - **plist\_keys:**
+    - **default:**
+        - **CFBundleShortVersionString:** version
     - **required:** False
     - **description:** ('Dictionary of plist values to query. Key names should match a top-level key to read. Values should be the desired output variable name. Defaults to: ', "{'CFBundleShortVersionString': 'version'}")
 - **info\_path:**

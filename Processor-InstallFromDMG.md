@@ -1,0 +1,21 @@
+# InstallFromDMG
+
+## Description
+Calls autopkginstalld to copy items from a disk image to the root
+    filesystem.
+
+## Input Variables
+- **items\_to\_copy:**
+    - **required:** True
+    - **description:** Array of dictionaries describing what is to be copied. Each item should contain 'source\_path' and 'destination\_path', and may optionally include: 'destination\_item' to rename the item on copy, and 'user', 'group' and 'mode' to explictly set those items.
+- **dmg\_path:**
+    - **required:** True
+    - **description:** Path to the disk image.
+- **download\_changed:**
+    - **required:** False
+    - **description:** download\_changed is set by the URLDownloaded processor to indicate that a new file was downloaded. If this key is set in the environment and is False or empty the installation will be skipped.
+
+## Output Variables
+- **install\_result:** Result of install request.
+
+

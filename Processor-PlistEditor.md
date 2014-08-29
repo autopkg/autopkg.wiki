@@ -1,7 +1,8 @@
 # PlistEditor
 
 ## Description
-Merges data with an input plist (which can be empty) and writes a new plist.
+Merges data with an input plist (which can be empty) and writes a new
+    plist.
 
 ## Input Variables
 - **input\_plist\_path:**

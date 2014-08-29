@@ -1,7 +1,8 @@
 # FlatPkgUnpacker
 
 ## Description
-Expands a flat package using pkgutil or xar. For xar it also optionally skips extracting the payload.
+Expands a flat package using pkgutil or xar.
+    For xar it also optionally skips extracting the payload.
 
 ## Input Variables
 - **purge\_destination:**

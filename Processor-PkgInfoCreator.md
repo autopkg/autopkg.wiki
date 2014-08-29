@@ -1,7 +1,7 @@
 # PkgInfoCreator
 
 ## Description
-Creates an Info.plist file for a package.
+Creates an PackageInfo file for a package.
 
 ## Input Variables
 - **pkgtype:**

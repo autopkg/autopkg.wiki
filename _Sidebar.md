@@ -31,6 +31,8 @@
       * [[FileMover|Processor-FileMover]]
       * [[FlatPkgPacker|Processor-FlatPkgPacker]]
       * [[FlatPkgUnpacker|Processor-FlatPkgUnpacker]]
+      * [[Installer|Processor-Installer]]
+      * [[InstallFromDMG|Processor-InstallFromDMG]]
       * [[MunkiCatalogBuilder|Processor-MunkiCatalogBuilder]]
       * [[MunkiImporter|Processor-MunkiImporter]]
       * [[MunkiInfoCreator|Processor-MunkiInfoCreator]]

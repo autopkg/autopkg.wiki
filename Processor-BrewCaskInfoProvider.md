@@ -1,7 +1,7 @@
 # BrewCaskInfoProvider
 
 ## Description
-Provides crowd-sourced URL and version info from brew-cask: https://github.com/phinze/homebrew-cask. See available apps: https://github.com/phinze/homebrew-cask/tree/master/Casks
+Provides crowd-sourced URL and version info from thousands of applications listed in brew-cask: https://github.com/caskroom/homebrew-cask. See available apps: https://github.com/caskroom/homebrew-cask/tree/master/Casks
 
 ## Input Variables
 - **cask\_name:**

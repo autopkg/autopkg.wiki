@@ -11,6 +11,7 @@ Currently only supports glob filename patterns.
     - **required:** True
     - **description:** Shell glob pattern to match files by
 - **find\_method:**
+    - **default:** glob
     - **required:** False
     - **description:** Type of pattern to match. Currently only supported type is "glob" (also the default)
 

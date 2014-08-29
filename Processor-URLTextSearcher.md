@@ -8,6 +8,7 @@ Downloads a URL and performs a regular expression match on the text.
     - **required:** True
     - **description:** URL to download
 - **result\_output\_var\_name:**
+    - **default:** match
     - **required:** False
     - **description:** The name of the output variable that is returned by the match. If not specified then a default of "match" will be used.
 - **re\_pattern:**

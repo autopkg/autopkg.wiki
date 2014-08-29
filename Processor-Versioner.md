@@ -8,6 +8,7 @@ Returns version information from a plist
     - **required:** True
     - **description:** File path to a plist. Can point to a path inside a .dmg which will be mounted.
 - **plist\_version\_key:**
+    - **default:** CFBundleShortVersionString
     - **required:** False
     - **description:** Which plist key to use; defaults to CFBundleShortVersionString
 
