@@ -16,10 +16,11 @@
       * [[Recipe-writing Guidelines|Recipe-Writing-Guidelines]]
       * [[Finding Recipes]]
       * [[Sharing Recipes]]
-  * [[Running Multiple Recipes]]
-  * [[Processor Locations|Processor-Locations]]
-  * [[Pre and post Processor|PreAndPostProcessorSupport]]
+      * [[Running Multiple Recipes]]
   * **Processors**
+      * [[Processor Locations|Processor-Locations]]
+      * [[Pre- and postprocessors|PreAndPostProcessorSupport]]
+  * **Processor Reference**
       * [[AppDmgVersioner|Processor-AppDmgVersioner]]
       * [[BrewCaskInfoProvider|Processor-BrewCaskInfoProvider]]
       * [[CodeSignatureVerifier|Processor-CodeSignatureVerifier]]
