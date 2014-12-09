@@ -1,5 +1,3 @@
-# Pre and Postprocessor Support
-
 ## Introduction
 
 The preprocessor and postprocessor options (`--pre/--preprocessor` and `--post/--postprocessor`) are advanced options for `autopkg run` allowing you to customize recipe runs without manually adding processor steps to recipe files. Instead, processors are dynamically added to the beginning (`--pre`) or end (`--post`) of each recipe in the run list. This allows you to modify the behavior of a recipe ad-hoc, without duplicating entire recipes or heavily customizing overrides with additional `Process` steps.
