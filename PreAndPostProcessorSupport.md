@@ -1,15 +1,33 @@
-Pre and post processor option are advanced options allowing you to customize recipes without by adding processor at the beginning and the end of each recipes.
+# Pre and Postprocessor Support
 
-This can allow you to change a recipe behavior without any overwrite.
+## Introduction
 
-For example, you can edit the current recipe with a preprocessor specially crafted to change a non editable variable. That what is done by the new processor MunkiSetDefaultCatalog. If you add it as a pre processor, it will look at your recipe before the run and try to update the catalog key of pkginfo.
+The preprocessor and postprocessor options (`--pre/--preprocessor` and `--post/--postprocessor`) are advanced options for `autopkg run` allowing you to customize recipe runs without manually adding processor steps to recipe files. Instead, processors are dynamically added to the beginning (`--pre`) or end (`--post`) of each recipe in the run list. This allows you to modify the behavior of a recipe ad-hoc, without duplicating entire recipes or heavily customizing overrides with additional `Process` steps.
+
+These options take the name of a processor and can be specified multiple times to prepend or append processor steps in the order that the options are given.
+
+There is no way to pass additional arguments to processors run in this context. If such a processor expects some input variable to be defined, they must be defined using either `--key` options in the same command invocation or as defaults in `com.github.autopkg`.
+
+Processors run in this context function the same as regular processors. They have full read/write access to the environment available in `self.env`.
+
+There is no support to defining these pre/postprocessors in an override or special file: they must always be explicitly given as options when running `autopkg run`. These options could be instead defined in a shell alias or wrapper script.
+
+## Example
+
+For example, you can run a recipe with a preprocessor specially crafted to change a variable that would not be possible to set in an override. This what is done by an example new processor, [MunkiSetDefaultCatalog](https://github.com/autopkg/autopkg/blob/master/Code/autopkglib/MunkiSetDefaultCatalog.py). Adding it as a preprocessor will attempt to modify the `catalogs` array in your recipe's `pkginfo` input variable if you have defined an alternate default catalog using `munkiimport --configure`.
 
 ```
-autopkg run --pre MunkiSetDefaultCatalog  AdobeFlashPlayer.munki
+autopkg run --pre MunkiSetDefaultCatalog AdobeFlashPlayer.munki
 ```
 
-By starting this command, autopkg will run MunkiSetDefaultCatalog as the first processor of AdobeFlashPlayer.munki. The pre processor here will look at the com.googlecode.munki.munkiimport/default_catalog key of the current user and use it to edit the current catalogs target set in AdobeFlashPlayer.munki (testing).
+Running the above command, AutoPkg will add `MunkiSetDefaultCatalog` to the start of the `AdobeFlashPlayer.munki` recipe run.
 
-This allow you to update the recipe who can't be customized via variable and without overwriting.
+Normally there is no way to override certain keys of a `pkginfo` input variable, as AutoPkg doesn't support dictionary or array merging of input variables in child recipes. This processor gets around this by modifying the contents of `pkginfo` at the beginning of the run, without any modifications to recipe/override files.
 
-This pre and post processor can be used for many other things like pre and post virus analysis or what ever you want.
+## Use cases
+
+Some other possible use cases for pre/postprocessors:
+
+* performing automated analysis of output files
+* signing built packages from `.pkg` recipes
+* copying recipe results to other customized locations
