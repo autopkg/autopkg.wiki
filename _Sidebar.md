@@ -40,6 +40,7 @@
       * [[MunkiInfoCreator|Processor-MunkiInfoCreator]]
       * [[MunkiInstallsItemsCreator|Processor-MunkiInstallsItemsCreator]]
       * [[MunkiPkginfoMerger|Processor-MunkiPkginfoMerger]]
+      * [[MunkiSetDefaultCatalog|Processor-MunkiSetDefaultCatalog]]
       * [[PathDeleter|Processor-PathDeleter]]
       * [[PkgCopier|Processor-PkgCopier]]
       * [[PkgCreator|Processor-PkgCreator]]

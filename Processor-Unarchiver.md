@@ -15,7 +15,7 @@ Archive decompressor for zip and common tar-compressed formats.
     - **description:** Directory where archive will be unpacked, created if necessary. Defaults to RECIPE\_CACHE\_DIR/NAME.
 - **archive\_format:**
     - **required:** False
-    - **description:** The archive format. Currently supported: 'zip', 'tar\_gzip', 'tar\_bzip2', 'tar'. If omitted, thefile extension is used to guess the format.
+    - **description:** The archive format. Currently supported: 'zip', 'tar\_gzip', 'tar\_bzip2', 'tar'. If omitted, the file extension is used to guess the format.
 
 ## Output Variables
 

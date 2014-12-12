@@ -4,6 +4,9 @@
 Verifies application bundle or installer package signature
 
 ## Input Variables
+- **DISABLE\_CODE\_SIGNATURE\_VERIFICATION:**
+    - **required:** False
+    - **description:** Skip this Processor step altogether. Typically this would be invoked using AutoPkg's defaults or via '--key' CLI options at the time of the run, rather than being defined explicitly within a recipe.
 - **requirement:**
     - **required:** False
     - **description:** A requirement string to pass to codesign. This should always be set to the original designated requirement of the application and can be determined by running:
