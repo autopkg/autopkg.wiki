@@ -4,13 +4,15 @@ Some parts of this short tutorial assume you have a working Munki repo configure
 
 ## Installation and configuration
 
-AutoPkg requires 10.6 or later. Ensure you have Git installed on your system, for the purpose of adding recipes. One way to do this is to install the Xcode Command Line tools. On Mavericks or higher, you can also install Xcode. Another way is using the [official Git installer package](http://git-scm.com/download/mac). If you install the git-scm package on Mavericks or higher, you'll need to set the GIT_PATH preference so AutoPkg can find the git tool. Typically that would be:
-
-```defaults write com.github.autopkg GIT_PATH /usr/local/git/bin/git```
+AutoPkg is distributed as an installer package, and it's recommended to also install Git for the purpose of installing and updating community recipes. AutoPkg requires 10.6 or later.
 
 ### Install AutoPkg
 
 Install the [latest pkg release](https://github.com/autopkg/autopkg/releases/latest). This will also install and load a LaunchDaemon used by AutoPkg's packaging component. This allows AutoPkg to build packages without requiring root privileges.
+
+### Install Git
+
+Git is used by AutoPkg to add new community recipe repos, and to keep them up to date. One way to install Git is to install the Xcode Command Line tools. On Mavericks or higher, you can prompt the system to install them simply by typing the `git` command, or `xcode-select --install`. If you have installed Xcode, you already have Git. Git is also available via the [official Git installer package](http://git-scm.com/download/mac).
 
 ### Optional: configure for use with Munki
 
