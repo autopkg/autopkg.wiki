@@ -18,11 +18,11 @@ If we're using Munki, we must also define the `MUNKI_REPO` preference as the pat
 
 `defaults write com.github.autopkg MUNKI_REPO /path/to/munki_repo`
 
-Also, ensure the latest [Munki tools](https://code.google.com/p/munki/downloads/list) are installed.
+Also, ensure the latest [Munki tools](https://github.com/munki/munki/releases/latest) are installed.
 
 ### Install some recipes
 
-    autopkg repo-add http://github.com/autopkg/recipes.git
+    autopkg repo-add recipes
 
 You'll see something like:
 
