@@ -15,6 +15,10 @@ Many recipes rely on the same auto-update mechanism that's available within the 
 
 So, wait a short while. To confirm for yourself, you may also check by running the application in question and seeing whether it thinks a new version is available. If it considers the version you're running to be the latest, then AutoPkg likely will as well.
 
+If you can't wait, in most cases you can override AutoPkg's download mechanism with a path to a version of the package you've downloaded manually:
+
+`autopkg run --pkg /path/to/downloaded/package <recipe>`
+
 
 ### I would like to customize a pkg recipe to add a custom preinstall/postinstall script. Can this be done with an override?
 
