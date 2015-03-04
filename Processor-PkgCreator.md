@@ -6,7 +6,7 @@ Calls autopkgserver to create a package.
 ## Input Variables
 - **pkg\_request:**
     - **required:** True
-    - **description:** A package request dictionary. See Code/autopkgserver/autopkgserver for more details.
+    - **description:** A package request dictionary. See [Code/autopkgserver/autopkgserver](https://github.com/autopkg/autopkg/blob/master/Code/autopkgserver/autopkgserver) for more details.
 - **force\_pkg\_build:**
     - **required:** False
     - **description:** When set, this forces building a new package even if a package already exists in the output directory with the same identifier and version number. Defaults to False
