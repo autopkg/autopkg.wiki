@@ -30,4 +30,4 @@ It's possible that in the future, there will be a mechanism available to support
 
 ### This recipe used to work, but now it doesn't. What should I try?
 
-Don't despair! The repo that the recipe came from may have updated to make things work again. Try `autopkg repo-update <name of repo that has recipe in question>` or just `autopkg repo-update --all`. Sometimes it's the case that you've created an override and a repo-update actually causes a conflict which makes it fail. You should open an issue on the author of the recipe in questions repo so they can assist you.
+Don't despair! The repo that the recipe came from may have updated to make things work again. Try `autopkg repo-update <name of repo that has recipe in question>` or just `autopkg repo-update all`. Sometimes it's the case that you've created an override and a repo-update actually causes a conflict which makes it fail. You should open an issue on the author of the recipe in questions repo so they can assist you.
