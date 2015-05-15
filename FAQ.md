@@ -27,3 +27,7 @@ Not currently. The [[PkgCreator processor|Processor-PkgCreator]] can take a path
 Because an override can't replace an entire step of a recipe, it's necessary to make your own modified copy of the pkg recipe. Making a new recipe and using the pkg recipe as a `ParentRecipe` is possible, however when the steps from the parent recipe run a package will still be built, so the pkg building will happen twice, once by the parent recipe and once in your recipe with its modifications.
 
 It's possible that in the future, there will be a mechanism available to support this. An alternate approach is to package your script(s) separately from the update such that they need not be bundled along with every application update.
+
+### This recipe used to work, but now it doesn't. What should I try?
+
+Don't despair! The repo that the recipe came from may have updated to make things work again. Try `autopkg repo-update <name of repo that has recipe in question>` or just `autopkg repo-update --all`. Sometimes it's the case that you've created an override and a repo-update actually causes a conflict which makes it fail. You should open an issue on the author of the recipe in questions repo so they can assist you.
