@@ -7,7 +7,7 @@ Please first check the following in your own repo:
 
 To migrate your repo to the AutoPkg org:
 
-1. [Submit an issue](https://github.com/autopkg/autopkg/issues/new) requesting that we add/fork your repo.
+1. [Submit an issue](https://github.com/autopkg/autopkg/issues/new) requesting that we add/fork your repo. Please include the URL of the repo you wish us to fork!
 1. We'll duplicate the repo, give it a name like "username-recipes," and give you full write access to the repo. Indicate if whether you'd like a different name for the recipes (for example, if your repo has a specific collection or "category" of software).
 1. Leave your original repo around, but update its README to give the new repo location and a warning that the recipes in the old repo will either go away or no longer be updated at their original location. There's no reason to keep the recipes around at the old location, and people using your old recipe repos will need to update their repos in AutoPkg with the new location.
 1. If your old repo was added to AutoPkg using `repo-add`, then the simplest way to switch to using the new location is to `repo-delete` it and `repo-add` the new one:
