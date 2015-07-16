@@ -20,6 +20,7 @@
   * **Processors**
       * [[Processor Locations|Processor-Locations]]
       * [[Pre- and postprocessors|PreAndPostProcessorSupport]]
+      * [[Processor Summary Reporting|Processor-Summary-Reporting]]
   * **Processor Reference**
       * [[AppDmgVersioner|Processor-AppDmgVersioner]]
       * [[BrewCaskInfoProvider|Processor-BrewCaskInfoProvider]]
