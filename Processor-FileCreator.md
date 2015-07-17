@@ -10,6 +10,9 @@ Create a file.
 - **file\_path:**
     - **required:** True
     - **description:** Path to a file to create.
+- **file\_mode:**
+    - **required:** False
+    - **description:** String. Numeric mode for file in octal format.
 
 ## Output Variables
 

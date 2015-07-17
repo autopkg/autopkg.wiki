@@ -34,6 +34,7 @@
       * [[FileMover|Processor-FileMover]]
       * [[FlatPkgPacker|Processor-FlatPkgPacker]]
       * [[FlatPkgUnpacker|Processor-FlatPkgUnpacker]]
+      * [[GitHubReleasesInfoProvider|Processor-GitHubReleasesInfoProvider]]
       * [[Installer|Processor-Installer]]
       * [[InstallFromDMG|Processor-InstallFromDMG]]
       * [[MunkiCatalogBuilder|Processor-MunkiCatalogBuilder]]

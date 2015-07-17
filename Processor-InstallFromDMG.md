@@ -13,9 +13,12 @@ Calls autopkginstalld to copy items from a disk image to the root
     - **description:** Path to the disk image.
 - **download\_changed:**
     - **required:** False
-    - **description:** download\_changed is set by the URLDownloaded processor to indicate that a new file was downloaded. If this key is set in the environment and is False or empty the installation will be skipped.
+    - **description:** download\_changed is set by the URLDownloader processor to indicate that a new file was downloaded. If this key is set in the environment and is False or empty the installation will be skipped.
 
 ## Output Variables
-- **install\_result:** Result of install request.
+- **install\_result:**
+    - **description:** Result of install request.
+- **install\_from\_dmg\_summary\_result:**
+    - **description:** Description of interesting results.
 
 

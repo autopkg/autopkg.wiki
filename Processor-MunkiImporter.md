@@ -44,5 +44,7 @@ Imports a pkg or dmg to the Munki repo.
     - **description:** The repo path where the pkginfo was written. Empty if item not imported.
 - **munki\_info:**
     - **description:** The pkginfo property list. Empty if item not imported.
+- **munki\_importer\_summary\_result:**
+    - **description:** Description of interesting results.
 
 

@@ -29,5 +29,7 @@ Downloads a URL to the specified download\_dir.
     - **description:** Path to the downloaded file.
 - **etag:**
     - **description:** etag header for the downloaded item.
+- **url\_downloader\_summary\_result:**
+    - **description:** Description of interesting results.
 
 
