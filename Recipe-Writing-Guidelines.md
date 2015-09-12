@@ -46,9 +46,9 @@ Assuming you are sharing your recipe, consider these variable names to be your r
 
 ### Versions
 
-Sometimes a recipe may not be useful only for retrieving the latest update, but a specific previous version – especially if this version is a prerequisite to the latest update. For example, Office 2011 updates after 14.1.0 mostly require at least 14.1.0 to be installed first. Maybe you don't yet have this update in your repo and would like to get it the same way AutoPkg gets the latest updates. The recipe-specific processor included with the [MSOffice2011Updates](https://github.com/autopkg/recipes/tree/master/MSOffice2011Updates) recipes makes use of the same metadata XML feed used by Microsoft's own Auto-Updater, and is therefore able to pull the same versions it exposes.
+Pardon that this topic may be a bit confusing as software versioning (which can use the [semantic versioning](http://semver.org) convention to denote compatibility among other concepts) is not guaranteed to line up with package versions. Sometimes a recipe may not be useful only for retrieving the latest update, but a specific previous version – especially if this version is a prerequisite to the latest update. For example, Office 2011 updates after 14.1.0 mostly require at least 14.1.0 to be installed first. Maybe you don't yet have this update in your repo and would like to get it the same way AutoPkg gets the latest updates. The recipe-specific processor included with the [MSOffice2011Updates](https://github.com/autopkg/recipes/tree/master/MSOffice2011Updates) recipes makes use of the same metadata XML feed used by Microsoft's own Auto-Updater, and is therefore able to pull the same versions it exposes.
 
-If your recipe is able to pull alternate versions, provide this capability with a `VERSION` Input variable, which defaults to `latest`.
+If your recipe is able to pull alternate versions, provide this capability with a `VERSION` Input variable, (in comparison to the lowercase variant for internal usage by autopkg processors) which defaults to `latest`.
 
 If an intermediate update is required, it's possible to do a one-off override of `VERSION` with the `-k/--key` option:
 
