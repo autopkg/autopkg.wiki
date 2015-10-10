@@ -14,6 +14,7 @@
       * [[Recipe Naming Conventions]]
       * [[Recipe Overrides]]
       * [[Recipe-writing Guidelines|Recipe-Writing-Guidelines]]
+      * [[Using CodeSignatureVerification]]
       * [[Finding Recipes]]
       * [[Sharing Recipes]]
       * [[Running Multiple Recipes]]
