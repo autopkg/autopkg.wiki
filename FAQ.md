@@ -31,3 +31,12 @@ It's possible that in the future, there will be a mechanism available to support
 ### This recipe used to work, but now it doesn't. What should I try?
 
 Don't despair! The repo containing the recipe may have been updated to fix the issue. Try `autopkg repo-update <repo-name>` or just `autopkg repo-update all`. It's also possible that you have an override for the recipe and a recent recipe update has caused a conflict with your override. First check the documentation for the version of the recipe you have by looking at the description printed out with `autopkg info <recipe>`. If it's still unclear as to why the recipe is not working, you can find the author's recipe repo [on GitHub](https://github.com/autopkg) and open an issue.
+
+### I'm behind a proxy and recipes seem to be not working.
+
+You should set `http_proxy` and/or `https_proxy` environment variables so that AutoPkg code that makes requests to servers will use them. You can either set them at the same time as the command invocation:
+
+`http_proxy=my.proxy:port autopkg run <recipe>`
+
+Or you may prefer to export these as is suggested in [this StackOverflow thread](http://stackoverflow.com/questions/9445489/linux-curl-command-with-proxy).
+
