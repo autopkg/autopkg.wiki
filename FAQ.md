@@ -34,9 +34,9 @@ Don't despair! The repo containing the recipe may have been updated to fix the i
 
 ### I'm behind a proxy and recipes seem to be not working.
 
-You should set `http_proxy` and/or `https_proxy` environment variables so that AutoPkg code that makes requests to servers will use them. You can either set them at the same time as the command invocation:
+You should set `http_proxy` and/or `https_proxy` environment variables so that AutoPkg code that makes requests to servers (Python's `urllib2` module and possibly the `curl` binary) will use them. You can either set them at the same time as the command invocation:
 
 `http_proxy=my.proxy:port autopkg run <recipe>`
 
-Or you may prefer to export these as is suggested in [this StackOverflow thread](http://stackoverflow.com/questions/9445489/linux-curl-command-with-proxy).
+Or you may prefer to export these as is suggested in [this StackOverflow thread](http://stackoverflow.com/questions/9445489/linux-curl-command-with-proxy), so that they will be used with every invocation of `autopkg` or `curl`
 
