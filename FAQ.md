@@ -20,6 +20,14 @@ If you can't wait, in most cases you can override AutoPkg's download mechanism w
 `autopkg run --pkg /path/to/downloaded/package <recipe>`
 
 
+### Can I change recipe to do *X* instead of *Y*? Is that what [overrides](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides) can do?
+
+Possibly, the best way to know is by checking the recipe with `autopkg info [recipe name]` for the `Input` stanza to see if what you're trying to modify is listed in that section. If it is, congrats! As described [here](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides), running `make-override` will provide you with a template you can make your changes in.
+If not, you could do any of the following: 
++ Modify the recipe directly (not recommended, since it could cause difficulty when running a repo-update)
++ File an issue at the GitHub repo that the recipe came from (usually `https://github.com/autopkg/[repo name]`)
++ Fork the repo and add that flexibility in, sending a Pull Request to the originating repo to start the conversation with (very much recommended, tips [here](https://www.afp548.com/2014/08/05/look-less-silly-on-github/)).
+
 ### I would like to customize a pkg recipe to add a custom preinstall/postinstall script. Can this be done with an override?
 
 Not currently. The [[PkgCreator processor|Processor-PkgCreator]] can take a path to a scripts directory, but this is passed in as a [dictionary key](https://github.com/autopkg/autopkg/blob/812565979d73a3859b86ba1f2896dc737ed49c5b/Code/autopkgserver/autopkgserver#L69-L71) to the `pkg_request` variable. This means that the step of the recipe that runs the PkgCreator processor must be replaced with one that provides a path to the scripts directory.
@@ -39,4 +47,3 @@ You should set `http_proxy` and/or `https_proxy` environment variables so that A
 `http_proxy=my.proxy:port autopkg run <recipe>`
 
 Or you may prefer to export these as is suggested in [this StackOverflow thread](http://stackoverflow.com/questions/9445489/linux-curl-command-with-proxy), so that they will be used with every invocation of `autopkg` or `curl`
-
