@@ -20,7 +20,7 @@ If you can't wait, in most cases you can override AutoPkg's download mechanism w
 `autopkg run --pkg /path/to/downloaded/package <recipe>`
 
 
-### Can I change a recipe to do *X* instead of *Y*? Is that what [overrides](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides) are for?
+### Can I change a recipe to do *X* instead of *Y*? Do I use [overrides](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides) for that?
 
 Possibly. The best way to know is by checking the recipe with `autopkg info [recipe name]` for the `Input` stanza to see if what you're trying to modify is listed in that section. If it is, congratulations! As described [here](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides), running `make-override` will provide you with a template you can make your changes in.
 If not, you could do any of the following: 
@@ -47,3 +47,7 @@ You should set `http_proxy` and/or `https_proxy` environment variables so that A
 `http_proxy=my.proxy:port autopkg run <recipe>`
 
 Or you may prefer to export these as is suggested in [this StackOverflow thread](http://stackoverflow.com/questions/9445489/linux-curl-command-with-proxy), so that they will be used with every invocation of `autopkg` or `curl`
+
+### Can I fetch multiple variations of the same product, e.g. Office 2016 delta updates/full installers?
+
+(Once they release them, rumor has it it's coming with 15.18.1...) yes, and again, overrides are the way in which you'd go about doing so. It's similar to the workflow for [AppStore Apps](https://github.com/autopkg/nmcspadden-recipes#appstoreapp-recipe), in that you use the `--name` option when making your override, to denote what option in particular you're taking advantage of. You can run that override by its name just like any other recipe.
