@@ -51,3 +51,7 @@ Or you may prefer to export these as is suggested in [this StackOverflow thread]
 ### Can I fetch multiple variations of the same product, e.g. Office 2016 delta updates/full installers?
 
 (Once they release them, rumor has it it's coming with 15.18.1...) yes, and again, overrides are the way in which you'd go about doing so. It's similar to the workflow for [AppStore Apps](https://github.com/autopkg/nmcspadden-recipes#appstoreapp-recipe), in that you use the `--name` option when making your override, to denote what option in particular you're taking advantage of. You can run that override by its name just like any other recipe.
+
+### I'm getting a failure message "Code signature verification failed. Note that all verifications can be disabled by setting the variable DISABLE_CODE_SIGNATURE_VERIFICATION to a non-empty value". What should I do?
+
+Please review the last section on this page: [Using CodeSignatureVerification](https://github.com/autopkg/autopkg/wiki/Using-CodeSignatureVerification#disabling-codesignatureverification-in-an-existing-recipe)
