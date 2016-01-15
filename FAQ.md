@@ -22,7 +22,7 @@ If you can't wait, in most cases you can override AutoPkg's download mechanism w
 
 ### Can I change a recipe to do *X* instead of *Y*? Do I use [overrides](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides) for that?
 
-Possibly. The best way to know is by checking the recipe with `autopkg info [recipe name]` for the `Input` stanza to see if what you're trying to modify is listed in that section. If it is, congratulations! As described [here](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides), running `make-override` will provide you with a template you can make your changes in.
+Check the next FAQ as well, but it's possible that you can. The best way to know is by checking the recipe with `autopkg info [recipe name]` for the `Input` stanza to see if what you're trying to modify is listed in that section. If it is, congratulations! As described [here](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides), running `make-override` will provide you with a template you can make your changes in.
 If not, you could do any of the following: 
 + Modify the recipe directly (not recommended, since it could cause difficulty when running a repo-update)
 + File an issue at the GitHub repo that the recipe came from (usually `https://github.com/autopkg/[repo name]`)
