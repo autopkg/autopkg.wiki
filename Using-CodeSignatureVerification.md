@@ -91,7 +91,7 @@ You can use `codesign` to evaluate self-signed signatures given a proper require
 - `certificate leaf[field.1.2.840.113635.100.6.1.9]` means that the leaf (the private Developer ID certificate) must have a particular field present.
 - `certificate leaf[subject.OU] = "8XXWJ76X9Y"` means that the leaf must have a specific subject value of "8XXWJ76X9Y" in the Organizational Unit field.
 
-##How installer package (.pkg) verification works
+###How installer package (.pkg) verification works
 
 **CodeSignatureVerifier key:** `expected_authority_names`
 
@@ -105,7 +105,7 @@ You can use `codesign` to evaluate self-signed signatures given a proper require
 
 Installer package verification uses the `pkgutil` tool, which verifies that the item hasn't been tampered with and if it is trusted by the system as correctly signed with Apple at the root of trust. This check is done first and it must pass. Only if the package is valid and trusted with Apple as the root is the expected_authority_names array used and matched against the strings we'd get back after running pkgutil.
 
-##Disabling CodeSignatureVerification in an existing recipe
+###Disabling CodeSignatureVerification in an existing recipe
 
 It is possible to disable Code Signature Verification in a shared recipe that uses the CodeSignatureVerification processor. If you want to do this on every run, create an override to the recipe in question and add the following input key pair:
 
