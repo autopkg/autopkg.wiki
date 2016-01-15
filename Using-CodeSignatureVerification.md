@@ -105,7 +105,7 @@ You can use `codesign` to evaluate self-signed signatures given a proper require
 
 Installer package verification uses the `pkgutil` tool, which verifies that the item hasn't been tampered with and if it is trusted by the system as correctly signed with Apple at the root of trust. This check is done first and it must pass. Only if the package is valid and trusted with Apple as the root is the expected_authority_names array used and matched against the strings we'd get back after running pkgutil.
 
-###Disabling CodeSignatureVerification in an existing recipe
+##Disabling CodeSignatureVerification in an existing recipe
 
 It is possible to disable Code Signature Verification in a shared recipe that uses the CodeSignatureVerification processor. If you want to do this on every run, create an override to the recipe in question and add the following input key pair:
 
