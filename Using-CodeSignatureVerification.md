@@ -107,7 +107,7 @@ Installer package verification uses the `pkgutil` tool, which verifies that the 
 
 ###Disabling CodeSignatureVerification in an existing recipe
 
-It is possible to disable Code Signature Verification in a shared recipe that uses the CodeSignatureVerification processor. If you want to do this on every run, create an override to the recipe in question and add the following input key pair:
+It is possible to disable Code Signature Verification in an override or with the command line [`-k/--key`](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides#command-line-the--k--key-option) option. If you want to do this on every run, create an override for the recipe in question and add the following key pair in the `Input` stanza:
 
 ````
         <key>DISABLE_CODE_SIGNATURE_VERIFICATION</key>
@@ -116,8 +116,8 @@ It is possible to disable Code Signature Verification in a shared recipe that us
 
 The value listed as "True" in this example can be any non-empty value.
 
-If you only want to disable the CodeSignatureVerification processor on a single run, you can specify that option as a part of the `autopkg run` command. For example,
+If you only want to disable the CodeSignatureVerification processor part for a single run, you can specify that option like this:
 
 ````
-autopkg run -k DISABLE_CODE_SIGNATURE_VERIFICATION=1 recipename.munki`
+autopkg run -k DISABLE_CODE_SIGNATURE_VERIFICATION=1 [recipename]`
 ```
