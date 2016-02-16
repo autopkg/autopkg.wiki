@@ -55,4 +55,4 @@ If an intermediate update is required, it's possible to do a one-off override of
 `autopkg run -k VERSION=14.1.0 MSOffice2011Updates.munki`
 
 
-For examples on how this is done in recipe-specific processors, the processors used for [Office 2011](https://github.com/autopkg/recipes/blob/master/MSOffice2011Updates/MSOffice2011UpdateInfoProvider.py) and [Adobe Acrobat](https://github.com/autopkg/recipes/blob/master/AdobeAcrobatPro/AdobeAcrobatProUpdateInfoProvider.py) recipes are a good place to look.
+For examples on how this is done in recipe-specific processors, the processors used for [Office 2011](https://github.com/autopkg/recipes/blob/master/MSOfficeUpdates/MSOffice2011UpdateInfoProvider.py) and [Adobe Acrobat](https://github.com/autopkg/recipes/blob/master/AdobeAcrobatPro/AdobeAcrobatProUpdateInfoProvider.py) recipes are a good place to look.
