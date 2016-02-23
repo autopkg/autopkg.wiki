@@ -17,6 +17,6 @@ Currently only supports glob filename patterns.
 
 ## Output Variables
 - **found\_filename:**
-    - **description:** Found filename
+    - **description:** Full path of found filename
 
 
