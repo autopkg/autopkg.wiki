@@ -14,7 +14,7 @@ _While not a processor itself, [this](https://github.com/autopkg/jazzace-recipes
 
 ### Generic Utilities
 
-[@homebysix](https://github.com/homebysix)'s [VersionSplitter](https://github.com/autopkg/homebysix-recipes/blob/master/VersionSplitter/VersionSplitter.py) and [SourceForgeURLProvider](https://github.com/autopkg/homebysix-recipes/blob/master/SourceForgeURLProvider/SourceForgeURLProvider.py)
+[@homebysix](https://github.com/homebysix)'s [VersionSplitter](https://github.com/autopkg/homebysix-recipes/blob/master/VersionSplitter/VersionSplitter.py), [GoToMeetingURLProvider](https://github.com/autopkg/homebysix-recipes/blob/ffb0c7f044e2f36b917c6b5d33b0ee7434124068/GoToMeeting/GoToMeetingURLProvider.py), and [SourceForgeURLProvider](https://github.com/autopkg/homebysix-recipes/blob/master/SourceForgeURLProvider/SourceForgeURLProvider.py).
 
 [@cgerke](https://github.com/cgerke)'s [PkgDistributionCreator](https://github.com/autopkg/cgerke-recipes/blob/master/SharedProcessors/PkgDistributionCreator.py)
 
