@@ -20,7 +20,7 @@ _While not a processor itself, [this](https://github.com/autopkg/jazzace-recipes
 
 While these were part of an early PR that has not seen activity in some time, [@paulsuh](https://github.com/paulsuh) has many interesting processors [here](https://github.com/autopkg/autopkg/compare/master...paulsuh:master) like the PkgSigner and (munki-specific) PkgInfoTemplateCreator processors
 
-[@n8felton](https://github.com/n8felton)'s [AppleSupportDownloadInfoProvider](https://github.com/autopkg/n8felton-recipes/blob/master/SharedProcessors/AppleSupportDownloadInfoProvider.py) primarily helps with fetching the Apple-provided printer drivers for various vendors 
+[@n8felton](https://github.com/n8felton)'s [AppleSupportDownloadInfoProvider](https://github.com/autopkg/n8felton-recipes/blob/master/SharedProcessors/AppleSupportDownloadInfoProvider.py) primarily helps with fetching the Apple-provided printer drivers for various vendors, but can be used for some other Apple downloads (e.g., Pro Video Formats)
 
 [@keeleysam](https://github.com/keeleysam)'s [MunkiPkginfoReceiptsEditor](https://github.com/autopkg/keeleysam-recipes/blob/master/GoogleTalkPlugin/MunkiPkginfoReceiptsEditor.py)
 
