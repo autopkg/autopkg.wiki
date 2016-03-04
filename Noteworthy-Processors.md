@@ -19,3 +19,5 @@ SCCM(!)-Specific [CmmacCreator](https://github.com/autopkg/cgerke-recipes/blob/m
 While these were part of an early PR that has not seen activity in some time, [@paulsuh](https://github.com/paulsuh) has many interesting processors [here](https://github.com/autopkg/autopkg/compare/master...paulsuh:master) like the PkgSigner and (munki-specific) PkgInfoTemplateCreator processors
 
 [@n8felton's](https://github.com/n8felton) [AppleSupportDownloadInfoProvider](https://github.com/autopkg/n8felton-recipes/blob/master/SharedProcessors/AppleSupportDownloadInfoProvider.py)
+
+[@keeleysam's](https://github.com/keeleysam) [MunkiPkginfoReceiptsEditor](https://github.com/autopkg/keeleysam-recipes/blob/master/GoogleTalkPlugin/MunkiPkginfoReceiptsEditor.py)
