@@ -10,6 +10,8 @@ LanRev (Formerly AbsoluteManage)-Specific [LANRevImporter](https://github.com/jb
 
 Microsoft SCCM (System Center Configuration Manager 2012)-Specific [CmmacCreator](https://github.com/autopkg/cgerke-recipes/blob/master/SharedProcessors/CmmacCreator.py) via [Technet](https://technet.microsoft.com/en-au/library/jj687950.aspx)
 
+BigFix-Specific [AutoPkgBESEngine](https://github.com/CLCMacTeam/AutoPkgBESEngine) and related [tools]( https://github.com/autopkg/hansen-m-recipes/tree/master/SharedProcessors )
+
 _While not a processor itself, [this](https://github.com/autopkg/jazzace-recipes/blob/master/Template.ds.recipe) recipe by [@jazzace](https://github.com/jazzace) is an example of one workflow you could use to seed your DeployStudio repo with packages_
 
 ### Generic Utilities
