@@ -16,6 +16,6 @@ SCCM(!)-Specific [CmmacCreator](https://github.com/autopkg/cgerke-recipes/blob/m
 
 [@cgerke's](https://github.com/cgerke) [PkgDistributionCreator](https://github.com/autopkg/cgerke-recipes/blob/master/SharedProcessors/PkgDistributionCreator.py)
 
-While these were part of an early PR that has not seen activity in some time, [@paulsuh](https://github.com/paulsuh) has many interesting processors [here](https://github.com/autopkg/autopkg/compare/master...paulsuh:master) like the munki-specific PkgInfoTemplateCreator and PkgSigner processors
+While these were part of an early PR that has not seen activity in some time, [@paulsuh](https://github.com/paulsuh) has many interesting processors [here](https://github.com/autopkg/autopkg/compare/master...paulsuh:master) like the PkgSigner and (munki-specific) PkgInfoTemplateCreator processors
 
 [@n8felton's](https://github.com/n8felton) [AppleSupportDownloadInfoProvider](https://github.com/autopkg/n8felton-recipes/blob/master/SharedProcessors/AppleSupportDownloadInfoProvider.py)
