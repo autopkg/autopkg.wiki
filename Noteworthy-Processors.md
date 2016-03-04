@@ -10,4 +10,4 @@ LanRev (Formerly AbsoluteManage)-Specific [LANRevImporter](https://github.com/jb
 
 ### Generic Utilities
 
-homebysix's [VersionSplitter](https://github.com/autopkg/homebysix-recipes/blob/master/VersionSplitter/VersionSplitter.py)
+homebysix's [VersionSplitter](https://github.com/autopkg/homebysix-recipes/blob/master/VersionSplitter/VersionSplitter.py) and [SourceForgeURLProvider](https://github.com/autopkg/homebysix-recipes/blob/master/SourceForgeURLProvider/SourceForgeURLProvider.py)
