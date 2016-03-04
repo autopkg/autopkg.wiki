@@ -1,4 +1,4 @@
-As this is community-modifiable, we encourage writers of processors that would be of use to folks outside of the core autopkg recipes to list them here. Some will be very specific to a management system, others are utilities that are widely applicable to the tasks needed to process one or more vendors products. The two are broken down below:
+There are tasks that recipe writers have found helpful when handling management systems and specific workflows or products. As described in [Processor Locations](https://github.com/autopkg/autopkg/wiki/Processor-Locations), anyone can make their own helper processors and use them across multiple recipes as needed. You therefore sometimes will not need to solve the same problem others already have to process a particular product or perform a function. This page, which is community-modifiable by anyone with a GitHub account, encourages writers of processors that would be of use to folks outside of the core autopkg recipes to list them here.
 
 ### Management-System Specific
 
@@ -9,6 +9,8 @@ FileWave-specific [FileWaveImporter](https://github.com/autopkg/filewave/blob/ma
 LanRev (Formerly AbsoluteManage)-Specific [LANRevImporter](https://github.com/jbaker10/LANrevImporter/blob/master/LANrevImporter.py)
 
 Microsoft SCCM (System Center Configuration Manager 2012)-Specific [CmmacCreator](https://github.com/autopkg/cgerke-recipes/blob/master/SharedProcessors/CmmacCreator.py) via [Technet](https://technet.microsoft.com/en-au/library/jj687950.aspx)
+
+_While not a processor itself, [this](https://github.com/autopkg/jazzace-recipes/blob/master/Template.ds.recipe) recipe by [@jazzace](https://github.com/jazzace) is an example of one workflow you could use to seed your DeployStudio repo with packages_
 
 ### Generic Utilities
 
@@ -21,3 +23,5 @@ While these were part of an early PR that has not seen activity in some time, [@
 [@n8felton's](https://github.com/n8felton) [AppleSupportDownloadInfoProvider](https://github.com/autopkg/n8felton-recipes/blob/master/SharedProcessors/AppleSupportDownloadInfoProvider.py)
 
 [@keeleysam's](https://github.com/keeleysam) [MunkiPkginfoReceiptsEditor](https://github.com/autopkg/keeleysam-recipes/blob/master/GoogleTalkPlugin/MunkiPkginfoReceiptsEditor.py)
+
+[Facebook's IT Client Platform Engineering](https://github.com/facebook/IT-CPE) has many different utility functions that they've collected [here](https://github.com/facebook/Recipes-for-AutoPkg/tree/master/Shared_Processors), including wrappers for rsync, generating sha checksum's, appending files to payloads, etcetera 
