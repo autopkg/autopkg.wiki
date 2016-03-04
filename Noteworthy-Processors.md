@@ -13,3 +13,5 @@ LanRev (Formerly AbsoluteManage)-Specific [LANRevImporter](https://github.com/jb
 homebysix's [VersionSplitter](https://github.com/autopkg/homebysix-recipes/blob/master/VersionSplitter/VersionSplitter.py) and [SourceForgeURLProvider](https://github.com/autopkg/homebysix-recipes/blob/master/SourceForgeURLProvider/SourceForgeURLProvider.py)
 
 While these were part of an early PR that has not seen activity in some time, @paulsuh has many interesting processors [here](https://github.com/autopkg/autopkg/compare/master...paulsuh:master) like the munki-specific PkgInfoTemplateCreator and PkgSigner processors
+
+n8felton's [AppleSupportDownloadInfoProvider](https://github.com/autopkg/n8felton-recipes/blob/master/SharedProcessors/AppleSupportDownloadInfoProvider.py)
