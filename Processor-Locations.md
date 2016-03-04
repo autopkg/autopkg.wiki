@@ -51,4 +51,4 @@ This functionality makes it possible for an author to write a general-purpose pr
 
 It may be desirable for such a processor to have a "stub" recipe written alongside it, so that this can be used as a generic namespace with which to find the recipe.
 
-See [here](https://github.com/autopkg/recipes/tree/master/SampleSharedProcessor) for an example of such a processor and stub recipe.
+See [here](https://github.com/autopkg/recipes/tree/master/SampleSharedProcessor) for an example of such a processor and stub recipe. Some noteworthy processors outside of the ones provided with the core autopkg tools are listed [here](https://github.com/autopkg/autopkg/wiki/Noteworthy-Processors). 
