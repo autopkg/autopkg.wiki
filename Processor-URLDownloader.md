@@ -19,6 +19,9 @@ Downloads a URL to the specified download\_dir.
 - **request\_headers:**
     - **required:** False
     - **description:** Optional dictionary of headers to include with the download request.
+- **DISABLE\_LAST\_MODIFIED\_ETAG\_CHECKS**
+    - **required:** False
+    - **description:** If True, a server's ETag and Last-Modified headers will not be checked to verify whether a download is newer than a cached item, and only Content-Length (filesize) will be used. This is useful for cases where a download always redirects to different mirrors, which could cause items to be needlessly re-downloaded. Defaults to False.
 
 ## Output Variables
 - **download\_changed:**
