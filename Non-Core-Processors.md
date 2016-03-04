@@ -1,0 +1,11 @@
+As this is community-modifiable, we encourage writers of processors that would be of use to folks outside of the core autopkg recipes to list them here. Some will be very specific to a management system, others are utilities that are widely applicable to the tasks needed to process one or more vendors products. The two are broken down below:
+
+### Management-System Specific
+
+JAMF Casper Suite-Specific [JSSImporter](https://github.com/sheagcraig/JSSImporter)
+FileWave-specific [FileWaveImporter](https://github.com/autopkg/filewave/blob/master/FWTool/FileWaveImporter.py) and related tools(https://github.com/autopkg/filewave/tree/master/FWTool)
+LanRev (Formerly AbsoluteManage)-Specific [LANRevImporter](https://github.com/jbaker10/LANrevImporter/blob/master/LANrevImporter.py)
+
+### Generic Utilities
+
+homebysix's [VersionSplitter](https://github.com/autopkg/homebysix-recipes/blob/master/VersionSplitter/VersionSplitter.py)
