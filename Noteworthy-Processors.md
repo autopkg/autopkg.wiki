@@ -3,7 +3,9 @@ As this is community-modifiable, we encourage writers of processors that would b
 ### Management-System Specific
 
 JAMF Casper Suite-Specific [JSSImporter](https://github.com/sheagcraig/JSSImporter)
+
 FileWave-specific [FileWaveImporter](https://github.com/autopkg/filewave/blob/master/FWTool/FileWaveImporter.py) and related tools(https://github.com/autopkg/filewave/tree/master/FWTool)
+
 LanRev (Formerly AbsoluteManage)-Specific [LANRevImporter](https://github.com/jbaker10/LANrevImporter/blob/master/LANrevImporter.py)
 
 ### Generic Utilities
