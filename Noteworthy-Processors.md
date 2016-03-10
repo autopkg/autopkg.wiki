@@ -10,6 +10,8 @@ LanRev (Formerly AbsoluteManage)-Specific [LANRevImporter](https://github.com/jb
 
 Microsoft SCCM (System Center Configuration Manager 2012)-Specific [CmmacCreator](https://github.com/autopkg/cgerke-recipes/blob/master/SharedProcessors/CmmacCreator.py) via [Technet](https://technet.microsoft.com/en-au/library/jj687950.aspx)
 
+Munki-specific [@keeleysam](https://github.com/keeleysam)'s [MunkiPkginfoReceiptsEditor](https://github.com/autopkg/keeleysam-recipes/blob/master/GoogleTalkPlugin/MunkiPkginfoReceiptsEditor.py) allows the modification of receipts key in a Munki pkginfo
+
 BigFix-Specific [AutoPkgBESEngine](https://github.com/CLCMacTeam/AutoPkgBESEngine) and related [tools]( https://github.com/autopkg/hansen-m-recipes/tree/master/SharedProcessors )
 
 _While not a processor itself, [this](https://github.com/autopkg/jazzace-recipes/blob/master/Template.ds.recipe) recipe by [@jazzace](https://github.com/jazzace) is an example of one workflow you could use to seed your DeployStudio repo with packages_
@@ -25,8 +27,6 @@ _While not a processor itself, [this](https://github.com/autopkg/jazzace-recipes
 While these were part of an early PR that has not seen activity in some time, [@paulsuh](https://github.com/paulsuh) has many interesting processors [here](https://github.com/autopkg/autopkg/compare/master...paulsuh:master) like the PkgSigner and (munki-specific) PkgInfoTemplateCreator processors
 
 [@n8felton](https://github.com/n8felton)'s [AppleSupportDownloadInfoProvider](https://github.com/autopkg/n8felton-recipes/blob/master/SharedProcessors/AppleSupportDownloadInfoProvider.py) primarily helps with fetching the Apple-provided printer drivers for various vendors, but can be used for some other Apple downloads (e.g., Pro Video Formats)
-
-[@keeleysam](https://github.com/keeleysam)'s [MunkiPkginfoReceiptsEditor](https://github.com/autopkg/keeleysam-recipes/blob/master/GoogleTalkPlugin/MunkiPkginfoReceiptsEditor.py)
 
 It's a bit meta, but [@sheagcraig](https://github.com/sheagcraig)'s [OptionSelector](https://github.com/autopkg/sheagcraig-recipes/blob/master/Eclipse/OptionSelector.py) processor can select options used by subsequent processing steps
 
