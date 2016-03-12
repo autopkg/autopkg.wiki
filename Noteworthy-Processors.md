@@ -1,6 +1,6 @@
 There are tasks that recipe writers have found helpful when handling management systems and specific workflows or products. As described in [Processor Locations](https://github.com/autopkg/autopkg/wiki/Processor-Locations), anyone can make their own helper processors and use them across multiple recipes as needed. You therefore sometimes will not need to solve the same problem others already have to process a particular product or perform a function. This page, which is community-modifiable by anyone with a GitHub account, encourages writers of processors that would be of use to folks outside of the core autopkg recipes to list them here.
 
-### Management-System Specific
+### Management-System Related
 
 JAMF Casper Suite-Specific [JSSImporter](https://github.com/sheagcraig/JSSImporter)
 
@@ -10,9 +10,9 @@ LanRev (Formerly AbsoluteManage)-Specific [LANRevImporter](https://github.com/jb
 
 Microsoft SCCM (System Center Configuration Manager 2012)-Specific [CmmacCreator](https://github.com/autopkg/cgerke-recipes/blob/master/SharedProcessors/CmmacCreator.py) via [Technet](https://technet.microsoft.com/en-au/library/jj687950.aspx)
 
-Munki-specific [@keeleysam](https://github.com/keeleysam)'s [MunkiPkginfoReceiptsEditor](https://github.com/autopkg/keeleysam-recipes/blob/master/GoogleTalkPlugin/MunkiPkginfoReceiptsEditor.py) allows the modification of receipts key in a Munki pkginfo
-
 BigFix-Specific [AutoPkgBESEngine](https://github.com/CLCMacTeam/AutoPkgBESEngine) and related [tools]( https://github.com/autopkg/hansen-m-recipes/tree/master/SharedProcessors )
+
+Among other Munki-specific processor's, [@keeleysam](https://github.com/keeleysam)'s [MunkiPkginfoReceiptsEditor](https://github.com/autopkg/keeleysam-recipes/blob/master/GoogleTalkPlugin/MunkiPkginfoReceiptsEditor.py) allows the modification of receipts key in a Munki pkginfo
 
 _While not a processor itself, [this](https://github.com/autopkg/jazzace-recipes/blob/master/Template.ds.recipe) recipe by [@jazzace](https://github.com/jazzace) is an example of one workflow you could use to seed your DeployStudio repo with packages_
 
@@ -20,7 +20,7 @@ _While not a processor itself, [this](https://github.com/autopkg/jazzace-recipes
 
 [@homebysix](https://github.com/homebysix)'s [VersionSplitter](https://github.com/autopkg/homebysix-recipes/blob/master/VersionSplitter/VersionSplitter.py) and [GoToMeetingURLProvider](https://github.com/autopkg/homebysix-recipes/blob/ffb0c7f044e2f36b917c6b5d33b0ee7434124068/GoToMeeting/GoToMeetingURLProvider.py).
 
-[@jessepeterson](https://github.com/jessepeterson)'s [SourceForgeURLProvider](https://github.com/autopkg/jessepeterson-recipes/blob/master/GrandPerspective/SourceForgeURLProvider.py).
+[@jessepeterson](https://github.com/jessepeterson)'s [SourceForgeURLProvider](https://github.com/autopkg/jessepeterson-recipes/blob/master/GrandPerspective/SourceForgeURLProvider.py) and [ModeChanger](https://github.com/autopkg/jessepeterson-recipes/blob/master/Extensis/ModeChanger.py) (to chmod the downloaded item - remember that munki can handle that in a [pkginfo if it's a drag-drop type item](https://github.com/munki/munki/wiki/Supported-Pkginfo-Keys#items_to_copy)).
 
 [@cgerke](https://github.com/cgerke)'s [PkgDistributionCreator](https://github.com/autopkg/cgerke-recipes/blob/master/SharedProcessors/PkgDistributionCreator.py)
 
