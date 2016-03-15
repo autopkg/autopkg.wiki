@@ -8,7 +8,7 @@ Downloads a URL using curl and performs a regular expression match
 - **CURL\_PATH:**
     - **default:** /usr/bin/curl
     - **required:** False
-    - **description:** Path to curl binrary. Defaults to /usr/bin/curl.
+    - **description:** Path to curl binary. Defaults to /usr/bin/curl.
 - **re\_flags:**
     - **required:** False
     - **description:** Optional array of strings of Python regular expression flags. E.g. IGNORECASE.

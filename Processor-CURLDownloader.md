@@ -7,13 +7,17 @@ Downloads a URL to the specified download\_dir using curl.
 - **CURL\_PATH:**
     - **default:** /usr/bin/curl
     - **required:** False
-    - **description:** Path to curl binrary. Defaults to /usr/bin/curl.
+    - **description:** Path to curl binary. Defaults to /usr/bin/curl.
 - **url:**
     - **required:** True
     - **description:** The URL to download.
 - **filename:**
     - **required:** False
     - **description:** Filename to override the URL's tail.
+- **CHECK\_FILESIZE\_ONLY:**
+    - **default:** False
+    - **required:** False
+    - **description:** If True, a server's ETag and Last-Modified headers will not be checked to verify whether a download is newer than a cached item, and only Content-Length (filesize) will be used. This is useful for cases where a download always redirects to different mirrors, which could cause items to be needlessly re-downloaded. Defaults to False.
 - **download\_dir:**
     - **required:** False
     - **description:** The directory where the file will be downloaded to. Defaults to RECIPE\_CACHE\_DIR/downloads.

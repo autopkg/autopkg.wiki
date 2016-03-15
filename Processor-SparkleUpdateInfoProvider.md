@@ -4,6 +4,10 @@
 Provides URL to the highest version number or latest update.
 
 ## Input Variables
+- **CURL\_PATH:**
+    - **default:** /usr/bin/curl
+    - **required:** False
+    - **description:** Path to curl binary. Defaults to /usr/bin/curl.
 - **appcast\_query\_pairs:**
     - **required:** False
     - **description:** Dictionary of additional query pairs to include in request. Manual url-encoding isn't necessary.

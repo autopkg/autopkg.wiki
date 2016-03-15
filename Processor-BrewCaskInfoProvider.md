@@ -1,7 +1,7 @@
 # BrewCaskInfoProvider
 
 ## Description
-Provides crowd-sourced URL and version info from thousands of applications listed in brew-cask: https://github.com/caskroom/homebrew-cask. See available apps: https://github.com/caskroom/homebrew-cask/tree/master/Casks
+ATTENTION: This processor is deprecated, may not work as expected with all known Casks, and may be removed in a future release of AutoPkg. Description follows: Provides crowd-sourced URL and version info from thousands of applications listed in brew-cask: https://github.com/caskroom/homebrew-cask. See available apps: https://github.com/caskroom/homebrew-cask/tree/master/Casks
 
 ## Input Variables
 - **cask\_name:**
