@@ -33,3 +33,5 @@ While these were part of an early PR that has not seen activity in some time, [@
 It's a bit meta, but [@sheagcraig](https://github.com/sheagcraig)'s [OptionSelector](https://github.com/autopkg/sheagcraig-recipes/blob/master/Eclipse/OptionSelector.py) processor can select options used by subsequent processing steps
 
 [Facebook's IT Client Platform Engineering](https://github.com/facebook/IT-CPE) has many different utility functions that they've collected [here](https://github.com/facebook/Recipes-for-AutoPkg/tree/master/Shared_Processors), including wrappers for rsync, generating sha checksum's, appending files to payloads, etcetera 
+
+[@gerardkok](https://github.com/gerardkok)'s [GPGSignatureVerifier](https://github.com/autopkg/gerardkok-recipes/blob/master/SharedProcessors/GPGSignatureVerifier.py) verifies gpg signatures
