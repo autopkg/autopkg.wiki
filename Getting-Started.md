@@ -171,7 +171,7 @@ Both the `URLDownloader` and `MunkiImporter` processors contain internal logic t
 
 **Note:** The `MunkiImporter` processor also supports an input variable called `force_munkiimport`, that forces an import if it's set (to anything). This might be useful in testing modifications to recipes. This can be set temporarily using the `-k/--key` option, as in the example below. For info on this override method [here](Overrides#Command-line:_the_-k/--key_option).
 
-`autopkg -k force_munkiimport=yes Recipe`
+`autopkg run -k force_munkiimport=yes Recipe`
 
 ## Running multiple recipes
 
