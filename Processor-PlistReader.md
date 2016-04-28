@@ -8,6 +8,8 @@ Extracts values from top-level keys in a plist file, and assigns to
     'CFBundleShortVersionString' to 'version'. This can be used as a replacement
     for both the AppDmgVersioner and Versioner processors.
 
+    Requires version 0.2.5.
+
 ## Input Variables
 - **plist\_keys:**
     - **default:**

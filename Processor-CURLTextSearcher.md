@@ -4,6 +4,8 @@
 Downloads a URL using curl and performs a regular expression match
     on the text.
 
+    Requires version 0.2.9.
+
 ## Input Variables
 - **CURL\_PATH:**
     - **default:** /usr/bin/curl

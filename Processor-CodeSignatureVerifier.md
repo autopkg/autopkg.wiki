@@ -1,7 +1,9 @@
 # CodeSignatureVerifier
 
 ## Description
-Verifies application bundle or installer package signature
+Verifies application bundle or installer package signature.
+
+    Requires version 0.3.1.
 
 ## Input Variables
 - **DISABLE\_CODE\_SIGNATURE\_VERIFICATION:**

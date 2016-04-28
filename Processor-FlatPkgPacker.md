@@ -1,7 +1,10 @@
 # FlatPkgPacker
 
 ## Description
-Flatten an expanded package using pkgutil
+Flatten an expanded package using pkgutil.
+
+    Requires version 0.2.4.
+    
 
 ## Input Variables
 - **destination\_pkg:**
