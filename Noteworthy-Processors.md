@@ -20,7 +20,7 @@ _While not a processor itself, [this](https://github.com/autopkg/jazzace-recipes
 
 [@homebysix](https://github.com/homebysix)'s [FindAndReplace](https://github.com/autopkg/homebysix-recipes/blob/master/FindAndReplace/FindAndReplace.py), and [VersionSplitter](https://github.com/autopkg/homebysix-recipes/blob/master/VersionSplitter/VersionSplitter.py).
 
-[@thenikola](https://github.com/thenikola)'s[GoToMeetingURLProvider](https://github.com/autopkg/homebysix-recipes/blob/ffb0c7f044e2f36b917c6b5d33b0ee7434124068/GoToMeeting/GoToMeetingURLProvider.py).
+[@thenikola](https://github.com/thenikola)'s [GoToMeetingURLProvider](https://github.com/autopkg/homebysix-recipes/blob/ffb0c7f044e2f36b917c6b5d33b0ee7434124068/GoToMeeting/GoToMeetingURLProvider.py).
 
 [@jessepeterson](https://github.com/jessepeterson)'s [SourceForgeURLProvider](https://github.com/autopkg/jessepeterson-recipes/blob/master/GrandPerspective/SourceForgeURLProvider.py) and [ModeChanger](https://github.com/autopkg/jessepeterson-recipes/blob/master/Extensis/ModeChanger.py) (to chmod the downloaded item - remember that munki can handle that in a [pkginfo if it's a drag-drop type item](https://github.com/munki/munki/wiki/Supported-Pkginfo-Keys#items_to_copy)).
 
