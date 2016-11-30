@@ -26,6 +26,7 @@
       * [[Noteworthy Shared Processors|Noteworthy-Processors]]
   * **Processor Reference**
       * [[AppDmgVersioner|Processor-AppDmgVersioner]]
+      * [[AppPkgCreator|Processor-AppPkgCreator]]
       * [[BrewCaskInfoProvider|Processor-BrewCaskInfoProvider]]
       * [[CodeSignatureVerifier|Processor-CodeSignatureVerifier]]
       * [[Copier|Processor-Copier]]

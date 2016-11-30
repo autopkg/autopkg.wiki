@@ -4,36 +4,39 @@
 Imports a pkg or dmg to the Munki repo.
 
 ## Input Variables
-- **force\_munkiimport:**
+- **version\_comparison\_key:**
     - **required:** False
-    - **description:** If not False or Null, causes the pkg/dmg to be imported even if there is a matching pkg already in the repo.
+    - **description:** String to set 'version\_comparison\_key' for any generated installs items.
+- **uninstaller\_pkg\_path:**
+    - **required:** False
+    - **description:** Path to an uninstaller pkg, supported for Adobe installer\_type items.
 - **additional\_makepkginfo\_options:**
     - **required:** False
     - **description:** Array of additional command-line options that will be inserted when calling 'makepkginfo'.
 - **munkiimport\_pkgname:**
     - **required:** False
     - **description:** Corresponds to --pkgname option to munkiimport.
-- **pkginfo:**
-    - **required:** False
-    - **description:** Dictionary of pkginfo keys to copy to generated pkginfo.
-- **pkg\_path:**
-    - **required:** True
-    - **description:** Path to a pkg or dmg to import.
 - **munkiimport\_appname:**
     - **required:** False
     - **description:** Corresponds to --appname option to munkiimport.
-- **version\_comparison\_key:**
-    - **required:** False
-    - **description:** String to set 'version\_comparison\_key' for any generated installs items.
-- **MUNKI\_REPO:**
-    - **required:** True
-    - **description:** Path to a mounted Munki repo.
 - **MUNKI\_PKGINFO\_FILE\_EXTENSION:**
     - **required:** False
     - **description:** Extension for output pkginfo files. Default is 'plist'.
+- **pkginfo:**
+    - **required:** False
+    - **description:** Dictionary of pkginfo keys to copy to generated pkginfo.
 - **repo\_subdirectory:**
     - **required:** False
     - **description:** The subdirectory under pkgs to which the item will be copied, and under pkgsinfo where the pkginfo will be created.
+- **force\_munkiimport:**
+    - **required:** False
+    - **description:** If not False or Null, causes the pkg/dmg to be imported even if there is a matching pkg already in the repo.
+- **pkg\_path:**
+    - **required:** True
+    - **description:** Path to a pkg or dmg to import.
+- **MUNKI\_REPO:**
+    - **required:** True
+    - **description:** Path to a mounted Munki repo.
 
 ## Output Variables
 - **pkg\_repo\_path:**
