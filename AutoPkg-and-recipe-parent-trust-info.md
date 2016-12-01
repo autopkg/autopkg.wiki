@@ -1,13 +1,13 @@
 ### Introduction
-Autopkg encourages the use of recipes created and shared by others. You can leverage the hard work done by other admins without having to re-invent the wheel yourself. You can add "repos" of other people's recipes using the `autopkg repo-add` command.
+AutoPkg encourages the use of recipes created and shared by others. You can leverage the hard work done by other admins without having to re-invent the wheel yourself. You can add "repos" of other people's recipes using the `autopkg repo-add` command.
 
 But there is an element of risk in using other people's recipes -- a bad actor could create a malicious recipe, or a well-meaning admin could introduce an error into a recipe that causes unexpected issues.
 
-You should audit any third-party recipes you use, especially if you do not know the recipe creator/maintainer. This means becoming familiar enough with autopkg recipes to be able to read and understand them.
+You should audit any third-party recipes you use, especially if you do not know the recipe creator/maintainer. This means becoming familiar enough with AutoPkg recipes to be able to read and understand them.
 
-An additional issue: Vendors make changes to their software, packages, and download sites, which can cause recipes to break over time. Autopkg is designed to make it easy to "pull" updated shared recipes using the `autopkg repo-update` command. Some admins run `autopkg repo-update all` to easily update all of the recipes they may have added. But this could be risky.
+An additional issue: Vendors make changes to their software, packages, and download sites, which can cause recipes to break over time. AutoPkg is designed to make it easy to "pull" updated shared recipes using the `autopkg repo-update` command. Some admins run `autopkg repo-update all` to easily update all of the recipes they may have added. But this could be risky.
 
-A bad actor could initially share an innocuous recipe that behaves exactly as expected, and then later update the recipe to do something malicious, hoping you won't notice the changes. Ideally, Autopkg admins should re-audit any changed recipes they use, but when doing `autopkg repo-update all` might be overwhelmed with the huge number of mostly-irrelevant changes to sift through.
+A bad actor could initially share an innocuous recipe that behaves exactly as expected, and then later update the recipe to do something malicious, hoping you won't notice the changes. Ideally, AutoPkg admins should re-audit any changed recipes they use, but when doing `autopkg repo-update all` might be overwhelmed with the huge number of mostly-irrelevant changes to sift through.
 
 ### Parent Trust Info
 
@@ -31,7 +31,7 @@ Processing MakeCatalogs.munki...
 WARNING: MakeCatalogs.munki is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
 ```
 
-You can make autopkg refuse to run shared recipes that do not have any trust info by setting FAIL_RECIPES_WITHOUT_TRUST_INFO. You can do that in autopkg's preferences:
+You can make AutoPkg refuse to run shared recipes that do not have any trust info by setting FAIL_RECIPES_WITHOUT_TRUST_INFO. You can do that in AutoPkg's preferences:
 
 ```
 defaults write com.github.autopkg FAIL_RECIPES_WITHOUT_TRUST_INFO -bool YES
@@ -58,4 +58,4 @@ Here's the big picture, "normal" workflow using the new tools.
 
 ### Summary
 
-Parent trust info provides a mechanism by which the autopkg admin can be alerted to changes in the shared recipes he or she uses. Autopkg will alert the admin upon any changes to the parent recipes and/or custom processors used by the recipe.
+Parent trust info provides a mechanism by which the AutoPkg admin can be alerted to changes in the shared recipes he or she uses. AutoPkg will alert the admin upon any changes to the parent recipes and/or custom processors used by the recipe.
