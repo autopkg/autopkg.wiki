@@ -37,3 +37,5 @@ It's a bit meta, but [@sheagcraig](https://github.com/sheagcraig)'s [OptionSelec
 [Facebook's IT Client Platform Engineering](https://github.com/facebook/IT-CPE) has many different utility functions that they've collected [here](https://github.com/facebook/Recipes-for-AutoPkg/tree/master/Shared_Processors), including wrappers for rsync, generating sha checksum's, appending files to payloads, etcetera 
 
 [@gerardkok](https://github.com/gerardkok)'s [GPGSignatureVerifier](https://github.com/autopkg/gerardkok-recipes/blob/master/SharedProcessors/GPGSignatureVerifier.py) verifies gpg signatures
+
+[@hjuutilainen](https://github.com/hjuutilainen)'s [VirusTotalAnalyzer](https://github.com/hjuutilainen/autopkg-virustotalanalyzer) to query downloaded files from the VirusTotal database.
