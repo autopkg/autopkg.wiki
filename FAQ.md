@@ -57,8 +57,12 @@ Or you may prefer to export these as is suggested in [this StackOverflow thread]
 
 ### Can I fetch multiple variations of the same product, e.g. Office 2016 delta updates/full installers?
 
-(Once they release them, rumor has it it's coming with 15.18.1...) yes, and again, overrides are the way in which you'd go about doing so. It's similar to the workflow for [AppStore Apps](https://github.com/autopkg/nmcspadden-recipes#appstoreapp-recipe), in that you use the `--name` option when making your override, to denote what option in particular you're taking advantage of. You can run that override by its name just like any other recipe.
+Yes, and again, overrides are the way in which you'd go about doing so. It's similar to the workflow for [AppStore Apps](https://github.com/autopkg/nmcspadden-recipes#appstoreapp-recipe), in that you can use the `--name` option when making your override, to denote what option in that particular recipe you're taking advantage of. If you'd like to fetch several at once, e.g. in a recipe list, you can make multiple distinctly-named overrides and refer to each by its filename just like any other recipe. (No need to use the full path to the file, just like other overrides/recipes.)
+
+### I'm getting a warning message "com.github.autopkg.recipe.foo is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set". Do I need to do something?
+
+It's optional, please see [this wiki page](https://github.com/autopkg/autopkg/wiki/Autopkg-and-recipe-parent-trust-info) for more info on how to operate AutoPkg in a safer way. This is just a warning message, it won't block you from operating AutoPkg as you had in the past (if you were using it previously).
 
 ### I'm getting a failure message "Code signature verification failed..." What should I do?
 
-Full error is "Code signature verification failed. Note that all verifications can be disabled by setting the variable DISABLE_CODE_SIGNATURE_VERIFICATION to a non-empty value"? Please review the last section on this page: [Using CodeSignatureVerification](https://github.com/autopkg/autopkg/wiki/Using-CodeSignatureVerification#disabling-codesignatureverification-in-an-existing-recipe)
+When the full error is "Code signature verification failed. Note that all verifications can be disabled by setting the variable DISABLE_CODE_SIGNATURE_VERIFICATION to a non-empty value", please review the last section on this page: [Using CodeSignatureVerification](https://github.com/autopkg/autopkg/wiki/Using-CodeSignatureVerification#disabling-codesignatureverification-in-an-existing-recipe)
