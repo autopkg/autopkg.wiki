@@ -1,5 +1,5 @@
 ### TL;DR:
-AutoPkg 1.x expects you to verify and trust the recipes you run.  
+AutoPkg 1.x expects you to verify and trust the recipes you run. This is new behavior compared to the 0.x releases.  
 Make overrides for _every_ recipe you run. Run `autopkg update-trust-info override_name` to add trust info to any existing override.
 
 ### Introduction
