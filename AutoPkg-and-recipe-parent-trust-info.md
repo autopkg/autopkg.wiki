@@ -1,3 +1,7 @@
+### TL;DR
+AutoPkg 1.x expects you to verify and trust the recipes you run.
+Make overrides for every recipe you run. Run `autopkg update-trust-info` for any existing overrides.
+
 ### Introduction
 AutoPkg encourages the use of recipes created and shared by others. You can leverage the hard work done by other admins without having to re-invent the wheel yourself. You can add "repos" of other people's recipes using the `autopkg repo-add` command.
 
