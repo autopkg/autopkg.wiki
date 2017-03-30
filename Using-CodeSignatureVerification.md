@@ -1,4 +1,4 @@
-###Using CodeSignatureVerification in your recipe
+### Using CodeSignatureVerification in your recipe
 
 The [CodeSignatureVerifier](https://github.com/autopkg/autopkg/wiki/Processor-CodeSignatureVerifier) processor was added to allow signature verification for both:
 
@@ -7,7 +7,7 @@ The [CodeSignatureVerifier](https://github.com/autopkg/autopkg/wiki/Processor-Co
 2. Application bundles (.app). This option is necessary since not all software is supplied as packages. Instead, software is commonly released for download 'bare' at the root of a zip archive. CodeSignatureVerifier can look inside a DMG mount, but zip's must use the [Unarchiver](https://github.com/autopkg/autopkg/wiki/Processor-Unarchiver) processor first.
 
 Take into account the fact that both the computer running autopkg and the one that generates the required configuration settings should have the default `spctl` settings, meaning Gatekeeper allows apps from the App Store and those signed with an Apple-recognized Developer ID. 
-####Adding Application bundle (.app) verification to your recipe
+#### Adding Application bundle (.app) verification to your recipe
 
 For drag-drop apps downloaded as zip archives, you'd run `codesign --display -r- --deep -v /path/to/.appBundle` and paste the entire output of the `designated` key into [the format below](https://github.com/autopkg/hjuutilainen-recipes/blob/9a064b9e84771bfa2cea3e47411d3191ac39774e/SmileOnMyMac/TextExpander.download.recipe#L33-L60) (with the precursor step of adding the Unarchiver processor as necessary). Make sure that there is `Sealed Resources version=2` in the output, to verify that the developer signed it with the second version of Apple's signature format, as that is what the processor is strict about when checking.
 
@@ -46,7 +46,7 @@ Also notice the processors placement after an `EndOfCheckPhase` step below, so t
 
 Please note that even getting valid output from one part of an application does not guarantee all resources that are part of it will pass verification, as even [Google Chrome](https://chromium.googlesource.com/chromium/src.git/+/master/chrome/installer/mac/sign_app.sh.in) has a outstanding issue with how Apple's signing works.
 
-####Adding package installer (.pkg) verification to your recipe
+#### Adding package installer (.pkg) verification to your recipe
 To check for a valid signature from a _package_, run this command: `pkgutil --check-signature /path/to/pkg` and fit it into [this format](https://github.com/autopkg/recipes/blob/master/MSOfficeUpdates/MSOffice2011Updates.download.recipe#L46-L60) (assuming, as in the example, it's pulled down from the vendor in a DMG, and therefore the `pathname` can essentially point to its mount):
 
 ```
@@ -67,7 +67,7 @@ To check for a valid signature from a _package_, run this command: `pkgutil --ch
 </dict>
 ```
 
-###How Application bundle (.app) verification works
+### How Application bundle (.app) verification works
 
 **CodeSignatureVerifier key:** `requirement`
 
@@ -91,7 +91,7 @@ You can use `codesign` to evaluate self-signed signatures given a proper require
 - `certificate leaf[field.1.2.840.113635.100.6.1.9]` means that the leaf (the private Developer ID certificate) must have a particular field present.
 - `certificate leaf[subject.OU] = "8XXWJ76X9Y"` means that the leaf must have a specific subject value of "8XXWJ76X9Y" in the Organizational Unit field.
 
-###How installer package (.pkg) verification works
+### How installer package (.pkg) verification works
 
 **CodeSignatureVerifier key:** `expected_authority_names`
 
@@ -105,7 +105,7 @@ You can use `codesign` to evaluate self-signed signatures given a proper require
 
 Installer package verification uses the `pkgutil` tool, which verifies that the item hasn't been tampered with and if it is trusted by the system as correctly signed with Apple at the root of trust. This check is done first and it must pass. Only if the package is valid and trusted with Apple as the root is the expected_authority_names array used and matched against the strings we'd get back after running pkgutil.
 
-###Disabling CodeSignatureVerification in an existing recipe
+### Disabling CodeSignatureVerification in an existing recipe
 
 It is possible to disable Code Signature Verification in an override or with the command line [`-k/--key`](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides#command-line-the--k--key-option) option. If you want to do this on every run, create an override for the recipe in question and add the following key pair in the `Input` stanza:
 
