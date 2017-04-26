@@ -1,4 +1,4 @@
-#Introduction
+# Introduction
 
 AutoPkg is an automation framework for OS X software packaging and distribution, oriented towards the tasks one would normally perform manually to prepare third-party software for mass deployment.
 
