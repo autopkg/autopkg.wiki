@@ -12,7 +12,7 @@ Copies source\_path to destination\_path.
     - **description:** Path to a file or directory to copy. Can point to a path inside a .dmg which will be mounted. This path may also contain basic globbing characters such as the wildcard '\*', but only the first result will be returned.
 - **overwrite:**
     - **required:** False
-    - **description:** Whether the destination will be overwritten if necessary.
+    - **description:** Whether the destination will be overwritten if necessary. Uses a boolean value.
 
 ## Output Variables
 
