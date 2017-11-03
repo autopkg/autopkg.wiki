@@ -49,6 +49,6 @@ As long as a recipe with the identifier `com.github.user.SpecialMunkiImporter` e
 
 This functionality makes it possible for an author to write a general-purpose processor that can be used by other recipe authors, without them needing to maintain their own copy of the processor along with all their recipes.
 
-It may be desirable for such a processor to have a "stub" recipe written alongside it, so that this can be used as a generic namespace with which to find the recipe.
+It may be desirable for such a processor to have a "stub" recipe written alongside it, so that this can be used as a generic namespace with which to find the recipe. A "stub" recipe is not required, however -- you can use the identifier of any recipe that is in the same directory as the processor you wish to use.
 
 See [here](https://github.com/autopkg/recipes/tree/master/SampleSharedProcessor) for an example of such a processor and stub recipe. Some noteworthy processors outside of the ones provided with the core autopkg tools are listed [here](https://github.com/autopkg/autopkg/wiki/Noteworthy-Processors). 
