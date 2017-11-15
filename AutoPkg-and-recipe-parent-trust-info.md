@@ -23,7 +23,7 @@ Parent recipe trust info is stored when creating a new recipe override with `aut
 
 #### Verifying Trust Info
 
-If there is trust information stored for a recipe, it is automatically verified every time you run the recipe. You can also manually verify trust information with `autopkg verify-trust-info some_recipe_name`. The default output is very brief and simply indicates success or failure to verify. Add one or more `-v` flags to the command to get additional detail about why verification fails.
+If there is trust information stored for a recipe, it is automatically verified every time you run the recipe. You can also manually verify trust information with `autopkg verify-trust-info some_recipe_name`. The default output is very brief and simply indicates success or failure to verify. Add one or more `-v` flags to the command to get additional detail about why verification fails. If you wish to verify a list of recipes that you have stored in a text file (e.g., [AutoPkgr](https://github.com/lindegroup/autopkgr) users), use the `--recipe-list` option with the path to the text file.
 
 #### Making trust verification more strict
 
