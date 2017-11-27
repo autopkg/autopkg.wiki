@@ -4,6 +4,7 @@
 * [[Getting Started]]
 * [[FAQ]]
 * [[More Resources]]
+* Notes: [[MunkiImporter support for Munki repo plugins]]
 * **AutoPkg Reference**
   * [[Preferences]]
   * **Recipes**
