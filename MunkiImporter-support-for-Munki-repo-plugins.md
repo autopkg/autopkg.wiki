@@ -16,7 +16,9 @@ Set MUNKI_REPO to the repo URL; for example: http://munki.example.com:8080/api o
 
 These values are normally set in ~/Library/Preferences/com.github.autopkg, but you can also specify them at the command-line:
 
+```
 ./autopkg run GoogleChrome.munki -k MUNKI_REPO=http://munki.example.com:8080/api -k MUNKI_REPO_PLUGIN=MWA2APIRepo -k MUNKILIB_DIR= /Users/Shared/munki.git/code/client
+```
 
 I've tested the FileRepo plugin and the MWA2APIRepo plugin. Not exhaustively; but basic functionality was tested.
 
@@ -24,9 +26,11 @@ I have not yet decided how to handle authentication. There's really no authentic
 
 MWA2APIRepo will look for an environment variable holding an authorization token, but that's really just a base64-encoded HTTP Basic Authentication header:
 
+```
 bash-3.2$ MUNKIREPO_AUTHTOKEN="Basic XXXXXXXYYYYYYYZZZZZZZZ=="
 bash-3.2$ export MUNKIREPO_AUTHTOKEN
 bash-3.2$ ./autopkg run GoogleChrome.munki -vv -k extract_icon=YES
+```
 
 And yes, there's a new feature in the new MunkiImporter processor to extract and upload an icon to the repo.
 
