@@ -17,9 +17,10 @@ Set MUNKI_REPO to the repo URL; for example: http://munki.example.com:8080/api o
 These values are normally set in ~/Library/Preferences/com.github.autopkg, but you can also specify them at the command-line:
 
 ```
-./autopkg run GoogleChrome.munki -k MUNKI_REPO=http://munki.example.com:8080/api \
-                                 -k MUNKI_REPO_PLUGIN=MWA2APIRepo \
-                                 -k MUNKILIB_DIR=/Users/Shared/munki.git/code/client
+./autopkg run GoogleChrome.munki \
+          -k MUNKI_REPO=http://munki.example.com:8080/api \
+          -k MUNKI_REPO_PLUGIN=MWA2APIRepo \
+          -k MUNKILIB_DIR=/Users/Shared/munki.git/code/client
 ```
 
 I've tested the FileRepo plugin and the MWA2APIRepo plugin. Not exhaustively; but basic functionality was tested.
