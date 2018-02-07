@@ -6,7 +6,7 @@ To test this, you'll need be running Munki 3.2 or later, or have installed the M
 
 New autopkg code is in the newmunkiimporter branch. Currently autopkglib/MunkiImporter.py is the only changed processor.  To test it, you may need to set some new preferences in com.github.autopkg:
 
-Set MUNKILIB_DIR to the path containing the Munki3dev branch code. You do not need to set this if you have _installed_ the new code in /usr/local/munki. Otherwise, set it to something like /Users/Shared/munki.git/code/client, assuming your local git clone is at /Users/Shared/munki.git.
+Set MUNKILIB_DIR to the path containing the Munki 3.2 code. You do not need to set this if you have _installed_ the new code in /usr/local/munki. Otherwise, set it to something like /Users/Shared/munki.git/code/client, assuming your local git clone is at /Users/Shared/munki.git.
 
 If you are testing anything other than the default FileRepo, set MUNKI_REPO_PLUGIN to the name of the Munki repo plugin you wish to use.
 
