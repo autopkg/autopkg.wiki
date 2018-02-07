@@ -2,9 +2,7 @@ Notes on work-in-progress
 
 I am working on adding support for Munki 3's repo plugins to autopkg's MunkiImporter and MakeCatalogs processors.
 
-To play with what I have so far, you'll also need the Munki3dev branch of the Munki code, or a prebuilt version from here: https://munkibuilds.org/_branches/Munki3dev/
-
-(You don't actually have to install the new Munki code; you can run it from any directory.)
+To test this, you'll need be running Munki 3.2 or later, or have installed the Munki 3.2 python code in some local directory.
 
 New autopkg code is in the newmunkiimporter branch. Currently autopkglib/MunkiImporter.py is the only changed processor.  To test it, you may need to set some new preferences in com.github.autopkg:
 
