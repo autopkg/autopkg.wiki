@@ -29,3 +29,13 @@ The first summary section ("The following packages were built") was printed usin
 Alternatively, it's possible to define a simpler structure if you have only a single field to report. See [URLDownloader](https://github.com/autopkg/autopkg/blob/3534794cf28e2274fd221852fd7b1f8da923e62f/Code/autopkglib/URLDownloader.py#L212-L215) as an example.
 
 It's also recommended for a processor to first clear an already-existing `_summary_result` key (that which is used by _this_ processor) from `env` that might exist already from another instance of this processor that may have run earlier in a recipe. An [example](https://github.com/autopkg/autopkg/blob/3534794cf28e2274fd221852fd7b1f8da923e62f/Code/autopkglib/PkgCreator.py#L112-L114), again from PkgCreator.
+
+In order for this summary result to show up, you will need to declare it as an output variable in your processor:
+
+```
+    output_variables = {
+        "example_summary_result": {
+            "description": "Summary of useful results."
+        }
+    }
+```
