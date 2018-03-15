@@ -75,6 +75,7 @@ You can get info on a specific recipe:
 In our first example we'll run `autopkg` with a full path to a recipe. Note the `-v` verbosity flag, which will print out some useful progress information:
 
     % autopkg run -v ~/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe
+    WARNING: /Users/gneagle/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
     Processing /Users/gneagle/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe...
     URLDownloader
     URLDownloader: Storing new Last-Modified header: Tue, 20 Aug 2013 16:50:00 GMT
@@ -114,11 +115,14 @@ Each line of status above is prefixed with a "processor", which are a list of ta
 
 The verbosity level can be increased to expose more internal data.
 
+You may also notice warnings about missing trust info. Those warnings are only warnings and won't stop the AutoPkg recipe from running. That said, it is more secure to make a recipe override and update trust info for recipes. More details at [AutoPkg and recipe parent trust info](https://github.com/autopkg/autopkg/wiki/AutoPkg-and-recipe-parent-trust-info)
+
 ### Running a recipe by name
 
 While you can provide a full path to a recipe to run it, you can also just use the recipe name that appears in the output of `autopkg list-recipes`, which is a more convenient way to specify a recipe to run. This time, let's run a Munki recipe.
 
     % autopkg run -v GoogleChrome.munki
+    WARNING: GoogleChrome.munki is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
     Processing GoogleChrome.munki...
     URLDownloader
     URLDownloader: Storing new Last-Modified header: Tue, 20 Aug 2013 16:50:00 GMT
@@ -150,6 +154,7 @@ Later we'll see how we can automate this step as well.
 Now, run the same command again: `autopkg run -v GoogleChrome.munki`
 
     % autopkg run -v GoogleChrome.munki
+    WARNING: GoogleChrome.munki is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
     Processing GoogleChrome.munki...
     URLDownloader
     URLDownloader: Item at URL is unchanged.
