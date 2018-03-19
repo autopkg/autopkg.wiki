@@ -2,7 +2,7 @@ Overrides are how you configure certain exposed "Input variables" for a recipe, 
 
 For example, if the recipe is Firefox, perhaps you want to fetch a different language version. If the recipe is designed for use with Munki, you will likely want to specify a specific location in your repo's file hierachy, or modify certain pkginfo keys.
 
-Another important role for recipe overrides is storing [recipe parent trust information](AutoPkg-and-recipe-parent-trust-info). As of AutoPkg 1.0, it is expected that you will create overrides for every recipe you run in production so that you can audit changes in parent recipes.
+Another important role for recipe overrides is storing [recipe parent trust information](AutoPkg-and-recipe-parent-trust-info). As of AutoPkg 1.0, it is expected that you will create overrides for every recipe you run in production so that you can audit changes in parent recipes and non-core processors.
 
 ## Getting info
 
