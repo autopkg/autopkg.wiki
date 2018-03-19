@@ -2,6 +2,8 @@ Overrides are how you configure certain exposed "Input variables" for a recipe, 
 
 For example, if the recipe is Firefox, perhaps you want to fetch a different language version. If the recipe is designed for use with Munki, you will likely want to specify a specific location in your repo's file hierachy, or modify certain pkginfo keys.
 
+Another important role for recipe overrides is storing [recipe parent trust information](AutoPkg-and-recipe-parent-trust-info). As of AutoPkg 1.0, it is expected that you will create overrides for every recipe you run in production so that you can audit changes in parent recipes.
+
 ## Getting info
 
 Run `autopkg info [name](recipe)` to print out some useful info about the recipe:
@@ -60,6 +62,8 @@ Let's examine its contents:
     <string>local.munki.Firefox</string>
     <key>Input</key>
     <dict>
+        <key>DISABLE_CODE_SIGNATURE_VERIFICATION</key>
+        <false/>
         <key>LOCALE</key>
         <string>en_US</string>
         <key>MUNKI_REPO_SUBDIR</key>
@@ -86,6 +90,42 @@ Let's examine its contents:
     </dict>
     <key>ParentRecipe</key>
     <string>com.github.autopkg.munki.firefox-rc-en_US</string>
+    <key>ParentRecipeTrustInfo</key>
+    <dict>
+        <key>non_core_processors</key>
+        <dict>
+            <key>MozillaURLProvider</key>
+            <dict>
+                <key>git_hash</key>
+                <string>8332edca4fbafc1e8aff8c119e571f27b4853bb5</string>
+                <key>path</key>
+                <string>/Users/cadmin/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/MozillaURLProvider.py</string>
+                <key>sha256_hash</key>
+                <string>b3c2711d58a670f13d186f77743fd0808470d387fd780b852e8fcfcecdbec251</string>
+            </dict>
+        </dict>
+        <key>parent_recipes</key>
+        <dict>
+            <key>com.github.autopkg.download.firefox-rc-en_US</key>
+            <dict>
+                <key>git_hash</key>
+                <string>1389f3bf17dfa5392e75f5be71efbb96fa0994db</string>
+                <key>path</key>
+                <string>/Users/cadmin/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.download.recipe</string>
+                <key>sha256_hash</key>
+                <string>ce60d336bef2197004d2a1881d528338fb04e7e76972e98902f9abc6c84a922e</string>
+            </dict>
+            <key>com.github.autopkg.munki.firefox-rc-en_US</key>
+            <dict>
+                <key>git_hash</key>
+                <string>8332edca4fbafc1e8aff8c119e571f27b4853bb5</string>
+                <key>path</key>
+                <string>/Users/cadmin/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.munki.recipe</string>
+                <key>sha256_hash</key>
+                <string>ca589a917fa5251ad39071dd49b168ed9c6549f4b085e706ea541829c3ec426d</string>
+            </dict>
+        </dict>
+    </dict>
 </dict>
 </plist>
 ```
