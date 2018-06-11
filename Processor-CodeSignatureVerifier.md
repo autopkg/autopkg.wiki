@@ -21,6 +21,17 @@ Verifies application bundle or installer package signature.
     - **required:** True
     - **description:** File path to an application bundle (.app) or installer package (.pkg or .mpkg). Can point to a path inside a .dmg which will be mounted.
 
-## Output Variables
+- **deep\_verification:**
+    - **required:** False
+    - **description:** Boolean value to specify that any nested code content will be recursively verified as to its full content. Note that this option is ignored if the current system version is less than 10.9
+        
+- **strict\_verification:**
+    - **required:** False
+    - **description:** Boolean value to control the strictness of signature validation. If not defined, codesign defaults are used. Note that this option is ignored if the current system version is less than 10.11
 
+- **codesign\_additional\_arguments:**
+    - **required:** False
+    - **description:** Array of additional argument strings to pass to codesign.
+
+## Output Variables
 
