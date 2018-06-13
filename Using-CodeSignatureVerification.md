@@ -47,7 +47,7 @@ Also notice the processors placement after an `EndOfCheckPhase` step below, so t
 Please note that even getting valid output from one part of an application does not guarantee all resources that are part of it will pass verification, as even [Google Chrome](https://chromium.googlesource.com/chromium/src.git/+/master/chrome/installer/mac/sign_app.sh.in) has a outstanding issue with how Apple's signing works.
 
 #### Adding package installer (.pkg) verification to your recipe
-To check for a valid signature from a _package_, run this command: `pkgutil --check-signature /path/to/pkg` and fit it into [this format](https://github.com/autopkg/recipes/blob/master/MSOfficeUpdates/MSOffice2011Updates.download.recipe#L46-L60) (assuming, as in the example, it's pulled down from the vendor in a DMG, and therefore the `pathname` can essentially point to its mount):
+To check for a valid signature from a _package_, run this command: `pkgutil --check-signature /path/to/pkg` and fit it into [this format](https://github.com/autopkg/recipes/blob/master/MSOfficeUpdates/MSOffice2011Updates.download.recipe#L51-L65) (assuming, as in the example, it's pulled down from the vendor in a DMG, and therefore the `pathname` can essentially point to its mount):
 
 ```
 <dict>   
