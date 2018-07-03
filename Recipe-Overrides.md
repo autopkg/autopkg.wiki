@@ -176,6 +176,8 @@ A second way to override any input variable is at the command line using the `--
 
 Any overrides given at the command line will always take precedence over those present in an override file. You might use this to re-run a recipe but retrieve an alternate beta release, specify a different `MUNKI_REPO` value for testing a recipe, etc.
 
+Note that this option only reliably works for `<string>` input variables, as `--key` can only set strings. While AutoPkg _may_ successfully convert a string to other variable types, it could require a very specific syntax to do so (e.g., [FAIL_RECIPES_WITHOUT_TRUST_INFO](https://github.com/autopkg/autopkg/wiki/AutoPkg-and-recipe-parent-trust-info#making-trust-verification-more-strict)).
+
 ## Recipe override directories
 
 Recipe overrides are saved to the recipe override directory.
