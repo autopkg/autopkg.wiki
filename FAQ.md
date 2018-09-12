@@ -13,7 +13,7 @@ There is however, a special recipe, `MakeCatalogs.munki`, that's part of the [au
 
 `autopkg run GoogleChrome.munki MakeCatalogs.munki`
 
-If it detects that any new items were imported into the Munki repo during this run, it rebuilds catalogs. If no new items were imported, it does not. If this recipe is run separately from other Munki recipes, it will not detect a need to rebuild catalogs and _it will do nothing_.
+If it detects that any new items were imported into the Munki repo during this run, it rebuilds catalogs. If no new items were imported, it does not. If this recipe is run separately from other Munki recipes, it will not detect a need to rebuild catalogs and _it will do nothing_.  If you need to rebuild Munki catalogs in this situation, just use Munki's `makecatalogs` tool.
 
 
 ### Everyone says a new version of Application X was released, but AutoPkg doesn't pick it up. Why?
