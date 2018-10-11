@@ -44,7 +44,11 @@ Any custom input variables you support in the recipe should be clearly documente
 
 Assuming you are sharing your recipe, consider these variable names to be your recipe's "API", because changing them will mean that the recipe will no longer be overridden as expected, for as long as a user is still overriding the old key name. The only time to change existing variable names might be for an entirely new recipe. Adding new variables to support new functionality in your recipe is ok, as long as existing functionality remains unchanged.
 
-Along the same lines, some authors have chosen to use input variables for complex strings (commonly URLs and regular expressions). This has the advantage of making the recipe easier to read (by a human), but the disadvantage is that any future changes to that value will not be copied to a user with an existing override; they will need to change it manually. Please carefully consider whether it is important for recipe users to override such values; it may be better to hard code the values into the recipe so that any changes you make will be available to recipe users when they accept your repo update.
+Along the same lines, some authors have chosen to use input variables to declare constants, much like you would in a programming language. This can cause issues when sharing your recipes with others. The two most common examples of this method are:
+- to define complex strings (e.g., URLs, regular expressions), thus making the recipe a little easier to read; and
+- to define a value the author wanted to use more than once (e.g., `%NAME%`), making the recipe easier to write (reducing the odds of syntax errors).
+
+In the first case, the disadvantage is that any future changes to that value will not be updated in any existing override; the user will need to change the value manually. In the second case, a user who overrides the default value with their own will almost certainly break the recipe. Please carefully consider these possibilities when authoring your recipes; it may be better for sharing purposes to hard code the values into the Process section of the recipe.
 
 ### Versions
 
