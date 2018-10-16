@@ -3,7 +3,8 @@
 ## Description
 Provides URL to the highest version number or latest update.
 
-    Requires version 0.5.0 if the version output variable is used in a later recipe step.
+    Requires version 0.5.0 
+    (if the version output variable is used in a later recipe step).
 
 ## Input Variables
 - **CURL\_PATH:**
