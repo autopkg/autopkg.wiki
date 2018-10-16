@@ -3,6 +3,8 @@
 ## Description
 Calls autopkgserver to create a package from an application.
 
+    Requires version 1.0.0.
+
 ## Input Variables
 - **pkg\_path:**
     - **required:** False
