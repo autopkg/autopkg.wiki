@@ -46,9 +46,9 @@ Assuming you are sharing your recipe, consider these variable names to be your r
 
 Along the same lines, some authors have chosen to use input variables to declare constants, much like you would in a programming language. This can cause issues when sharing your recipes with others. The two most common examples of this method are:
 - to define complex strings (e.g., URLs, regular expressions), thus making the recipe a little easier to read; and
-- to define a value the author wanted to use more than once (e.g., `%NAME%`), making the recipe easier to write (reducing the odds of syntax errors).
+- to define a value the author wanted to use more than once, making the recipe easier to write (reducing the odds of syntax errors).
 
-In the first case, the disadvantage is that any future changes to that value will not be updated in any existing override; the user will need to change the value manually. In the second case, a user who overrides the default value with their own will almost certainly break the recipe. Please carefully consider these possibilities when authoring your recipes; it may be better for sharing purposes to hard code the values into the Process section of the recipe.
+In the first case, the disadvantage is that any future changes to that value will not be updated in any existing override; the user will need to change the value manually. In the second case, a user who overrides the default value with their own may break the recipe if it depends on the default value. Please carefully consider these possibilities when authoring your recipes; it may be better for sharing purposes to hard code constant values into the Process section of the recipe.
 
 ### Versions
 
