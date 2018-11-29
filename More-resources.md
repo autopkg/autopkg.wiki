@@ -16,7 +16,7 @@ Here are links to some additional resources surrounding AutoPkg and related tool
 Listed in reverse chronological order (** = Important):
 
 * [AutoPkg Level-Up](https://youtube.com/watch?v=BI10WWrgG2A) - Anthony Reimer, Mac Admins at Penn State 2018
-* [Getting All the Apps to Devices: When and How We Use Patch, AutoPkg, and VPP Together](https://www.jamf.com/resources/videos/getting-all-the-apps-to-devices-when-and-how-we-use-patch-autopkg-and-vpp-t/) - Ben Toms and John Miller
+* [Getting All the Apps to Devices: When and How We Use Patch, AutoPkg, and VPP Together](https://www.jamf.com/resources/videos/getting-all-the-apps-to-devices-when-and-how-we-use-patch-autopkg-and-vpp-t/) - Ben Toms and John Miller, Jamf Nation User Conference 2017
 * **[How (Not) To Do Bad Things With AutoPkg](https://youtube.com/watch?v=LnvQmLcDF8w) - Elliot Jordan, Mac Admins at Penn State 2017; earlier versions include [MacDevOpsYVR 2016](https://www.youtube.com/watch?v=Q_cvgGtJ71M) and [MacAD.UK (GitHub repo)](https://github.com/homebysix/how-not-to-do-bad-things-with-autopkg)
 * [AutoPkg, Munki & You: Automating 3rd party application updates](https://youtube.com//watch?v=Sz6kDdBtJvk) - Damon Vogel, Mac Admins at Penn State 2016
 * [Writing better AutoPkg recipes with the help of Recipe Robot](https://youtube.com//watch?v=5VKDzY8bBxI) - Shea Craig and Elliot Jordan, Mac Admins at Penn State 2016
