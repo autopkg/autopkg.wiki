@@ -1,7 +1,7 @@
 # PkgRootCreator
 
 ## Description
-Creates a package root and a directory structure.
+Creates a package root and a directory structure. (This processor can also be used to arbitrarily create directories for other purposes.)
 
 ## Input Variables
 - **pkgroot:**
