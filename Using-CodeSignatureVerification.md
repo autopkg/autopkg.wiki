@@ -109,15 +109,15 @@ Installer package verification uses the `pkgutil` tool, which verifies that the 
 
 It is possible to disable Code Signature Verification in an override or with the command line [`-k/--key`](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides#command-line-the--k--key-option) option. If you want to do this on every run, create an override for the recipe in question and add the following key pair in the `Input` stanza:
 
-````
+```
         <key>DISABLE_CODE_SIGNATURE_VERIFICATION</key>
         <string>True</string>
-````
+```
 
 The value listed as "True" in this example can be any non-empty value.
 
 If you only want to disable the CodeSignatureVerification processor part for a single run, you can specify that option like this:
 
-````
+```
 autopkg run -k DISABLE_CODE_SIGNATURE_VERIFICATION=1 [recipename]`
 ```
