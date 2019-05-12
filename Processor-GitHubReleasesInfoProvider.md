@@ -2,8 +2,7 @@
 
 ## Description
 Get metadata from the latest release from a GitHub project using the GitHub Releases API.
-
-    Requires version 0.5.0.
+Requires version 0.5.0.
 
 ## Input Variables
 - **include\_prereleases:**

@@ -4,16 +4,6 @@
 Downloads a URL to the specified download\_dir using curl.
 
 ## Input Variables
-- **CURL\_PATH:**
-    - **default:** /usr/bin/curl
-    - **required:** False
-    - **description:** Path to curl binary. Defaults to /usr/bin/curl.
-- **url:**
-    - **required:** True
-    - **description:** The URL to download.
-- **filename:**
-    - **required:** False
-    - **description:** Filename to override the URL's tail.
 - **CHECK\_FILESIZE\_ONLY:**
     - **default:** False
     - **required:** False
@@ -24,6 +14,19 @@ Downloads a URL to the specified download\_dir using curl.
 - **PKG:**
     - **required:** False
     - **description:** Local path to the pkg/dmg we'd otherwise download. If provided, the download is skipped and we just use this package or disk image.
+- **curl\_opts:**
+    - **required:** False
+    - **description:** Optional array of options to include with the download request.
+- **CURL\_PATH:**
+    - **default:** /usr/bin/curl
+    - **required:** False
+    - **description:** Path to curl binary. Defaults to /usr/bin/curl.
+- **url:**
+    - **required:** True
+    - **description:** The URL to download.
+- **filename:**
+    - **required:** False
+    - **description:** Filename to override the URL's tail.
 - **request\_headers:**
     - **required:** False
     - **description:** Optional dictionary of headers to include with the download request.

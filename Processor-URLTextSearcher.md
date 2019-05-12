@@ -27,6 +27,9 @@ Downloads a URL using curl and performs a regular expression match
 - **re\_pattern:**
     - **required:** True
     - **description:** Regular expression (Python) to match against page.
+- **curl\_opts:**
+    - **required:** False
+    - **description:** Optional array of curl options to include with the download request.
 
 ## Output Variables
 - **result\_output\_var\_name:**
