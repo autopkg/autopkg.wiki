@@ -33,6 +33,7 @@
       * [[Copier|Processor-Copier]]
       * [[CURLDownloader|Processor-CURLDownloader]]
       * [[CURLTextSearcher|Processor-CURLTextSearcher]]
+      * [[DeprecationWarning|Processor-DeprecationWarning]]
       * [[DmgCreator|Processor-DmgCreator]]
       * [[DmgMounter|Processor-DmgMounter]]
       * [[EndOfCheckPhase|Processor-EndOfCheckPhase]]

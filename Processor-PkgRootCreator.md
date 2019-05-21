@@ -2,6 +2,7 @@
 
 ## Description
 Creates a package root and a directory structure.
+    (Can also be used to create directory structures for other purposes.)
 
 ## Input Variables
 - **pkgroot:**

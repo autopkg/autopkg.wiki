@@ -7,7 +7,7 @@ Calls autopkginstalld to copy items from a disk image to the root
 ## Input Variables
 - **items\_to\_copy:**
     - **required:** True
-    - **description:** Array of dictionaries describing what is to be copied. Each item should contain 'source\_item' and 'destination\_path', and may optionally include: 'destination\_item' to rename the item on copy, and 'user', 'group' and 'mode' to explictly set those items.
+    - **description:** Array of dictionaries describing what is to be copied. Each item should contain 'source\_item' and 'destination\_path', and may optionally include: 'destination\_item' to rename the item on copy, and 'user', 'group' and 'mode' to explicitly set those items.
 - **dmg\_path:**
     - **required:** True
     - **description:** Path to the disk image.

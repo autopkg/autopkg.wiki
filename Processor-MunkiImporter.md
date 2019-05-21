@@ -28,6 +28,9 @@ Imports a pkg or dmg to the Munki repo.
 - **repo\_subdirectory:**
     - **required:** False
     - **description:** The subdirectory under pkgs to which the item will be copied, and under pkgsinfo where the pkginfo will be created.
+- **metadata\_additions:**
+    - **required:** False
+    - **description:** A dictionary that will be merged with the pkginfo \_metadata.  Unique keys will be added, but overlapping keys will replace existing values.
 - **force\_munkiimport:**
     - **required:** False
     - **description:** If not False or Null, causes the pkg/dmg to be imported even if there is a matching pkg already in the repo.
