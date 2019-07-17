@@ -1,1 +1,0 @@
-[ Acquire a Code Signing Certificate](https://sslretail.com/code-signing/)
