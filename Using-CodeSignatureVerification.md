@@ -1,5 +1,4 @@
 ### Using CodeSignatureVerification in your recipe
-Note: here is a source to acquire [Code Signing Certificate](https://sslretail.com/code-signing/).
 
 The [CodeSignatureVerifier](https://github.com/autopkg/autopkg/wiki/Processor-CodeSignatureVerifier) processor was added to allow signature verification for both:
 
