@@ -17,3 +17,24 @@ The following preferences can be set to customize behavior of autopkg. All use t
 </table>
 
 This is not a complete list. Processor input variables can be set as preferences this way. However keep in mind that if recipes or recipe overrides also set the same variable that those values will be what autopkg respects. You might want to read up on [recipe overrides](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides) and [input variables](https://github.com/autopkg/autopkg/wiki/Input-Variables) to gain context about the interaction of variables, recipes and overrides.
+
+# Using external preferences files
+
+As of [PR #562](https://github.com/autopkg/autopkg/pull/562), it's possible to use an external Plist or JSON file for passing in preferences to AutoPkg, using the `--prefs` argument to each verb.
+
+The external file must be a simple Plist or JSON dictionary containing key/value pairs. They are treated identically as the macOS preference keys. AutoPkg will treat malformed preferences the same way it already does, which is to say that you may experience very unexpected results. AutoPkg expects this file to be writable, just like the macOS preferences. Operations that change the preferences, such as `autopkg repo-add` or `autopkg repo-delete` will attempt to write changes to this file, and failing to do so may result in unexpected behavior.
+
+You may also pass in arbitrary keys just as if you had used `defaults write`, but they'll be ignored unless you have something that consumes them.
+
+This does not replace or extend the behavior of overrides or passing in input variables using `-k`. It is only intended to allow AutoPkg to consume its preferences from a source other than the macOS preferences system.
+
+## Converting existing preferences into an external file
+
+The easiest way to test this is to simply copy your existing AutoPkg preferences plist somewhere else:
+```
+$ cp ~/Library/AutoPkg/Preferences/com.github.autopkg.plist ~/autopkg_prefs.plist
+$ defaults delete com.github.autopkg
+$ autopkg repo-list --prefs ~/autopkg_prefs.plist
+```
+
+You may also use JSON to pass in the same data, if that format is easier to set up in your automation environment.
