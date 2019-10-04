@@ -2,6 +2,7 @@ Here are links to some additional resources surrounding AutoPkg and related tool
 
 ### Blog posts
 
+* Greg Neagle: [AutoPkg 2020: MacSysAdmin 2019 Links](https://managingosx.wordpress.com/2019/10/02/autopkg-2020-macsysadmin-2019-links/) - October 2019
 * Rich Trouton's [posts](https://derflounder.wordpress.com/category/autopkg/) about AutoPkg on the Der Flounder blog - 2013–present
 * Graham R Pugh's [blog](https://grahamrpugh.com/archives/index.html) has posts about AutoPkg - 2015-present
 * Alan Siu's [posts](https://technology.siprep.org/tag/autopkg/) about AutoPkg on the St. Ignatius College Prep Tech Blog - 2015–2017
@@ -15,6 +16,7 @@ Here are links to some additional resources surrounding AutoPkg and related tool
 ### Conference session videos
 Listed in reverse chronological order (** = Important):
 
+* **[AutoPkg 2020](http://docs.macsysadmin.se/2019/video/Day3Session4.mp4) - Greg Neagle, MacSysAdmin 2019
 * [AutoPkg Level-Up](https://youtube.com/watch?v=BI10WWrgG2A) - Anthony Reimer, Mac Admins at Penn State 2018
 * [Getting All the Apps to Devices: When and How We Use Patch, AutoPkg, and VPP Together](https://www.jamf.com/resources/videos/getting-all-the-apps-to-devices-when-and-how-we-use-patch-autopkg-and-vpp-t/) - Ben Toms and John Miller, Jamf Nation User Conference 2017
 * **[How (Not) To Do Bad Things With AutoPkg](https://youtube.com/watch?v=LnvQmLcDF8w) - Elliot Jordan, Mac Admins at Penn State 2017; earlier versions include [MacDevOpsYVR 2016](https://www.youtube.com/watch?v=Q_cvgGtJ71M) and [MacAD.UK (GitHub repo)](https://github.com/homebysix/how-not-to-do-bad-things-with-autopkg)
