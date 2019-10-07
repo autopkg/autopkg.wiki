@@ -53,10 +53,10 @@ Note: If you have enabled FAIL_RECIPES_WITHOUT_TRUST_INFO using AutoPkg's prefer
 defaults write com.github.autopkg FAIL_RECIPES_WITHOUT_TRUST_INFO -bool NO
 ```
 
-or use this syntax at the command line on each run (substituting the recipe name in question):
+or use the `--ignore-parent-trust-verification-errors` option from the command line on each run:
 
 ```
-autopkg run OracleJava10.munki -k FAIL_RECIPES_WITHOUT_TRUST_INFO=""
+autopkg run --ignore-parent-trust-verification-errors Foo.download
 ```
 
 ### General workflow
