@@ -32,7 +32,7 @@ This does not replace or extend the behavior of overrides or passing in input va
 
 The easiest way to test this is to simply copy your existing AutoPkg preferences plist somewhere else:
 ```
-$ cp ~/Library/AutoPkg/Preferences/com.github.autopkg.plist ~/autopkg_prefs.plist
+$ cp ~/Library/Preferences/com.github.autopkg.plist ~/autopkg_prefs.plist
 $ defaults delete com.github.autopkg
 $ autopkg repo-list --prefs ~/autopkg_prefs.plist
 ```
