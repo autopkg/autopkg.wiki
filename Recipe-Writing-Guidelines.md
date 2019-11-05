@@ -50,15 +50,18 @@ Along the same lines, some authors have chosen to use input variables to declare
 
 In the first case, the disadvantage is that any future changes to that value will not be updated in any existing override; the user will need to change the value manually. In the second case, a user who overrides the default value with their own may break the recipe if it depends on the default value. Please carefully consider these possibilities when authoring your recipes; it may be better for sharing purposes to hard code constant values into the Process section of the recipe.
 
-### Versions
+#### Using a VERSION Input Variable
 
-Pardon that this topic may be a bit confusing as software versioning (which can use the [semantic versioning](http://semver.org) convention to denote compatibility among other concepts) is not guaranteed to line up with package versions. Sometimes a recipe may not be useful only for retrieving the latest update, but a specific previous version – especially if this version is a prerequisite to the latest update. For example, Office 2011 updates after 14.1.0 mostly require at least 14.1.0 to be installed first. Maybe you don't yet have this update in your repo and would like to get it the same way AutoPkg gets the latest updates. The recipe-specific processor included with the [MSOffice2011Updates](https://github.com/autopkg/recipes/tree/master/MSOfficeUpdates) recipes makes use of the same metadata XML feed used by Microsoft's own Auto-Updater, and is therefore able to pull the same versions it exposes.
+Sometimes a recipe may be useful not only for retrieving the latest update but for a specific previous version as well. For example, a vendor may require a particular minimum version as a prerequisite for the latest update (e.g., Office 2011 updates after 14.1.0 required at least 14.1.0 to be installed first). Maybe the recipe user doesn't yet have this update in their repo and would like to get it the same way AutoPkg gets the latest updates. Alternately, a vendor may support more than one major version at a time when a paid upgrade is required for the newer version (e.g., Microsoft Office 2016 and 2019, Ableton Live 9 and 10). Perhaps you would rather author a single recipe that can retrieve multiple versions rather than writing separate recipes for every major version.
 
-If your recipe is able to pull alternate versions, provide this capability with a `VERSION` Input variable, (in comparison to the lowercase variant for internal usage by autopkg processors) which defaults to `latest`.
+If your recipe is able to pull alternate or multiple versions, provide this capability with a `VERSION` Input variable (in comparison to the lowercase variant for internal usage by autopkg processors). Using the name `VERSION` is a convention; there are no special properties associated with the name. For example, something like `MAJOR_VERSION` may be more appropriate if your recipe is one that retrieves different major versions based on what the recipe user selects in their override. The convention of using a Version input variable is useful regardless of whether you have written a custom processor for this specific application or are using core processors (e.g., where the version number may be part of the URL used by `URLTextSearcher` or `URLDownloader`).
 
-If an intermediate update is required, it's possible to do a one-off override of `VERSION` with the `-k/--key` option:
+If you provide this input variable, users who need an intermediate update or different major version can then choose to do a one-off override of the Version variable with the `-k/--key` option. For example:
+````
+autopkg run -k VERSION=14.1.0 MSOffice2011Updates.munki`
+autopkg run --key LIVE_VERS=9 AbletonLive.download`
+````
 
-`autopkg run -k VERSION=14.1.0 MSOffice2011Updates.munki`
+For an example of how this is done in recipe-specific processors, check out the processor used for [Microsoft Office products](https://github.com/autopkg/recipes/blob/master/MSOfficeUpdates/MSOfficeMacURLandUpdateInfoProvider.py), which makes use of the same metadata XML feed used by Microsoft Auto Updater (MAU) and is therefore able to pull the same versions it exposes.
 
-
-For examples on how this is done in recipe-specific processors, the processors used for [Office 2011](https://github.com/autopkg/recipes/blob/master/MSOfficeUpdates/MSOffice2011UpdateInfoProvider.py) and [Adobe Acrobat](https://github.com/autopkg/recipes/blob/master/AdobeAcrobatPro/AdobeAcrobatProUpdateInfoProvider.py) recipes are a good place to look.
+Please also note that software versioning (which can use the [semantic versioning](http://semver.org) convention to denote compatibility among other concepts) is not guaranteed to line up with package versions.
