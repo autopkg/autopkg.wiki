@@ -58,8 +58,8 @@ If your recipe is able to pull alternate or multiple versions, provide this capa
 
 If you provide this input variable, users who need an intermediate update or different major version can then choose to do a one-off override of the Version variable with the `-k/--key` option. For example:
 ````
-autopkg run -k VERSION=14.1.0 MSOffice2011Updates.munki`
-autopkg run --key LIVE_VERS=9 AbletonLive.download`
+autopkg run -k VERSION=14.1.0 MSOffice2011Updates.munki
+autopkg run --key LIVE_VERS=9 AbletonLive.download
 ````
 
 For an example of how this is done in recipe-specific processors, check out the processor used for [Microsoft Office products](https://github.com/autopkg/recipes/blob/master/MSOfficeUpdates/MSOfficeMacURLandUpdateInfoProvider.py), which makes use of the same metadata XML feed used by Microsoft Auto Updater (MAU) and is therefore able to pull the same versions it exposes.
