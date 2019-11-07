@@ -31,4 +31,8 @@ Here are a few guides outlining some strategies and techniques for making your c
 
 # Process
 
+Yet to be written.
+
 # Additional info and Resources
+
+Yet to be written.
