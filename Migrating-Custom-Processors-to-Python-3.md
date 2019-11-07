@@ -35,4 +35,6 @@ Yet to be written.
 
 # Additional info and Resources
 
-Yet to be written.
+[One case study](https://medium.com/@boxed/moving-a-large-and-old-codebase-to-python3-33a5a13f8c99)
+
+More to be added.
