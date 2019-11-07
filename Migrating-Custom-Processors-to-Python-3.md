@@ -10,6 +10,25 @@ So the best approach currently is to update your processors with code compatible
 
 # Tools
 
+[python-modernize](https://python-modernize.readthedocs.io/en/latest/) is an excellent tool for adding Python 3 compatibility to existing Python 2 code, while maintaining Python 2 compatibility.
+
+[pylint](https://pylint.readthedocs.io/en/latest/) is another tool to help you ensure your code is compatible with Python 3.
+
+You can use `pip` to install these tools under your current Apple Python 2.7 install:
+```
+pip install modernize
+pip install pylint
+```
+
+There is also an Apple installer package built by Greg Neagle for an event at Penn State MacAdmins 2019 that makes these two tools available: https://www.dropbox.com/s/nxk5uq8b1vg2xij/psumacpytools-1.0.pkg
+
+# Guides
+
+Here are a few guides outlining some strategies and techniques for making your code compatible with both Python 2 and 3:
+
+* [The Conservative Python 3 Porting Guide](https://portingguide.readthedocs.io/en/latest/index.html)
+* [Cheat Sheet: Writing Python 2-3 Compatible Code](https://python-future.org/compatible_idioms.html)
+
 # Process
 
 # Additional info and Resources
