@@ -35,6 +35,6 @@ Yet to be written.
 
 # Additional info and Resources
 
-[One case study](https://medium.com/@boxed/moving-a-large-and-old-codebase-to-python3-33a5a13f8c99)
-
-More to be added.
+* [Six documentation](https://six.readthedocs.io)
+* [One porting case study](https://medium.com/@boxed/moving-a-large-and-old-codebase-to-python3-33a5a13f8c99)
+* More to be added.
