@@ -48,7 +48,9 @@ Along the same lines, some authors have chosen to use input variables to declare
 - to define complex strings (e.g., URLs, regular expressions), thus making the recipe a little easier to read; and
 - to define a value the author wanted to use more than once, making the recipe easier to write (reducing the odds of syntax errors).
 
-In the first case, the disadvantage is that any future changes to that value will not be updated in any existing override; the user will need to change the value manually. In the second case, a user who overrides the default value with their own may break the recipe if it depends on the default value. Please carefully consider these possibilities when authoring your recipes; it may be better for sharing purposes to hard code constant values into the Process section of the recipe.
+In the first case, the disadvantage is that any future changes to that value will not be updated in any existing override; the user will need to change the value manually or recreate the override. In the second case, a user who overrides the default value with their own may break the recipe if it depends on the default value. 
+
+Please carefully consider these possibilities when authoring your recipes; it may be better for sharing purposes to hard code constant values into the Process section of the recipe. If you do choose to use Input variables as constants, recommend in the Description section of your recipe that users delete those particular variables from their override, causing the default value from the parent recipe to be loaded upon run.
 
 #### Using a VERSION Input Variable
 
