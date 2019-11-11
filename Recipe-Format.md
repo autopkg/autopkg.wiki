@@ -39,13 +39,14 @@ Here's the recipe plist for the Firefox.download recipe:
 <plist version="1.0">
 <dict>
     <key>Description</key>
-    <string>Download recipe for Firefox. Finds and downloads a Firefox release.
-Values for FIREFOX_BUILD correspond to directories here: http://download-origin.cdn.mozilla.net/pub/mozilla.org/firefox/releases/
-Some useful values are: 'latest', 'latest-10.0esr', 'latest-esr', 'latest-3.6', 'latest-beta'
-LOCALE corresponds to directories at http://download-origin.cdn.mozilla.net/pub/mozilla.org/firefox/releases/$FIREFOX_BUILD/mac/
-Examples include 'en-US', 'de', 'ja-JP-mac', 'sv-SE', and 'zh-TW'
-No idea if all Firefox builds are available in all the same localizations, so you may need to verify that any particular
-combination is offered.</string>
+    <string>Download recipe for Firefox. Finds and downloads a Firefox release disk image.
+Some useful values for RELEASE are: 'latest', 'esr-latest', 'beta-latest'.
+LOCALE controls the language localization to be downloded.
+Examples include 'en-US', 'de', 'sv-SE', and 'zh-TW'
+See the following URLs for more info:
+    http://ftp.mozilla.org/pub/firefox/releases/latest/README.txt
+    http://ftp.mozilla.org/pub/firefox/releases/latest-esr/README.txt
+    http://ftp.mozilla.org/pub/firefox/releases/latest-beta/README.txt</string>
     <key>Identifier</key>
     <string>com.github.autopkg.download.firefox-rc-en_US</string>
     <key>Input</key>
@@ -53,12 +54,14 @@ combination is offered.</string>
         <key>RELEASE</key>
         <string>latest</string>
         <key>LOCALE</key>
-        <string>en_US</string>
+        <string>en-US</string>
         <key>NAME</key>
         <string>Firefox</string>
+        <key>DISABLE_CODE_SIGNATURE_VERIFICATION</key>
+        <false />
     </dict>
     <key>MinimumVersion</key>
-    <string>0.2.0</string>
+    <string>0.4.1</string>
     <key>Process</key>
     <array>
         <dict>
@@ -87,6 +90,19 @@ combination is offered.</string>
             <key>Processor</key>
             <string>EndOfCheckPhase</string>
         </dict>
+        <dict>
+            <key>Processor</key>
+            <string>CodeSignatureVerifier</string>
+            <key>Arguments</key>
+            <dict>
+                <key>comment</key>
+                <string>Use wildcard matching for the app so it will also match FirefoxDeveloperEdition.app and FirefoxNightly.app</string>
+                <key>input_path</key>
+                <string>%pathname%/Firefox*.app</string>
+                <key>requirement</key>
+                <string>anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "43AQ936H96"</string>
+            </dict>
+        </dict>
     </array>
 </dict>
 </plist>
@@ -104,7 +120,7 @@ The list of processors available can be found in `/Library/AutoPkg/autopkglib`, 
 
 When a processor is only useful for a specific recipe (or set of related recipes), it can instead be located in the same directory as the recipe. This allows recipe creators to implement new processors as needed.
 
-You can get basic information on a processor (a description and expected input and output variables:
+You can get basic information on a processor (a description and expected input and output variables):
 
 `autopkg processor-info PROCESSORNAME`
 
@@ -124,7 +140,7 @@ Provides URL to the latest Firefox release.
 ##### Input variables
 - **release**:
     - **required**: False
-    - **description**: Which release to download. Examples: 'latest', 'latest-10.0esr', 'latest-esr', 'latest-beta'.
+    - **description**: Which release to download. Examples: 'latest', 'esr-latest', 'beta-latest'. Defaults to 'latest'
 - **locale**:
     - **required**: False
     - **description**: Which localization to download, default is 'en_US'.
@@ -133,7 +149,7 @@ Provides URL to the latest Firefox release.
     - **description**: Product to fetch URL for. One of 'firefox', 'thunderbird'.
 - **base_url**:
     - **required**: False
-    - **description**: Default is 'http://download-origin.cdn.mozilla.net/pub/mozilla.org/.
+    - **description**: Default is  'https://download.mozilla.org/?product=%s-%s&os=osx&lang=%s.
 
 ##### Output variables
 - **url**:
@@ -147,7 +163,11 @@ This processor downloads a url to the recipe's cache folder and also saves some 
 
 ### EndOfCheckPhase
 
-This is a dummy processor that is used only by `autopkg` for the purposes of stopping the recipe processing if the `--check` option was given. This is to allow `autopkg` to be run on a schedule and have it not do a full processing run every time, if it deems it not necessary. The assumption here is that if we've cached it, we've already processed the rest of the recipe, which is typically any final post-processing steps and importing it into a repository. Since this step is at the end of this download recipe, it really has no effect; but when a download recipe is used as the basis for a recipe that imports into Munki or builds a package, this step becomes more useful.
+This is a dummy processor that is used only by `autopkg` for the purposes of stopping the recipe processing if the `--check` option was given. This is to allow `autopkg` to be run on a schedule and have it not do a full processing run every time, if it deems it not necessary. The assumption here is that if we've cached it, we've already processed the rest of the recipe, which is typically any final post-processing steps and importing it into a repository. Since this step is near the end of this particular download recipe, it would only skip the CodeSignatureVerifier processor, but when a download recipe is used as the basis for a recipe that imports into Munki or builds a package, this step would become more useful.
+
+### CodeSignatureVerifier
+
+As a part of ensuring that the product we have downloaded is what we expect and has not been altered, a `CodeSignatureVerifier` processor is added to almost every modern download recipe. The [Using CodeSignatureVerification page in this wiki](https://github.com/autopkg/autopkg/wiki/Using-CodeSignatureVerification) goes into detail on how to properly implement this in your own download recipes.
 
 ## Example 2: Firefox.munki
 
@@ -160,12 +180,13 @@ Firefox.munki builds upon Firefox.download:
 <dict>
     <key>Description</key>
     <string>Downloads Firefox disk image and imports into Munki.
-Values for FIREFOX_BUILD correspond to directories here: http://download-origin.cdn.mozilla.net/pub/mozilla.org/firefox/releases/
-Some useful values are: 'latest', 'latest-10.0esr', 'latest-esr', 'latest-3.6', 'latest-beta'
-LOCALE corresponds to directories at http://download-origin.cdn.mozilla.net/pub/mozilla.org/firefox/releases/$FIREFOX_BUILD/mac/
-Examples include 'en-US', 'de', 'ja-JP-mac', 'sv-SE', and 'zh-TW'
-No idea if all Firefox builds are available in all the same localizations, so you may need to verify that any particular
-combination is offered.</string>
+Some useful values for RELEASE are: 'latest', 'esr-latest', 'beta-latest'.
+LOCALE controls the language localization to be downloded.
+Examples include 'en-US', 'de', 'sv-SE', and 'zh-TW'
+See the following URLs for more info:
+    http://ftp.mozilla.org/pub/firefox/releases/latest/README.txt
+    http://ftp.mozilla.org/pub/firefox/releases/latest-esr/README.txt
+    http://ftp.mozilla.org/pub/firefox/releases/latest-beta/README.txt</string>
     <key>Identifier</key>
     <string>com.github.autopkg.munki.firefox-rc-en_US</string>
     <key>Input</key>
@@ -227,7 +248,7 @@ Let's look at **Input** and **Process** to understand how these modify the paren
 
 ### Process
 
-All of the steps of the parent recipe are performed first: **MozillaURLProvider** finds the URL to the latest version of Firefox, and **URLDownloader** downloads it. One of the output variables of the **URLDownloader** step is `pathname`, which is the path to the downloaded item.
+All of the steps of the parent recipe are performed first: **MozillaURLProvider** finds the URL to the latest version of Firefox, and **URLDownloader** downloads it. One of the output variables of the **URLDownloader** step is `pathname`, which is the path to the downloaded item. This variable is used in the **CodeSignatureVerifier** step via [string substitution](#string-substitution) to help locate the app whose code signature is to be verified.
 
 The Firefox.munki recipe defines one new step, which uses the **MunkiImporter** processor. Let's look at the information for this processor:
 
@@ -235,27 +256,42 @@ The Firefox.munki recipe defines one new step, which uses the **MunkiImporter** 
 % autopkg processor-info MunkiImporter
 Description: Imports a pkg or dmg to the Munki repo.
 Input variables:
-   pkginfo:
+   version_comparison_key:
      required: False
-     description: Dictionary of pkginfo keys to copy to generated pkginfo.
-   repo_subdirectory:
+     description: String to set 'version_comparison_key' for any generated installs items.
+   uninstaller_pkg_path:
      required: False
-     description: The subdirectory under pkgs to which the item will be copied, and under pkgsinfo where the pkginfo will be created.
-   force_munkiimport:
-     required: False
-     description: If not False or Null, causes the pkg/dmg to be imported even if there is a matching pkg already in the repo.
+     description: Path to an uninstaller pkg, supported for Adobe installer_type items.
    additional_makepkginfo_options:
      required: False
      description: Array of additional command-line options that will be inserted when calling 'makepkginfo'.
    munkiimport_pkgname:
      required: False
      description: Corresponds to --pkgname option to munkiimport.
-   pkg_path:
-     required: True
-     description: Path to a pkg or dmg to import.
    munkiimport_appname:
      required: False
      description: Corresponds to --appname option to munkiimport.
+   MUNKI_PKGINFO_FILE_EXTENSION:
+     required: False
+     description: Extension for output pkginfo files. Default is 'plist'.
+   pkginfo:
+     required: False
+     description: Dictionary of pkginfo keys to copy to generated pkginfo.
+   repo_subdirectory:
+     required: False
+     description: The subdirectory under pkgs to which the item will be copied, and under pkgsinfo where the pkginfo will be created.
+   metadata_additions:
+     required: False
+     description: A dictionary that will be merged with the pkginfo _metadata.  Unique keys will be added, but overlapping keys will replace existing values.
+   force_munkiimport:
+     required: False
+     description: If not False or Null, causes the pkg/dmg to be imported even if there is a matching pkg already in the repo.
+   pkg_path:
+     required: True
+     description: Path to a pkg or dmg to import.
+   MUNKI_REPO:
+     required: True
+     description: Path to a mounted Munki repo.
 Output variables:
    pkg_repo_path:
      description: The repo path where the pkg was written. Empty if item not imported.
@@ -265,9 +301,11 @@ Output variables:
      description: The repo path where the pkginfo was written. Empty if item not imported.
    munki_info:
      description: The pkginfo property list. Empty if item not imported.
+   munki_importer_summary_result:
+     description: Description of interesting results.
 ```
 
-The `pkg_path` and `repo_subdirectory` input variables are in the step's Arguments array, defined via variable [string substitution](#string-substitution). There's one more input variable that is used; it was defined in the **Input** dictionary: `pkginfo`. **MunkiImporter** then will import our download of Firefox.dmg to apps/firefox in the Munki repo. The following changes/additions will be made to the generated pkginfo:
+The `pkg_path` and `repo_subdirectory` input variables are in the step's Arguments array, both defined via variable [string substitution](#string-substitution). There's one more input variable that is used; it was defined in the **Input** dictionary: `pkginfo`. **MunkiImporter** then will import our download of Firefox.dmg to apps/firefox in the Munki repo. The following changes/additions will be made to the generated pkginfo:
 
 ```xml
 <dict>
