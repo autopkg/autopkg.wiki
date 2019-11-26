@@ -34,7 +34,7 @@ Downloads a URL to the specified download\_dir using curl.
 	1. Content-Disposition header
 	2. Location header
 	3. 'filename' option (if set)
-	4. last part of 'url'.
+	4. last part of 'url'.  
 'prefetch\_filename' is useful for URLs with redirects.
 - **request\_headers:**
     - **required:** False
