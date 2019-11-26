@@ -17,6 +17,13 @@ Requires version 0.5.0.
 - **github\_repo:**
     - **required:** True
     - **description:** Name of a GitHub user and repo, ie. 'MagerValp/AutoDMG'
+- **curl\_opts:** (Added in 1.4)
+    - **required:** False
+    - **description:** Optional array of options to include with the download request.
+- **CURL\_PATH:**  (Added in 1.4)
+    - **default:** /usr/bin/curl
+    - **required:** False
+    - **description:** Path to curl binary. Defaults to /usr/bin/curl.
 
 ## Output Variables
 - **url:**
