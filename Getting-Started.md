@@ -267,6 +267,16 @@ If we run these recipes again, we see it skips the tasks that are not needed:
 
 This behavior keeps autopkg from re-importing the same items over and over into the Munki repo and from running `makecatalogs` unnecessarily.
 
+You can also run a list of recipes at once by using the `--recipe-list` parameter, and giving the path to a text file which contains a single recipe on each line:
+
+    % autopkg run -v --recipe-list Recipes.txt
+
+A valid text file would be:
+
+    Firefox.munki 
+    Thunderbird.munki 
+    MakeCatalogs.munki
+
 ## What's next?
 
 Recipes include defaults for their input variables, but it's generally assumed that any recipe used in production will need to have some things overridden. For example, no two Munki repos follow exactly the same directory structure, so Munki recipes will likely want to at least override the destination subdirectory for the pkg/pkginfo files. Visit the [Recipe Overrides](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides) page to learn more.
