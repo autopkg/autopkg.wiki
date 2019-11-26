@@ -27,7 +27,7 @@ Downloads a URL to the specified download\_dir using curl.
 - **filename:**
     - **required:** False
     - **description:** Filename to override the URL's tail.
-- **prefetch_filename:**
+- **prefetch_filename:** (Added in 1.4)
     - **default:** False
     - **required:** False
     - **description:** If True, `URLDownloader` attempts to determine filename from HTTP headers downloaded before the file itself (using HTTP HEAD method). Beware `prefetch_filename` overrides `filename` option. Filename is determnied from the first available source of information in the following way: 
