@@ -5,25 +5,25 @@ Get metadata from the latest release from a GitHub project using the GitHub Rele
 Requires version 0.5.0.
 
 ## Input Variables
-- **include\_prereleases:**
-    - **required:** False
-    - **description:** If set to True or a non-empty value, include prereleases.
-- **asset\_regex:**
-    - **required:** False
-    - **description:** If set, return only a release asset that matches this regex.
-- **sort\_by\_highest\_tag\_names:**
-    - **required:** False
-    - **description:** Set this to have releases sorted by highest to lowest tag version. By default, releases are sorted descending by date posted. This changes this behavior for cases where an 'older' release may be posted later.
-- **github\_repo:**
-    - **required:** True
-    - **description:** Name of a GitHub user and repo, ie. 'MagerValp/AutoDMG'
-- **curl\_opts:** (Added in 1.4)
-    - **required:** False
-    - **description:** Optional array of options to include with the download request.
-- **CURL\_PATH:**  (Added in 1.4)
+- **CURL\_PATH:**
     - **default:** /usr/bin/curl
     - **required:** False
     - **description:** Path to curl binary. Defaults to /usr/bin/curl.
+- **asset\_regex:**
+    - **required:** False
+    - **description:** If set, return only a release asset that matches this regex.
+- **github\_repo:**
+    - **required:** True
+    - **description:** Name of a GitHub user and repo, ie. 'MagerValp/AutoDMG'
+- **include\_prereleases:**
+    - **required:** False
+    - **description:** If set to True or a non-empty value, include prereleases.
+- **sort\_by\_highest\_tag\_names:**
+    - **required:** False
+    - **description:** Set this to have releases sorted by highest to lowest tag version. By default, releases are sorted descending by date posted. This changes this behavior for cases where an 'older' release may be posted later.
+- **curl\_opts:**
+    - **required:** False
+    - **description:** Optional array of curl options to include with the download request.
 
 ## Output Variables
 - **url:**

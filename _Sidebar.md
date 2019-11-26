@@ -66,6 +66,7 @@
       * [[Symlinker|Processor-Symlinker]]
       * [[Unarchiver|Processor-Unarchiver]]
       * [[URLDownloader|Processor-URLDownloader]]
+      * [[URLGetter|Processor-URLGetter]]
       * [[URLTextSearcher|Processor-URLTextSearcher]]
       * [[Versioner|Processor-Versioner]]
   * **Development**
