@@ -30,7 +30,12 @@ Downloads a URL to the specified download\_dir using curl.
 - **prefetch\_filename:**
     - **default:** False
     - **required:** False
-    - **description:** If True, URLDownloader attempts to determine filename from HTTPheaders downloaded before file itself. Beware `prefetch\_filename`overrides `filename` option. Filename is determnied from the firstavailable source of information in the following way:1. Content-Disposition header, 2. Location header,3. `filename option (if set), 4. last part of `url`.`prefetch\_filename` is usefull for URLs with redirects
+    - **description:** If True, URLDownloader attempts to determine filename from HTTP headers downloaded before the file itself. 'prefetch\_filename' overrides 'filename' option. Filename is determined from the first available source of information in this order:
+	1. Content-Disposition header
+	2. Location header
+	3. 'filename' option (if set)
+	4. last part of 'url'.
+'prefetch\_filename' is useful for URLs with redirects.
 - **request\_headers:**
     - **required:** False
     - **description:** Optional dictionary of headers to include with the download request.
