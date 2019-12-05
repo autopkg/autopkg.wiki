@@ -44,7 +44,7 @@ You can also use the `list-recipes` verb to output a list of all recipes that we
 AutoPkg can also accept a recipe list in a property list format when using the same `-l/--recipe-list` option, in which additional options limited to only this `autopkg run` may be stored for convenient re-use:
 
 - [[pre/post-processors|PreAndPostProcessorSupport]]
-- additional input variables that would normally be run using either the [[CLI `-k/--key` option|Recipe-Overrides#command-line-the--k--key-option]] or using a "global" preference value saved in the `com.github.autopkg` preference domain.
+- additional input variables that would normally be run using either the CLI `-k/--key` option (see [[Recipe-Overrides|Recipe-Overrides#command-line-the--k--key-option]]) or using a "global" preference value saved in the `com.github.autopkg` preference domain.
 
 Here's an example of such a recipe list in property list format:
 
