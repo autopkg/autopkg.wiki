@@ -24,6 +24,7 @@
       * [[Processor Locations|Processor-Locations]]
       * [[Pre- and postprocessors|PreAndPostProcessorSupport]]
       * [[Processor Summary Reporting|Processor-Summary-Reporting]]
+      * [[Downloading from the Internet in Custom Processors with URLGetter|Downloading-from-the-Internet-in-Custom-Processors]]
       * [[Noteworthy Shared Processors|Noteworthy-Processors]]
   * **Processor Reference**
       * [[AppDmgVersioner|Processor-AppDmgVersioner]]
