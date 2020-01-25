@@ -7,6 +7,7 @@ Please first check the following in your own repo:
 - That your recipes all have unique identifiers that follow the [identifier naming convention](Recipe-Writing-Guidelines#identifiers).
 - That your repo doesn't contain any duplicate copies of recipes/processors from another repo. Your repo should contain your own recipes/processors only, not be a fork or copy of an existing repo like [autopkg/recipes](https://github.com/autopkg/recipes).
 - Browse through the other [Recipe Writing Guidelines](https://github.com/autopkg/autopkg/wiki/Recipe-Writing-Guidelines) to ensure you're familiar with our shared conventions.
+- It's an excellent idea to enable [two-factor authentication](https://github.com/settings/security) on your GitHub.com account, if you haven't already.
 
 ## Migrating your repo to the AutoPkg org:
 
