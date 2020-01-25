@@ -68,3 +68,11 @@ Occasionally, recipe authors decide not to continue maintaining recipes for a sp
 4. After a reasonable period of time, delete the app's recipes from your repository. You decide what is reasonable, but allow a minimum of 1 month for recipe users to see the deprecation message.
 
 **Note**: Please think twice before simply deleting a recipe from your repo that you no longer use, because others may still be depending on it. The deprecation and ownership transfer processes above will make the transition as smooth as possible for everybody.
+
+## Executive decisions
+
+One benefit of AutoPkg's system of shared repositories is some degree of central oversight. The [owners of the AutoPkg organization](https://github.com/orgs/autopkg/people?utf8=✓&query=role%3Aowner) reserve the right to take action without warning on shared repositories. This may include merging pull requests on the repo owner's behalf, modifying recipes/processors to resolve community-reported errors, and consolidation of recipes/processors that serve identical functions. In very rare cases, the AutoPkg org owners may choose to remove entire repositories if deemed necessary.
+
+## No warranty
+
+The inclusion of any recipe, processor, or other file in a shared repository on the AutoPkg org does not constitute an endorsement by the AutoPkg owners or maintainers, and no guarantee of quality is given.
