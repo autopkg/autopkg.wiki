@@ -33,15 +33,19 @@ As an author/maintainer of a repository of recipes in the AutoPkg org, your reci
     ```
 
 - **Avoid duplicating existing recipes**
+
     Your recipes will appear in search results, and it can be confusing to people getting started with AutoPkg to see multiple recipes with the same name. Therefore, please see if there's a recipe that does what you want in an existing repo before uploading a new one of your own. If an existing recipe can be easily modified to do what you want (e.g. adding code signature verification to a download recipe, as seen [here](https://github.com/autopkg/keeleysam-recipes/pull/87/files)), consider submitting a pull request to its author instead of creating a new recipe.
 
 - **Try to repair broken recipes**
+
     Over time, it's common for recipes to require tweaking and adjustments to continue functioning as expected. For example, software developers may change the download format of their software, or newer versions of the software may be hosted from a different download URL. The community is very understanding of these challenges, while also appreciating recipe authors' best-effort to keep recipes running smoothly.
 
 - **Be open to pull requests**
+
     As with many open source projects, your repository will likely receive pull requests (or "PRs") from fellow AutoPkg users and from AutoPkg org admins. These PRs are a crucial way that recipes are kept working and widely useful. As the owner of your recipes, you have final say in which changes you accept and which you deny, but try not to let PRs go months without any response at all.
 
 - **Ensure compatibility with Python 2 and 3** (processors only)
+
     If you have custom or shared processors in your repository, try to ensure that they are compatible with both Python 2 (used by AutoPkg 1.x) and Python 3 (used by AutoPkg 2.x). Eventually only Python 3 compatibility will be needed, but backwards compatibility is desirable during our collective transition to AutoPkg 2.x. See the [Migrating Custom Processors to Python 3](https://github.com/autopkg/autopkg/wiki/Migrating-Custom-Processors-to-Python-3) page for helpful tips.
 
 ## Recipe deprecation
