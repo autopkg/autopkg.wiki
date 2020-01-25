@@ -27,6 +27,7 @@ autopkg repo-add autopkg/my-new-recipes-repo
 As an author/maintainer of a repository of recipes in the AutoPkg org, your recipes will appear in `autopkg search` results, making them easy to find and use. Along with this increased visibility comes higher expectations for following code standards, fixing issues, and being receptive to pull requests. Here are a few guidelines we'd like recipe authors and maintainers to keep in mind.
 
 - **Use linting**
+
     Syntax errors in recipe plist files can generate errors for people running AutoPkg recipes, _even if the recipe with the error is not the one being run_. Therefore, make sure the recipes in your repo pass a simple linting check:
     ```
     find ~/path/to/your_repo -iname "*.recipe" -exec plutil -lint "{}" '+'
