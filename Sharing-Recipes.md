@@ -18,10 +18,10 @@ Once your recipes are ready, here's how to get your own repo in the AutoPkg org:
 1. Leave your original repo around, but update its README to give the new repo location and a warning that the recipes in the old repo will either go away or no longer be updated at their original location. There's no reason to keep the recipes around at the old location, and people using your old recipe repos will need to update their repos in AutoPkg with the new location.
 1. If your old repo was added to AutoPkg using `repo-add`, then the simplest way to switch to using the new location is to `repo-delete` it and `repo-add` the new one:
 
-```
-autopkg repo-delete mygithubuser/my-old-recipes-repo
-autopkg repo-add autopkg/my-new-recipes-repo
-```
+    ```
+    autopkg repo-delete mygithubuser/my-old-recipes-repo
+    autopkg repo-add autopkg/my-new-recipes-repo
+    ```
 
 ## Repo maintenance expectations
 
