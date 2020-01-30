@@ -22,7 +22,7 @@ _While not a processor itself, [this](https://github.com/autopkg/jazzace-recipes
 
 [@thenikola](https://github.com/thenikola)'s [GoToMeetingURLProvider](https://github.com/autopkg/homebysix-recipes/blob/ffb0c7f044e2f36b917c6b5d33b0ee7434124068/GoToMeeting/GoToMeetingURLProvider.py).
 
-[@jessepeterson](https://github.com/jessepeterson)'s [SourceForgeURLProvider](https://github.com/autopkg/jessepeterson-recipes/blob/master/GrandPerspective/SourceForgeURLProvider.py) and [ModeChanger](https://github.com/autopkg/jessepeterson-recipes/blob/master/Extensis/ModeChanger.py) (to chmod the downloaded item - remember that munki can handle that in a [pkginfo if it's a drag-drop type item](https://github.com/munki/munki/wiki/Supported-Pkginfo-Keys#items_to_copy)).
+[@jessepeterson](https://github.com/jessepeterson)'s [SourceForgeURLProvider](https://github.com/autopkg/jessepeterson-recipes/blob/master/GrandPerspective/SourceForgeURLProvider.py) and [ModeChanger](https://github.com/autopkg/jessepeterson-recipes/blob/master/Extensis/ModeChanger.py) (to `chmod` the downloaded item - remember that munki can handle that in a [pkginfo if it's a drag-drop type item](https://github.com/munki/munki/wiki/Supported-Pkginfo-Keys#items_to_copy)).
 
 [@cgerke](https://github.com/cgerke)'s [PkgDistributionCreator](https://github.com/autopkg/cgerke-recipes/blob/master/SharedProcessors/PkgDistributionCreator.py)
 
@@ -34,8 +34,8 @@ While these were part of an early PR that has not seen activity in some time, [@
 
 It's a bit meta, but [@sheagcraig](https://github.com/sheagcraig)'s [OptionSelector](https://github.com/autopkg/sheagcraig-recipes/blob/master/Eclipse/OptionSelector.py) processor can select options used by subsequent processing steps
 
-[Facebook's IT Client Platform Engineering](https://github.com/facebook/IT-CPE) has many different utility functions that they've collected [here](https://github.com/facebook/Recipes-for-AutoPkg/tree/master/Shared_Processors), including wrappers for rsync, generating sha checksum's, appending files to payloads, etcetera 
+[Facebook's IT Client Platform Engineering](https://github.com/facebook/IT-CPE) has many different utility functions that they've collected [here](https://github.com/facebook/Recipes-for-AutoPkg/tree/master/Shared_Processors), including wrappers for `rsync`, generating SHA checksums, appending files to payloads, etcetera 
 
-[@gerardkok](https://github.com/gerardkok)'s [GPGSignatureVerifier](https://github.com/autopkg/gerardkok-recipes/blob/master/SharedProcessors/GPGSignatureVerifier.py) verifies gpg signatures
+[@gerardkok](https://github.com/gerardkok)'s [GPGSignatureVerifier](https://github.com/autopkg/gerardkok-recipes/blob/master/SharedProcessors/GPGSignatureVerifier.py) verifies GPG signatures
 
 [@hjuutilainen](https://github.com/hjuutilainen)'s [VirusTotalAnalyzer](https://github.com/hjuutilainen/autopkg-virustotalanalyzer) to query downloaded files from the VirusTotal database.
