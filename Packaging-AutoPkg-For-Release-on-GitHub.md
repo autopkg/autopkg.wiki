@@ -9,7 +9,9 @@ These are the steps to make a new release. The Github token must be generated fr
 1. Update the CHANGELOG.md. The header should end in `...HEAD) (Unreleased)`.
 2. Commit the CHANGELOG.md and push to master.
 3. `cd Scripts`
-4. `./make_new_release.py --next-version X --token Y`
+4. `./make_new_release.py --next-version X --token Y --dry-run`
+
+Always use a dry-run to test out the entire process first, because if it fails partway through for any reason, recovering from an incomplete push is a painful process.
 
 The wiki documentation should also be updated for every release, and there is a [script](https://github.com/autopkg/autopkg/blob/master/Scripts/generate_processor_docs.py) that will do this. It pulls the version from the same AutoPkg checkout and puts this in the commit note, so it is best to do this immediately _before_ running the release build script.
 
