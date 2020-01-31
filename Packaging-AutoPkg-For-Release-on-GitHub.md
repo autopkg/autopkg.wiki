@@ -57,3 +57,14 @@ git add Code/autopkglib/version.plist CHANGELOG.md
 git commit -m "Bumping version for development."
 git push
 ```
+
+## Recovering from a partial release
+
+If the release script fails to run completely, recovering takes a few steps.
+
+1. Revert the Release commit.
+2. Delete the remote tag, where X.Y.Z is the version:
+ ```
+ git tag -d v.X.Y.Z
+ git push origin :refs/tags/vX.Y.Z
+ ```
