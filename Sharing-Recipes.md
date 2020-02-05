@@ -64,7 +64,7 @@ Occasionally, recipe authors decide not to continue maintaining recipes for a sp
 
 2. If somebody steps forward to take ownership, ask them to copy your recipe into their own repo in the AutoPkg org, making sure to change the recipe identifiers to match their own GitHub username instead of yours.
 
-3. Add a DeprecationWarning processor to your copies of the app's recipes, with a message pointing people to the new recipes. See [this recipe](https://github.com/autopkg/gregneagle-recipes/blob/74c71f523e86bf0526468563be0367684aa9fd80/Bluejeans/BluejeansApp.munki.recipe#L53-L60) for an example.
+3. Add a DeprecationWarning processor to your copies of the app's recipes, with a message pointing people to the new recipes. See [this recipe](https://github.com/autopkg/gregneagle-recipes/blob/master/Bluejeans/BluejeansApp.munki.recipe#L55-L63) for an example.
 
 4. After a reasonable period of time, delete the app's recipes from your repository. You decide what is reasonable, but allow a minimum of 1 month for recipe users to see the deprecation message.
 
