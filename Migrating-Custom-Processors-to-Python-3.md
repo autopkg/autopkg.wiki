@@ -177,7 +177,8 @@ except ImportError:
 
 How to import the needed replacement modules will depend on the modules themselves.
 
-### Error: 'dict' object has no attribute 'iteritems'
+### Error: 'dict' object has no attribute 'iteritems'
+
 Python 3's dict does not have the 'iteritems' attribute, swap this for 'items' & test.
 
 For example:
