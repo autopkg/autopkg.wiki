@@ -193,6 +193,7 @@ for key, value in some_dict.items()
 ```
 
 ### Error: a bytes-like object is required, not 'str'
+
 Python 3 brings with it a new data-type: bytes.
 
 Some times a processor will generate a variable with a type of bytes instead of the expected string type.
@@ -215,9 +216,9 @@ toc = toc.decode("utf-8").strip().split('\n')
 
 > This could do with more detail
 
-Python 3's plistlib on macOS doesn't install its root certificates by default.
+Python 3's urllib on macOS doesn't install its root certificates by default.
 
-However, the URLGetter processor can be employed here instead of plistlib. This works across AutoPkg 1.x & AutoPkg 2.x.
+However, the URLGetter processor can be employed here instead of urllib. This works across AutoPkg 1.x & AutoPkg 2.x.
 
 To add URLGetter:
 
