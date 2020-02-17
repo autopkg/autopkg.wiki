@@ -1,12 +1,16 @@
-> This page is a work in progress.
-
 # Introduction
-As AutoPkg migrates to Python 3, custom processors in recipe repos will also need to become compatible with Python  3. This document will attempt to explain some of the tasks you might need to do.
+With the release of AutoPkg 2, AutoPkg migrated to Python 3. 
 
-# Considerations
-Since people out there in the real world might upgrade to AutoPkg 2 quickly or slowly, your custom processors should probably run on both Python 2 and 3.  
-AutoPkg 2 is in beta as of the time of this writing, so moving to Python 3-only code at this time would probably be unwise. Waiting for the official AutoPkg 2 release to update your processors might also be unwise; other people might upgrade to AutoPkg 2 before your code is ready. Maintaining two versions of your processors (one for Python 2 and one for Python 3) could be painful, but more importantly, it would be difficult to use `autopkg repo-add` or `autopkg repo-update` to get the "right" version of a recipe repo compatible with whatever version of AutoPkg is in use.  
-So the best approach currently is to update your processors with code compatible with Python 2 and 3.
+As such, custom processors in recipe repos will also need to be compatible with Python 3. This document will attempt to explain some of the tasks you might need to do.
+
+# Considerations 
+AutoPkg 1.x is Python 2, AutoPkg 2.x Python 3.
+
+A custom processor which is written in Python 2 will only run in AutoPkg 1.x, & likewise a custom processor which is written in Python 3 will only run in AutoPkg 2.x.
+
+However, as AutoPkg 2 was only recently released recently. The best approach currently is to update your processors with code compatible with Python 2 and 3.
+
+The below advises on some ways to make your custom processors be compatible with Python 2 and 3, & therefore AutoPkg 1.x & AutoPkg 2.x. 
 
 # Tools
 
@@ -139,7 +143,92 @@ Now the hard part. You should test your updated processor with both AutoPkg 1.3.
 
 ## Common issues
 
-> more documentation to come.
+Below are some common issues which might be encountered.
+
+### ModuleNotFoundError: No module named 'FoundationPlist'
+Historically `FoundationPlist` shipped with AutoPkg as `FoundationPlist` can work with binary plists where Python 2's plistlib could not.
+
+However, as plistlib in Python 3 can work with binary plists `FoundationPlist` became superfluous & as such was dropped.
+
+Unfortunately, this is not a straight swap as the Python 2's plistlib's readPlistFromString() was replaced in Python 3.6+'s plistlib with load().
+
+The below can be added to a processor to overcome this. Where FoundationPlist.readPlistFromString() was employed this can be changed to load_plist.
+
+```
+try:
+    from plistlib import loads as load_plist
+except ImportError:
+    from FoundationPlist import readPlistFromString as load_plist
+```
+
+### ModuleNotFoundError: No module named xxxx
+Some modules no longer exist in Python 3, & have been replaced.
+
+As an example, the StringIO module was replaced with the IO module in Python 3.
+
+Again we can import the needed module as required:
+
+```
+try:
+    from StringIO import StringIO
+except ImportError:
+    from io import BytesIO as StringIO
+```
+
+How to import the needed replacement modules will depend on the modules themselves.
+
+### Error: 'dict' object has no attribute 'iteritems'
+Python 3's dict does not have the 'iteritems' attribute, swap this for 'items' & test.
+
+For example:
+
+```
+for key, value in some_dict.iteritems()
+```
+
+becomes:
+
+```
+for key, value in some_dict.iteritems()
+```
+
+### Error: a bytes-like object is required, not 'str'
+Python 3 brings with it a new data-type: bytes.
+
+Some times a processor will generate a variable with a type of bytes instead of the expected string type.
+
+The variable can be decoded as a string to overcome this issue.
+
+For example:
+
+```
+toc = toc.strip().split('\n')
+```
+
+becomes:
+
+```
+toc = toc.decode("utf-8") .strip().split('\n')
+```
+
+### [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1076)
+
+> This could do with more detail
+
+Python 3's plistlib on macOS doesn't install its root certificates by default.
+
+However, the URLGetter processor can be employed here instead of plistlib. This works across AutoPkg 1.x & AutoPkg 2.x.
+
+To add URLGetter:
+
+• Add to your processors AutoPkg imports (from autopkglib import URLGetter)
+• In your class declaration, change from myclass(Processor) to myclass(URLGetter)
+• Replace any urllib or urllib2 url open calls with 'self.download(request)' where 'request' is a string of the URL wanted to get.
+
+### Error: execv() arg 2 must contain only strings
+The is likely raised via URLGetter.
+
+This processor needs a string passed to it, not a urllib.request
 
 # Additional info and Resources
 
