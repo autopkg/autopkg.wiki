@@ -189,7 +189,7 @@ for key, value in some_dict.iteritems()
 becomes:
 
 ```
-for key, value in some_dict.iteritems()
+for key, value in some_dict.items()
 ```
 
 ### Error: a bytes-like object is required, not 'str'
