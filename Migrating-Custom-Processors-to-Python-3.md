@@ -208,7 +208,7 @@ toc = toc.strip().split('\n')
 becomes:
 
 ```
-toc = toc.decode("utf-8") .strip().split('\n')
+toc = toc.decode("utf-8").strip().split('\n')
 ```
 
 ### [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1076)
