@@ -218,7 +218,7 @@ toc = toc.decode("utf-8").strip().split('\n')
 
 Python 3's urllib on macOS doesn't install its root certificates by default.
 
-However, the URLGetter superclass can be employed here instead of urllib. This works across AutoPkg 1.x & AutoPkg 2.x.
+However, the [URLGetter superclass](https://github.com/autopkg/autopkg/wiki/Downloading-from-the-Internet-in-Custom-Processors) can be employed here instead of urllib. This works across AutoPkg 1.x & AutoPkg 2.x.
 
 To add URLGetter:
 
