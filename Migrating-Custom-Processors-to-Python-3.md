@@ -218,12 +218,14 @@ toc = toc.decode("utf-8").strip().split('\n')
 
 Python 3's urllib on macOS doesn't install its root certificates by default.
 
-However, the URLGetter processor can be employed here instead of urllib. This works across AutoPkg 1.x & AutoPkg 2.x.
+However, the URLGetter superclass can be employed here instead of urllib. This works across AutoPkg 1.x & AutoPkg 2.x.
 
 To add URLGetter:
 
 • Add to your processors AutoPkg imports (from autopkglib import URLGetter)
+
 • In your class declaration, change from myclass(Processor) to myclass(URLGetter)
+
 • Replace any urllib or urllib2 url open calls with 'self.download(request)' where 'request' is a string of the URL wanted to get.
 
 ### Error: execv() arg 2 must contain only strings
