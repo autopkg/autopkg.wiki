@@ -13,7 +13,7 @@ plutil -convert xml1 /tmp/processor.plist
 # Ensure your PYHTONPATH includes the AutoPkg libraries
 export PYTHONPATH=/Library/AutoPkg
 
-# Run your customer processor
+# Run your custom processor
 /Library/AutoPkg/Python3/Python.framework/Versions/Current/bin/python3 ${HOME}/src/autopkg/n8felton-recipes/SharedProcessors/AppleSupportDownloadInfoProvider.py < /tmp/processor.plist
 ```
 
@@ -22,7 +22,7 @@ export PYTHONPATH=/Library/AutoPkg
 # Ensure your PYHTONPATH includes the AutoPkg libraries
 export PYTHONPATH=/Library/AutoPkg
 
-# Run your customer processor
+# Run your custom processor
 /Library/AutoPkg/Python3/Python.framework/Versions/Current/bin/python3 ${HOME}/src/autopkg/n8felton-recipes/SharedProcessors/AppleSupportDownloadInfoProvider.py ARTICLE_NUMBER=1888 verbose=3
 
 # Press CTRL-D to send EOF to Python waiting for stdin input. (Improvement for later).
