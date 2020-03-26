@@ -3,9 +3,9 @@
 ## Overview
 ​
 At the end of the day, autopkg input and output variables are just arbitrary strings that are used as a  substitute for another string value.
-​
-While processors define a set of required and optional variables that can be used within its arguments, you can define your own custom variables within this structure.  This is valuable when you need to use a particular processor multiple times within a recipe but need to persist the collected values, as on each subsequent precessor run the previous output variable values get overwritten.
-​
+
+While processors define a set of required and optional variables that can be used within its arguments, you can define your own custom variables within this structure.  This is valuable when you need to use a particular processor multiple times within a recipe but need to persist the collected values, as on each subsequent processor run the previous output variable values get overwritten.
+
 Typically, recipes do not need to persist the previous values of a given output variable. For example, a recipe needing to find multiple files (`FileFinder`) and copy them to a central location (`Copier`) in order to create a PKG, you can simply run the necessary processors for one item and repeat those processor steps for each additional item. Once you've completed the larger task of copying the files from the collected paths, storing what the previous values were for each item is unnecessary.
 ​
 ## Defining custom variables
