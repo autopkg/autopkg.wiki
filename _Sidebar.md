@@ -16,6 +16,7 @@
       * [[Recipe Overrides]]
       * [[Recipe-writing Guidelines|Recipe-Writing-Guidelines]]
       * [[Using CodeSignatureVerification]]
+      * [[Defining Custom Variables]]
       * [[Finding Recipes]]
       * [[Sharing Recipes]]
       * [[Parent Recipe Trust Information|Autopkg-and-recipe-parent-trust-info]]
