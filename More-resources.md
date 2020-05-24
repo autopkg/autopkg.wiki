@@ -5,8 +5,9 @@ Here are links to some additional resources surrounding AutoPkg and related tool
 * Greg Neagle: [AutoPkg 2020: MacSysAdmin 2019 Links](https://managingosx.wordpress.com/2019/10/02/autopkg-2020-macsysadmin-2019-links/) - October 2019
 * Rich Trouton's [posts](https://derflounder.wordpress.com/category/autopkg/) about AutoPkg on the Der Flounder blog - 2013–present
 * Graham R Pugh's [blog](https://grahamrpugh.com/archives/index.html) has posts about AutoPkg - 2015-present
+* Anthony Reimer's Mac Labs [Blog](https://maclabs.jazzace.ca) has posts about AutoPkg (marked with 📦) - 2014–present
+* Alan Siu's [posts](https://www.alansiu.net/tag/autopkg/) about AutoPkg on his blog - 2019–present
 * Alan Siu's [posts](https://technology.siprep.org/tag/autopkg/) about AutoPkg on the St. Ignatius College Prep Tech Blog - 2015–2017
-* Anthony Reimer's Mac Labs [Blog](https://maclabs.jazzace.ca) has posts about AutoPkg (marked with 📦) - 2018–present
 * Greg Neagle: [Using AutoPkg for “General Purpose” Packaging](https://managingosx.wordpress.com/2015/07/30/using-autopkg-for-general-purpose-packaging/) - July 30, 2015
 * Steve Wood's [posts](http://osofrio.wordpress.com/tag/autopkg) about AutoPkg on The Geeky Gordo blog - 2013–2015
 * Steve Yuroff: [AutoPkg and Jenkins under one admin account](http://swytechnotes.wordpress.com/2013/10/21/autopkg-and-jenkins-under-one-admin-account) - Oct. 21, 2013
