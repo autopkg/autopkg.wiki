@@ -102,3 +102,8 @@ There are tasks that recipe writers have found helpful when handling management 
 
 While these were part of an early PR that has not seen activity in some time, there are many interesting processors [here](https://github.com/autopkg/autopkg/compare/master...paulsuh:master) like the PkgSigner and (munki-specific) PkgInfoTemplateCreator processors
 
+#### [@apizz](https://github.com/apizz)
+
+|Processor|Description|
+|---|---|
+[ExecutableFileVersioner](https://github.com/autopkg/apizz-recipes/blob/master/SharedProcessors/ExecutableFileVersioner.py)|For when the only way to reliably collect a version is to call the executable directly - ex. `autopkg version`.|
