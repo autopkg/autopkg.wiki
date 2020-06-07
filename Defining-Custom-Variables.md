@@ -45,7 +45,7 @@ Subsequent processors not listed below can then use `%previous_file%` and `%foun
 	<string>FileFinder</string>
 </dict>
 <dict>
-<key>Comment</key>
+	<key>Comment</key>
 	<string>Take the collected first file path and assign it to the custom previous_file variable. Collect the second file path and overwrite the previously collected output variables.</string>
 	<key>Arguments</key>
 	<dict>
