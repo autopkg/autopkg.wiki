@@ -1,5 +1,5 @@
 ### TL;DR:
-AutoPkg 1.x expects you to verify and trust the recipes you run. This is new behavior compared to the 0.x releases.  
+As of AutoPkg 1.x and greater, you are expected to verify and trust the recipes you run. This is new behavior compared to the 0.x releases.  
 Make overrides for _every_ recipe you run. Run `autopkg update-trust-info override_name` to add trust info to any existing override.
 
 ### Introduction
@@ -59,19 +59,18 @@ or use the `--ignore-parent-trust-verification-errors` option from the command l
 autopkg run --ignore-parent-trust-verification-errors Foo.download
 ```
 
-### General workflow
+### Proposed 'best-practice' workflow at a glance
 
-Here's the big picture, "normal" workflow using the new tools.
+Here's an example 'big picture' expected workflow:
 
-1. Admin adds a new recipe repo because he/she is interested in running a specific recipe, which we'll call Foo.pkg.recipe. He or she examines and tests the recipe to be sure it behaves as expected.
-1. Admin creates an override for the recipe with `autopkg make-override Foo.pkg.recipe`. This indicates the admin trusts the current set of parent recipes and custom processors used by Foo.pkg.recipe. He or she may optionally override some of the values in the INPUT dictionary of the override.
-1. Admin runs the override, either individually, or as part of a recipe list.
-1. Admin later updates one or more (or all) recipe repos, using `autopkg repo-update`. The parent Foo.pkg.recipe has been updated by the original author.
-1. On the next run of Foo.pkg.recipe, the run is stopped with an error because the parent has changed since it was last trusted.
-1. The admin notes this trust verification error and uses `autopkg verify-trust-info -vv Foo.pkg.recipe` to get additional detail. He or she uses this information, also possibly directly reviewing the recipe(s) and custom processors, to be sure nothing unexpected has been introduced into the recipe.
-1. The admin then updates the stored trust information for the recipe with `autopkg update-trust-info Foo.pkg.recipe`.
-1. The admin can now once again successfully run Foo.pkg.recipe.
+1. Admin adds a new recipe repo to be able to fetch a product named Foo, specifically to produce a package, which we'll refer to as Foo.pkg.recipe. They examine and test the recipe to confirm it behaves as expected
+1. Admin creates an override for the recipe with `autopkg make-override Foo.pkg` (`.recipe` is optional with many autopkg verbs). This indicates that, since the admin trusts the results of running the recipe currently, they want to 'fingerprint'/produce a hash of the recipe and any parent recipes used as part of Foo.pkg.recipe (if any), and any custom processors used. (They may also optionally take this opportunity to override values (also referred to as variables) in the INPUT dictionary section of the recipe by customizing them in the override)
+1. AutoPkg automatically uses the override on subsequent Foo.pkg recipe runs (either individually, or as part of a recipe list)
+1. The admin periodically checks or otherwise later learns of an update having been committed/pushed to GitHub by the maintainer, and runs `autopkg repo-update foorepo-recipes` to retrieve the change, which will update their local copy
+1. On the next run of Foo.pkg.recipe, it would be stopped with an error because the parent recipe (or any associated changed custom processor) no longer matches the stored fingerprint(s) in the override
+1. The admin can then use `autopkg verify-trust-info -vv Foo.pkg` to get additional detail. They are encouraged to use this information to inspect the changes, perhaps looking at the git commit message and asking for help with interpreting what the changes mean (if desired) in the [#autopkg channel](https://macadmins.slack.com/archives/C056155B4) in MacAdmins Slack
+1. The admin can then confirm that the new recipe still meets their needs, and would therefore update the stored trust information for the recipe with `autopkg update-trust-info Foo.pkg`
 
 ### Summary
 
-Parent trust info provides a mechanism by which the AutoPkg admin can be alerted to changes in the shared recipes he or she uses. AutoPkg will alert the admin upon any changes to the parent recipes and/or custom processors used by the recipe.
+Parent trust info provides a mechanism by which the AutoPkg admin can be alerted to changes in the shared recipes they use. AutoPkg will alert the admin upon any changes to the parent recipes and/or custom processors used by the recipe.
