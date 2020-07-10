@@ -27,7 +27,7 @@ Defining a custom variable is as simple as supplying it as a key in the Argument
 ### Example
 ​
 In the example below, the `FileFinder` processor is used twice to collect the paths of two different files.
-​
+
 The first time `FileFinder` is run, [per the wiki](https://github.com/autopkg/autopkg/wiki/Processor-FileFinder) the found file path is assigned to the `found_filename` output variable. The second run of `FileFinder` sets the previously collected `found_filename` to a custom `previous_file` variable and overwrites `found_filename` with the collected second file path.
 
 Subsequent processors not listed below can then use `%previous_file%` and `%found_filename%` in their Arguments dictionary.
