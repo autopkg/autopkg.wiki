@@ -4,7 +4,6 @@
 * [[Getting Started]]
 * [[FAQ]]
 * [[More Resources]]
-* Notes: [[MunkiImporter support for Munki repo plugins]]
 * **AutoPkg Reference**
   * [[Preferences]]
   * **Recipes**
@@ -26,6 +25,7 @@
       * [[Pre- and postprocessors|PreAndPostProcessorSupport]]
       * [[Processor Summary Reporting|Processor-Summary-Reporting]]
       * [[Downloading from the Internet in Custom Processors with URLGetter|Downloading-from-the-Internet-in-Custom-Processors]]
+      * [[Munki Repo Plugin Support|Munki-Repo-Plugin-Support]]
       * [[Noteworthy Shared Processors|Noteworthy-Processors]]
       * [[Developing Custom Processors| Developing Custom Processors]]
   * **Processor Reference**
