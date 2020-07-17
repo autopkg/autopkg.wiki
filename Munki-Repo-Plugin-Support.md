@@ -6,7 +6,7 @@ Some AutoPkg recipes utilize the `MunkiImporter` processor step, instructing Aut
 
 ## Requirements
 
-- If using a plugin other thank `FileRepo`, Munki (and its libraries) must be installed on the machine local to AutoPkg for `MunkiImporter` to function.
+- If using a plugin other than `FileRepo`, Munki (and its libraries) must be installed on the machine local to AutoPkg for `MunkiImporter` to function.
 
 ## Usage
 
