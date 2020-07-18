@@ -1,4 +1,4 @@
-> This page refers to new functionality that is not yet included in an official release. This functionality is available in the current main branch of autopkg.
+> This page refers to new functionality that is not yet included in an official release. This functionality is available in the current main (master) branch of autopkg.
 
 ## Why Repo Plugins?
 
