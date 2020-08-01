@@ -17,6 +17,7 @@ Here are links to some additional resources surrounding AutoPkg and related tool
 ### Conference session videos
 Listed in reverse chronological order (** = Important):
 
+* [Things I Learned from the AutoPkg Maintainers](https://youtu.be/J2OKjsqhRZk) - Anthony Reimer, Mac Admins Campfire Sessions 2020
 * [Jamf and AutoPkg](https://www.youtube.com/watch?v=-450-J4kgCk) - Graham Pugh, Jamf Nation User Conference 2019
 * **[AutoPkg 2020](http://docs.macsysadmin.se/2019/video/Day3Session4.mp4) - Greg Neagle, MacSysAdmin 2019
 * [AutoPkg Level-Up](https://youtube.com/watch?v=BI10WWrgG2A) - Anthony Reimer, Mac Admins at Penn State 2018
