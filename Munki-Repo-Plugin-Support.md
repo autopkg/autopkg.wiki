@@ -1,5 +1,3 @@
-> This page refers to new functionality that is not yet included in an official release. This functionality is available in the current main (master) branch of autopkg.
-
 ## Why Repo Plugins?
 
 Munki [repo plugins](https://github.com/munki/munki/wiki/Repo-Plugins) allow Munki to interact with a variety of different Munki repository types. For instance, There is a `FileRepo` plugin, which is used in most instances and allows Munki to work with a local (or locally mounted) file-folder repository. There are other plugins, such as `GitRepo` that allow Munki to interact with a Git-based Munki repo. Others exist as well, included with the Munki project and also available on a [third-party "community plugin" basis](https://github.com/munki/munki/wiki/Repo-Plugins#community-plugins). Munki administrators may configure the Munki admin tools to use any one of these plugins, depending upon their needs.
