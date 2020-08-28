@@ -32,7 +32,9 @@ It's very important to decide on a unique identifier for the recipe that will re
 - the actual name of the software
 
 For example:
-`com.github.foo.pkg.app` - written by user "foo", builds a pkg of "app."
+`com.github.foo.pkg.myapp` - written by user "foo", builds a pkg of "myapp."
+
+**Be careful not to end your identifier in common Apple file extensions, like `.dmg` or `.download`, as they can lead to undefined and undesirable behavior.** AutoPkg will generally create folders named after your identifier, so if your identifier is "com.github.myorg.myapp.download", you'll create a folder in your Cache directory called "xxxx.download", which the Finder will treat like a partial Safari download. Other processors may also behave in strange ways.
 
 When a recipe override is created by an AutoPkg user, it will use the recipe's identifier to identify your recipe as the `ParentRecipe` (as overrides are actually child recipes). This means that if you should change your identifier, the override will no longer be able to locate your recipe. So, unless your recipe is very new and you are resolving a conflict or confusion about the recipe's identifier, it's strongly recommended to never change your recipe identifier once it has been made publicly available.
 
