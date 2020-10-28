@@ -20,7 +20,7 @@
       * [[Sharing Recipes]]
       * [[Parent Recipe Trust Information|Autopkg-and-recipe-parent-trust-info]]
       * [[Running Multiple Recipes]]
-  * **Processors**
+  * [[Processors]]
       * [[Processor Locations|Processor-Locations]]
       * [[Pre- and postprocessors|PreAndPostProcessorSupport]]
       * [[Processor Summary Reporting|Processor-Summary-Reporting]]
