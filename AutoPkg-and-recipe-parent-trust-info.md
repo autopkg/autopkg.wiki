@@ -68,7 +68,7 @@ autopkg run --ignore-parent-trust-verification-errors Foo.download
 
 Here's an example 'big picture' expected workflow:
 
-1. Admin adds a new recipe repo to be able to fetch a product named Foo, specifically to produce a package, which we'll refer to as Foo.pkg.recipe. They examine and test the recipe to confirm it behaves as expected
+1. Admin adds a new recipe repo to be able to fetch a product named Foo, specifically to produce a package, which we'll refer to as Foo.pkg.recipe. They examine (e.g. with the `audit` verb mentioned in the [https://github.com/autopkg/autopkg/wiki/AutoPkg-and-recipe-parent-trust-info#introduction](Introduction section) above) and test the recipe to confirm it behaves as expected
 1. Admin creates an override for the recipe with `autopkg make-override Foo.pkg` (`.recipe` is optional with many autopkg verbs). This indicates that, since the admin trusts the results of running the recipe currently, they want to 'fingerprint'/produce a hash of the recipe and any parent recipes used as part of Foo.pkg.recipe (if any), and any custom processors used. (They may also optionally take this opportunity to override values (also referred to as variables) in the INPUT dictionary section of the recipe by customizing them in the override)
 1. AutoPkg automatically uses the override on subsequent Foo.pkg recipe runs (either individually, or as part of a recipe list)
 1. The admin periodically checks or otherwise later learns of an update having been committed/pushed to GitHub by the maintainer, and runs `autopkg repo-update foorepo-recipes` to retrieve the change, which will update their local copy
