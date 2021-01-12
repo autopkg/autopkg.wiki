@@ -7,11 +7,16 @@ AutoPkg encourages the use of recipes created and shared by others. You can leve
 
 But there is an element of risk in using other people's recipes -- a bad actor could create a malicious recipe, or a well-meaning admin could introduce an error into a recipe that causes unexpected issues.
 
-You should audit any third-party recipes you use, especially if you do not know the recipe creator/maintainer. This means becoming familiar enough with AutoPkg recipes to be able to read and understand them.
+You should audit any third-party recipes you use, especially if you do not know the recipe creator/maintainer. This means becoming familiar enough with AutoPkg recipes to be able to read and understand them. The `audit` verb can assist with this, as any text you see displayed (when running it with a recipe path) is cause for at the least researching why the recipe is constructed that way, and either following up with the vendor or the recipe maintainer, if appropriate. Contents of a recipe that are flagged by `audit` are ones that:
+*   Are missing a CodeSignatureVerifier step
+*   Use non-HTTPS URLs for downloads
+*   Supply their own or leverage [shared](https://github.com/autopkg/autopkg/wiki/Processor-Locations#shared-recipe-processors) processors and therefore would run code not provided by AutoPkg itself
+*   Use processors that may potentially be modifying the original software downloaded from the vendor
+    * Processors which move, copy, modify/edit, delete, or symlink the contents fall under this definition, and their paths are included in the output
 
-An additional issue: Vendors make changes to their software, packages, and download sites, which can cause recipes to break over time. AutoPkg is designed to make it easy to "pull" updated shared recipes using the `autopkg repo-update` command. Some admins run `autopkg repo-update all` to easily update all of the recipes they may have added. But this could be risky.
+Vendors are known to make changes to their software format, its packaging, and download sites for distribution over time. Any of these can cause recipes to require updates to keep in sync. AutoPkg is designed to make it easy to "pull" updated shared recipes using the `autopkg repo-update` command. Some admins run `autopkg repo-update all` to easily update all of the recipes they may have added, which could be risky.
 
-A bad actor could initially share an innocuous recipe that behaves exactly as expected, and then later update the recipe to do something malicious, hoping you won't notice the changes. Ideally, AutoPkg admins should re-audit any changed recipes they use, but when doing `autopkg repo-update all` might be overwhelmed with the huge number of mostly-irrelevant changes to sift through.
+A bad actor could initially share an innocuous recipe that behaves exactly as expected, and then later update the recipe to do something malicious, hoping you won't notice the changes. Ideally, AutoPkg admins should re-audit any changed recipes they use, but when doing `autopkg repo-update all` might be overwhelmed with the huge number of potentially-irrelevant changes to sift through.
 
 ### Parent Trust Info
 
