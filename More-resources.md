@@ -30,4 +30,4 @@ Listed in reverse chronological order (** = Important):
 * [Using AutoPkg for Windows Software](https://youtu.be/w4WM6M89hmg) - James Stewart and Matt Hansen, Mac Admins at Penn State 2015
 * [AutoPkg: Crowd-sourcing Mac packaging and deployment](http://docs.macsysadmin.se/2014/video/Day2Session5.mp4) - Tim Sutton and Greg Neagle, MacSysAdmin 2014
 * **[You Oughta Check Out AutoPkg](https://www.youtube.com/watch?v=mqK-MAEZekI) - Greg Neagle, Mac Admins at Penn State 2014
-* [Managing Updates - The Next Level](http://docs.macsysadmin.se/2013/video/Day2Session4.mp4) - Greg Neagle, MacSysAdmin 2013
+* [Managing Updates - The Next Level](https://docs.macsysadmin.se/2013/2013doc.html) - Greg Neagle, MacSysAdmin 2013
