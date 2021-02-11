@@ -1,4 +1,4 @@
-AutoPkg is packaged using an [AutoPkg recipe](https://github.com/autopkg/recipes/tree/master/AutoPkg/AutoPkg.pkg.recipe), which uses as its source a zipball downloaded from the tip of GitHub master branch.
+AutoPkg is packaged using an [AutoPkg recipe](https://github.com/autopkg/recipes/blob/master/AutoPkg/AutoPkgGitMaster.pkg.recipe), which uses as its source a zipball downloaded from the tip of GitHub master branch.
 
 The process below is now automated with a [script](https://github.com/autopkg/autopkg/blob/master/Scripts/make_new_release.py), but still follows the same steps. Releases should be normally be done using this release script as opposed to manually.
 
@@ -33,13 +33,13 @@ git push --tags
 ```bash
 sudo Scripts/install.sh
 ```
-1. Ensure the `AutoPkg.pkg` recipe is available and up to date:
+1. Ensure the `AutoPkgGitMaster.pkg` recipe is available and up to date:
 ```bash
 Code/autopkg repo-add https://github.com/autopkg/recipes
 ```
 1. Run the packaging recipe:
 ```bash
-Code/autopkg run AutoPkg.pkg
+Code/autopkg run AutoPkgGitMaster.pkg
 ```
 1. Verify the package contents:
 ```bash
