@@ -16,24 +16,18 @@ It can also take a `--recipe-list` option (or simply `-l`) pointing to a plain t
 
 In both cases, all downloads and imports will be performed in one operation and the summary will include all recipes:
 
-    autopkg run Firefox.munki TextWrangler.munki VLC.munki
+    % autopkg run Firefox.munki BBEdit.munki VLC.munki
     Processing Firefox.munki...
-    Processing TextWrangler.munki...
+    Processing BBEdit.munki...
     Processing VLC.munki...
+    Processing MakeCatalogs.munki...
 
-    
-    The following new items were downloaded:
-        /Users/timothy/Library/AutoPkg/Cache/com.googlecode.autopkg.munki.firefox/downloads/Firefox_ESR_EN.dmg
-        /Users/timothy/Library/AutoPkg/Cache/com.googlecode.autopkg.munki.textwrangler/downloads/TextWrangler_4.5.1.dmg
-        /Users/timothy/Library/AutoPkg/Cache/com.googlecode.autopkg.munki.VLC/downloads/vlc-2.0.6.dmg
-    
-    The following new items were imported:
-        Name                     Version          Catalogs                         Pkginfo Path
-        ----                     -------          --------                         ------------
-        Firefox_ESR_EN           21.0             ['testing']                      apps/firefox/Firefox_ESR_EN-21.0.plist
-        TextWrangler             4.5.1            ['testing']                      apps/TextWrangler/TextWrangler-4.5.1.plist
-        VLC                      2.0.6            ['testing']                      apps/VLC/VLC-2.0.6.plist
-
+    The following new items were imported into Munki:
+        Name     Version  Catalogs  Pkginfo Path                     Pkg Repo Path                  Icon Repo Path
+        ----     -------  --------  ------------                     -------------                  --------------
+        Firefox  86.0     testing   apps/firefox/Firefox-86.0.plist  apps/firefox/Firefox-86.0.dmg
+        BBEdit   13.5.4   testing   apps/BBEdit/BBEdit-13.5.4.plist  apps/BBEdit/BBEdit-13.5.4.dmg
+        VLC      3.0.12   testing   apps/VLC/VLC-3.0.12.plist        apps/VLC/VLC-3.0.12.dmg
 
 You can also use the `list-recipes` verb to output a list of all recipes that were found:
 
