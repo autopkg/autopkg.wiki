@@ -68,4 +68,4 @@ autopkg run --key LIVE_VERS=9 AbletonLive.download
 
 For an example of how this is done in recipe-specific processors, check out the processor used for [Microsoft Office products](https://github.com/autopkg/recipes/blob/master/MSOfficeUpdates/MSOfficeMacURLandUpdateInfoProvider.py), which makes use of the same metadata XML feed used by Microsoft Auto Updater (MAU) and is therefore able to pull the same versions it exposes.
 
-Please also note that software versioning (which can use the [semantic versioning](http://semver.org) convention to denote compatibility among other concepts) is not guaranteed to line up with package versions.
+Please also note that software versioning (which can use the [semantic versioning](https://semver.org) convention to denote compatibility among other concepts) is not guaranteed to line up with package versions.

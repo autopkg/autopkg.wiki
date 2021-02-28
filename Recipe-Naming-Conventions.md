@@ -5,7 +5,7 @@ Going through each search directory in order, `autopkg` will look for files endi
 1. `NAME.recipe`
 1. `**/NAME.recipe` (where `**` is equivalent to basic shell globbing, returning any directory at this level in the tree) AutoPkg does not recurse any deeper than one directory "below" a given search directory.
 
-The recipes at http://github.com/autopkg/recipes follow an additional naming convention, and you are encouraged to follow it as well for your own recipes, especially if you will be sharing them with others:
+The recipes at https://github.com/autopkg/recipes follow an additional naming convention, and you are encouraged to follow it as well for your own recipes, especially if you will be sharing them with others:
 
 `NAME.download.recipe` indicates a recipe that only downloads a product and does no further processing (other than verifying the Code Signature of the downloaded product). These recipes are often the basis for `NAME.munki` and `NAME.pkg` recipes.
 

@@ -53,7 +53,7 @@ You should set `http_proxy` and/or `https_proxy` environment variables so that A
 
 `http_proxy=my.proxy:port autopkg run <recipe>`
 
-Or you may prefer to export these as is suggested in [this StackOverflow thread](http://stackoverflow.com/questions/9445489/linux-curl-command-with-proxy), so that they will be used with every invocation of `autopkg` or `curl`
+Or you may prefer to export these as is suggested in [this StackOverflow thread](https://stackoverflow.com/questions/9445489/linux-curl-command-with-proxy), so that they will be used with every invocation of `autopkg` or `curl`
 
 ### Can I fetch multiple variations of the same product, e.g. Office 2016 delta updates/full installers?
 
