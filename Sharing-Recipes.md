@@ -29,10 +29,11 @@ As an author/maintainer of a repository of recipes in the AutoPkg org, your reci
 
 - **Use linting**
 
-    Syntax errors in recipe plist files can generate errors for people running AutoPkg recipes, _even if the recipe with the error is not the one being run_. Therefore, make sure the recipes in your repo pass a simple linting check:
+    Syntax errors in recipe files can generate errors for people running AutoPkg recipes, _even if the recipe with the error is not the one being run_. Therefore, make sure the recipes in your repo pass a simple linting check:
     ```
     find ~/path/to/your_repo -iname "*.recipe" -exec plutil -lint "{}" '+'
     ```
+    For more advanced linting, there are [pre-commit](https://pre-commit.com/) hooks that validate AutoPkg recipes here: https://github.com/homebysix/pre-commit-macadmin
 
 - **Avoid duplicating existing recipes**
 
