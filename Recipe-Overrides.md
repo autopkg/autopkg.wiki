@@ -53,6 +53,7 @@ Override file saved to /Users/cadmin/Library/AutoPkg/RecipeOverrides/Firefox.mun
 ```
 
 Let's examine its contents:
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -65,7 +66,7 @@ Let's examine its contents:
         <key>DISABLE_CODE_SIGNATURE_VERIFICATION</key>
         <false/>
         <key>LOCALE</key>
-        <string>en_US</string>
+        <string>en-US</string>
         <key>MUNKI_REPO_SUBDIR</key>
         <string>apps/firefox</string>
         <key>NAME</key>
@@ -97,11 +98,11 @@ Let's examine its contents:
             <key>MozillaURLProvider</key>
             <dict>
                 <key>git_hash</key>
-                <string>8332edca4fbafc1e8aff8c119e571f27b4853bb5</string>
+                <string>92758e3756ac9f090e69531b0821ebf1842c899c</string>
                 <key>path</key>
-                <string>/Users/cadmin/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/MozillaURLProvider.py</string>
+                <string>~/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/MozillaURLProvider.py</string>
                 <key>sha256_hash</key>
-                <string>b3c2711d58a670f13d186f77743fd0808470d387fd780b852e8fcfcecdbec251</string>
+                <string>9f9ae9a7416e59067ba92dde475b925595daa9ac436e82467e1b97bacbb6856b</string>
             </dict>
         </dict>
         <key>parent_recipes</key>
@@ -109,20 +110,20 @@ Let's examine its contents:
             <key>com.github.autopkg.download.firefox-rc-en_US</key>
             <dict>
                 <key>git_hash</key>
-                <string>1389f3bf17dfa5392e75f5be71efbb96fa0994db</string>
+                <string>10541f07e781358fc489c1ed615de9ce85ee95a5</string>
                 <key>path</key>
-                <string>/Users/cadmin/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.download.recipe</string>
+                <string>~/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.download.recipe</string>
                 <key>sha256_hash</key>
-                <string>ce60d336bef2197004d2a1881d528338fb04e7e76972e98902f9abc6c84a922e</string>
+                <string>25f3d12e7586fb4970fb469b45a2b37f4aa0bc4a549ea93f082c77f1b4439d60</string>
             </dict>
             <key>com.github.autopkg.munki.firefox-rc-en_US</key>
             <dict>
                 <key>git_hash</key>
-                <string>8332edca4fbafc1e8aff8c119e571f27b4853bb5</string>
+                <string>10541f07e781358fc489c1ed615de9ce85ee95a5</string>
                 <key>path</key>
-                <string>/Users/cadmin/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.munki.recipe</string>
+                <string>~/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.munki.recipe</string>
                 <key>sha256_hash</key>
-                <string>ca589a917fa5251ad39071dd49b168ed9c6549f4b085e706ea541829c3ec426d</string>
+                <string>59a32356ec309af8e562c5062f379adb95fb97e2a64c681f341521a7846c63d9</string>
             </dict>
         </dict>
     </dict>
