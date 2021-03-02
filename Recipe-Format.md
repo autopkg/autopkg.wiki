@@ -1,8 +1,6 @@
-#### Details of the recipe format
-
 ## Overview
 
-A recipe is an XML plist that contains several sections describing a sequence of tasks that can be used to automate tasks involving retrieval, patching, building, packaging, and/or importing some piece of software.
+An AutoPkg recipe is a file that contains several sections describing a sequence of tasks that can be used to automate tasks involving retrieval, patching, building, packaging, and/or importing some piece of software. These files can be in either the **XML plist** format or **yaml** format. (See examples below.)
 
 ### Top-level keys
 
@@ -27,11 +25,13 @@ Each processor has read/write access to the entire environment, and may require 
 Any text enclosed in percent-signs (ie. `%RELEASE%`) will be substituted with the data present for that key name in the `Input` section. This is how processor-specific variables can be controlled, for example:
 
 - a specific version number to fetch for an application's own "update feed info" provider
-- certain values substituted directly into URLs (for example, an application with multiple sparkle feeds for beta and normal releases: `http://some.app/sparkle/%RELEASE%/feed.xml`
+- certain values substituted directly into URLs (for example, an application with multiple sparkle feeds for beta and normal releases: `https://some.app/sparkle/%RELEASE%/feed.xml`
 
 ## Example 1: Firefox.download
 
 Here's the recipe plist for the Firefox.download recipe:
+
+**Firefox.download.recipe**
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -41,7 +41,7 @@ Here's the recipe plist for the Firefox.download recipe:
     <key>Description</key>
     <string>Download recipe for Firefox. Finds and downloads a Firefox release disk image.
 Some useful values for RELEASE are: 'latest', 'esr-latest', 'beta-latest'.
-LOCALE controls the language localization to be downloded.
+LOCALE controls the language localization to be downloaded.
 Examples include 'en-US', 'de', 'sv-SE', and 'zh-TW'
 See the following URLs for more info:
     http://ftp.mozilla.org/pub/firefox/releases/latest/README.txt
@@ -61,7 +61,7 @@ See the following URLs for more info:
         <false />
     </dict>
     <key>MinimumVersion</key>
-    <string>0.4.1</string>
+    <string>2.0</string>
     <key>Process</key>
     <array>
         <dict>
@@ -109,9 +109,11 @@ See the following URLs for more info:
 ```
 
 ### Input
+
 Under `Input`, there are certain conventional variables present in all recipes, such as `NAME` (more on these in a separate page). Others are recipe-specific (or in this case, Mozilla-specific): `RELEASE` and `LOCALE`. The latter two correspond to the release branch and language version, respectively. The purpose of and possible values for these parameters should be described in the `Description` key for the recipe.
 
 ### Process
+
 Let's examine the `Process` section. Each item in the array should contain two keys: `Processor`, the name of a processor, and `Arguments`, values for any arguments supported by the processor.
 
 The list of processors available can be found in `/Library/AutoPkg/autopkglib`, each a separate file ending in `.py`, or via:
@@ -138,6 +140,7 @@ We'll look at an example below:
 Provides URL to the latest Firefox release.
 
 ##### Input variables
+
 - **release**:
     - **required**: False
     - **description**: Which release to download. Examples: 'latest', 'esr-latest', 'beta-latest'. Defaults to 'latest'
@@ -152,6 +155,7 @@ Provides URL to the latest Firefox release.
     - **description**: Default is  'https://download.mozilla.org/?product=%s-%s&os=osx&lang=%s.
 
 ##### Output variables
+
 - **url**:
     - description: URL to the latest Mozilla product release.
 
@@ -171,7 +175,9 @@ As a part of ensuring that the product we have downloaded is what we expect and 
 
 ## Example 2: Firefox.munki
 
-Firefox.munki builds upon Firefox.download:
+Firefox.munki builds upon Firefox.download.
+
+**Firefox.munki.recipe**
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -181,7 +187,7 @@ Firefox.munki builds upon Firefox.download:
     <key>Description</key>
     <string>Downloads Firefox disk image and imports into Munki.
 Some useful values for RELEASE are: 'latest', 'esr-latest', 'beta-latest'.
-LOCALE controls the language localization to be downloded.
+LOCALE controls the language localization to be downloaded.
 Examples include 'en-US', 'de', 'sv-SE', and 'zh-TW'
 See the following URLs for more info:
     http://ftp.mozilla.org/pub/firefox/releases/latest/README.txt
@@ -236,6 +242,7 @@ See the following URLs for more info:
 This introduces a new top-level key:
 
 ### ParentRecipe
+
 Since this recipe builds upon Firefox.download, rather than duplicating it here, we use it instead. The ParentRecipe for Firefox.munki (identifier: com.github.autopkg.munki.firefox-rc-en_US) is Firefox.download (com.github.autopkg.download.firefox-rc-en_US). Our Input values in this child recipe will replace or add to those for Firefox.download, and any Process steps will be added to the end of the Process for Firefox.download.
 
 Let's look at **Input** and **Process** to understand how these modify the parent recipe.
@@ -256,51 +263,66 @@ The Firefox.munki recipe defines one new step, which uses the **MunkiImporter** 
 % autopkg processor-info MunkiImporter
 Description: Imports a pkg or dmg to the Munki repo.
 Input variables:
-   version_comparison_key:
+   MUNKI_REPO:
+     description: Path to a mounted Munki repo.
+     required: True
+   MUNKI_REPO_PLUGIN:
+     description: Munki repo plugin. Defaults to FileRepo. Munki must be installed and available  at MUNKILIB_DIR if a plugin other than FileRepo is specified.
      required: False
-     description: String to set 'version_comparison_key' for any generated installs items.
-   uninstaller_pkg_path:
+     default: FileRepo
+   MUNKILIB_DIR:
+     description: Directory path that contains munkilib. Defaults to /usr/local/munki
      required: False
-     description: Path to an uninstaller pkg, supported for Adobe installer_type items.
-   additional_makepkginfo_options:
+     default: /usr/local/munki
+   force_munki_repo_lib:
+     description: When True, munki code libraries will be utilized when the FileRepo plugin is used. Munki must be installed and available at MUNKILIB_DIR
      required: False
-     description: Array of additional command-line options that will be inserted when calling 'makepkginfo'.
+     default: False
+   pkg_path:
+     required: True
+     description: Path to a pkg or dmg to import.
    munkiimport_pkgname:
      required: False
      description: Corresponds to --pkgname option to munkiimport.
    munkiimport_appname:
      required: False
      description: Corresponds to --appname option to munkiimport.
-   MUNKI_PKGINFO_FILE_EXTENSION:
-     required: False
-     description: Extension for output pkginfo files. Default is 'plist'.
-   pkginfo:
-     required: False
-     description: Dictionary of pkginfo keys to copy to generated pkginfo.
    repo_subdirectory:
      required: False
      description: The subdirectory under pkgs to which the item will be copied, and under pkgsinfo where the pkginfo will be created.
-   metadata_additions:
+   pkginfo:
      required: False
-     description: A dictionary that will be merged with the pkginfo _metadata.  Unique keys will be added, but overlapping keys will replace existing values.
+     description: Dictionary of pkginfo keys to copy to generated pkginfo.
+   extract_icon:
+     required: False
+     description: If not empty, attempt to extract and import an icon from the installer item. Munki must be installed and available at MUNKILIB_DIR.
    force_munkiimport:
      required: False
      description: If not False or Null, causes the pkg/dmg to be imported even if there is a matching pkg already in the repo.
-   pkg_path:
-     required: True
-     description: Path to a pkg or dmg to import.
-   MUNKI_REPO:
-     required: True
-     description: Path to a mounted Munki repo.
+   additional_makepkginfo_options:
+     required: False
+     description: Array of additional command-line options that will be inserted when calling 'makepkginfo'.
+   version_comparison_key:
+     required: False
+     description: String to set 'version_comparison_key' for any generated installs items.
+   uninstaller_pkg_path:
+     required: False
+     description: Path to an uninstaller pkg, supported for Adobe installer_type items.
+   MUNKI_PKGINFO_FILE_EXTENSION:
+     description: Extension for output pkginfo files. Default is 'plist'.
+     required: False
+   metadata_additions:
+     description: A dictionary that will be merged with the pkginfo _metadata.  Unique keys will be added, but overlapping keys will replace existing values.
+     required: False
 Output variables:
-   pkg_repo_path:
-     description: The repo path where the pkg was written. Empty if item not imported.
-   munki_repo_changed:
-     description: True if item was imported.
    pkginfo_repo_path:
      description: The repo path where the pkginfo was written. Empty if item not imported.
+   pkg_repo_path:
+     description: The repo path where the pkg was written. Empty if item not imported.
    munki_info:
      description: The pkginfo property list. Empty if item not imported.
+   munki_repo_changed:
+     description: True if item was imported.
    munki_importer_summary_result:
      description: Description of interesting results.
 ```
