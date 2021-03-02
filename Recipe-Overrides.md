@@ -45,7 +45,7 @@ Most of the time you will want to store your local changes in a file so that you
 
 ### Making an override
 
-Use the `make-override` verb to generate a template override file, which will be saved to the currently-configured override search location:
+Use the `make-override` verb to generate a template override file (plist format by default), which will be saved to the currently-configured override search location:
 
 ```
 autopkg make-override Firefox.munki
