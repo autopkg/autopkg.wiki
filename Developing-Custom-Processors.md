@@ -52,4 +52,3 @@ AppleSupportDownloadInfoProvider: Version: 5.1
 </dict>
 </plist>
 ```
-
