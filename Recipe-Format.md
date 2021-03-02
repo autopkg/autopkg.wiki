@@ -2,6 +2,13 @@
 
 An AutoPkg recipe is a file that contains several sections describing a sequence of tasks that can be used to automate tasks involving retrieval, patching, building, packaging, and/or importing some piece of software. These files can be in either the **XML plist** format or **yaml** format. (See examples below.)
 
+### Recipe file extensions
+
+- **plist**: `.recipe`, `.recipe.plist`
+
+- **yaml**: `.recipe.yaml`
+  - `.recipe.yml` is NOT supported
+
 ### Top-level keys
 
 <table>
