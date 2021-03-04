@@ -4,6 +4,10 @@ The process below is now automated with a [script](https://github.com/autopkg/au
 
 **NOTE**: Prior to beginning these steps, ensure you have run through the AutoPkg [[unit tests|Running Unit Tests]] successfully.
 
+## Updating the wiki before a new release
+
+The wiki documentation should be updated for every release, and there is a [script](https://github.com/autopkg/autopkg/blob/master/Scripts/generate_processor_docs.py) that will do this. It pulls the version from the same AutoPkg checkout and puts this in the commit note, so it is best to update the wiki immediately _before_ running the release build script steps below.
+
 ## Releasing a new package with the script
 
 These are the steps to make a new release. The Github token must be generated from https://github.com/settings/tokens. It's recommended you save it somewhere.
@@ -14,8 +18,6 @@ These are the steps to make a new release. The Github token must be generated fr
 4. `./make_new_release.py --next-version X --token Y --dry-run`
 
 Always use a dry-run to test out the entire process first, because if it fails partway through for any reason, recovering from an incomplete push is a painful process.
-
-The wiki documentation should also be updated for every release, and there is a [script](https://github.com/autopkg/autopkg/blob/master/Scripts/generate_processor_docs.py) that will do this. It pulls the version from the same AutoPkg checkout and puts this in the commit note, so it is best to do this immediately _before_ running the release build script.
 
 ## Manual release steps
 For reference, a package release should be done by taking the following steps (assuming we're releasing version `1.2.3`):
