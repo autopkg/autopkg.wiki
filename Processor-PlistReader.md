@@ -11,14 +11,14 @@ Extracts values from top-level keys in a plist file, and assigns to
     Requires version 0.2.5.
 
 ## Input Variables
-- **plist\_keys:**
-    - **default:**
-        - **CFBundleShortVersionString:** version
-    - **required:** False
-    - **description:** ('Dictionary of plist values to query. Key names should match a top-level key to read. Values should be the desired output variable name. Defaults to: ', "{'CFBundleShortVersionString': 'version'}")
 - **info\_path:**
     - **required:** True
     - **description:** Path to a plist to be read. If a path to a bundle (ie. a .app) is given, its Info.plist will be found and used. If the path is a folder, it will be searched and the first found bundle will be used. The path can also contain a dmg/iso file and it will be mounted.
+- **plist\_keys:**
+    - **required:** False
+    - **default:**
+        - **CFBundleShortVersionString:** version
+    - **description:** ('Dictionary of plist values to query. Key names should match a top-level key to read. Values should be the desired output variable name. Defaults to: ', "{'CFBundleShortVersionString': 'version'}")
 
 ## Output Variables
 - **plist\_reader\_output\_variables:**

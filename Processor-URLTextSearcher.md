@@ -4,32 +4,28 @@
 Downloads a URL using curl and performs a regular expression match
     on the text.
 
-    Requires version 0.2.9.
+    Requires version 1.4.
 
 ## Input Variables
-- **CURL\_PATH:**
-    - **default:** /usr/bin/curl
-    - **required:** False
-    - **description:** Path to curl binary. Defaults to /usr/bin/curl.
-- **re\_flags:**
-    - **required:** False
-    - **description:** Optional array of strings of Python regular expression flags. E.g. IGNORECASE.
-- **url:**
-    - **required:** True
-    - **description:** URL to download
-- **result\_output\_var\_name:**
-    - **default:** match
-    - **required:** False
-    - **description:** The name of the output variable that is returned by the match. If not specified then a default of "match" will be used.
-- **request\_headers:**
-    - **required:** False
-    - **description:** Optional dictionary of headers to include with the download request.
 - **re\_pattern:**
-    - **required:** True
     - **description:** Regular expression (Python) to match against page.
-- **curl\_opts:**
+    - **required:** True
+- **url:**
+    - **description:** URL to download
+    - **required:** True
+- **result\_output\_var\_name:**
+    - **description:** The name of the output variable that is returned by the match. If not specified then a default of "match" will be used.
     - **required:** False
+    - **default:** match
+- **request\_headers:**
+    - **description:** Optional dictionary of headers to include with the download request.
+    - **required:** False
+- **curl\_opts:**
     - **description:** Optional array of curl options to include with the download request.
+    - **required:** False
+- **re\_flags:**
+    - **description:** Optional array of strings of Python regular expression flags. E.g. IGNORECASE.
+    - **required:** False
 
 ## Output Variables
 - **result\_output\_var\_name:**

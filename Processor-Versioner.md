@@ -8,9 +8,18 @@ Returns version information from a plist
     - **required:** True
     - **description:** File path to a plist. Can point to a path inside a .dmg which will be mounted.
 - **plist\_version\_key:**
-    - **default:** CFBundleShortVersionString
     - **required:** False
+    - **default:** CFBundleShortVersionString
     - **description:** Which plist key to use; defaults to CFBundleShortVersionString
+- **skip\_single\_root\_dir:**
+    - **required:** False
+    - **default:** False
+    - **description:** If this flag is set, `input\_plist\_path` points inside a zip file, and there is a single directory inside the zip file at the root of the archive, then interpret the path in the archive as being relative to that directory. Example:
+          input\_plist\_path=/tmp/some/archive.zip/path/to/version.plist
+          archive.zip
+            archive-abcdef/
+              path/to/version.plist
+        Will use `archive-abcdef/path/to/version.plist` as the final path. If there is more than one file or directory at the root, the Processor will fail.
 
 ## Output Variables
 - **version:**

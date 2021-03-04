@@ -14,9 +14,9 @@ Calls autopkgserver to create a package.
 ## Output Variables
 - **pkg\_path:**
     - **description:** The created package.
-- **pkg\_creator\_summary\_result:**
-    - **description:** Description of interesting results.
 - **new\_package\_request:**
     - **description:** True if a new package was actually requested to be built. False if a package with the same filename, identifier and version already exists and thus no package was built (see 'force\_pkg\_build' input variable.
+- **pkg\_creator\_summary\_result:**
+    - **description:** Description of interesting results.
 
 

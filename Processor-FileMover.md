@@ -7,11 +7,11 @@ Moves/renames a file.
 
 ## Input Variables
 - **source:**
-    - **required:** True
     - **description:** Source file
-- **target:**
     - **required:** True
+- **target:**
     - **description:** Target file
+    - **required:** True
 
 ## Output Variables
 
