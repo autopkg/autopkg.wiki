@@ -2,6 +2,8 @@ AutoPkg is packaged using an [AutoPkg recipe](https://github.com/autopkg/recipes
 
 The process below is now automated with a [script](https://github.com/autopkg/autopkg/blob/master/Scripts/make_new_release.py), but still follows the same steps. Releases should be normally be done using this release script as opposed to manually.
 
+**NOTE**: Prior to beginning these steps, ensure you have run through the AutoPkg [[unit tests|Running Unit Tests]] successfully.
+
 ## Releasing a new package with the script
 
 These are the steps to make a new release. The Github token must be generated from https://github.com/settings/tokens. It's recommended you save it somewhere.
