@@ -3,7 +3,7 @@ There are tasks that recipe writers have found helpful when handling management 
 
 | Client Management Tool | Processor |
 |----|----|
-| Jamf Pro | [JSSImporter](https://github.com/jssimporter/JSSImporter), [JamfUploader](https://github.com/autopkg/grahampugh-recipes/tree/master/JamfUploaderProcessors) |
+| Jamf Pro | [JSSImporter](https://github.com/jssimporter/JSSImporter), [JamfUploader](https://github.com/autopkg/grahampugh-recipes/tree/master/JamfUploaderProcessors), [NotifyPatchServer](https://github.com/autopkg/lrz-recipes) |
 | FileWave | [FileWaveImporter](https://github.com/autopkg/filewave/blob/master/FWTool/FileWaveImporter.py) |
 | LANRev   | [LANRevImporter](https://github.com/jbaker10/LANrevImporter/blob/master/LANrevImporter.py) |
 | BigFix   | [AutoPkgBESEngine](https://github.com/CLCMacTeam/AutoPkgBESEngine)|
