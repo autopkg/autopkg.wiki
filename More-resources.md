@@ -14,6 +14,7 @@ Here are links to some additional resources surrounding AutoPkg and related tool
 * Sean Kaiser: [AutoPkg change notifications](https://seankaiser.com/blog/2013/12/16/autopkg-change-notifications/) - Dec. 16, 2013
 * Yoann Gini: [AutoPkg & munki ou comment gérer correctement votre catalogue logiciel](http://blog.inig-services.com/archives/1621) - français - Jul. 20, 2014
 * Elliot Jordan [Switch AutoPkg Recipes to HTTPS](https://www.elliotjordan.com/posts/autopkg-https/)
+* Gusto Engineering: [Running AutoPkg in Github Actions](https://engineering.gusto.com/running-autopkg-in-github-actions/)
 
 ### Conference session videos
 Listed in reverse chronological order (⭐️ = Important):
@@ -32,3 +33,12 @@ Listed in reverse chronological order (⭐️ = Important):
 * [AutoPkg: Crowd-sourcing Mac packaging and deployment](https://docs.macsysadmin.se/2014/video/Day2Session5.mp4) - Tim Sutton and Greg Neagle, MacSysAdmin 2014
 * ⭐️ [You Oughta Check Out AutoPkg](https://www.youtube.com/watch?v=mqK-MAEZekI) - Greg Neagle, Mac Admins at Penn State 2014
 * [Managing Updates - The Next Level](https://docs.macsysadmin.se/2013/2013doc.html) - Greg Neagle, MacSysAdmin 2013
+
+### Community tools
+
+* [AutoPkgr](https://github.com/lindegroup/autopkgr) - A Mac app that serves as an interface for AutoPkg's basic features.
+* [Recipe Robot](https://github.com/homebysix/recipe-robot) - A tool for automatically creating sets of AutoPkg recipes for simple Mac apps.
+* [autopkg-cache-cleaner](https://github.com/mpanighetti/autopkg-cache-cleaner) - A shell script that prunes your AutoPkg cache.
+* [AutoPkg Setup for JSS](https://github.com/grahampugh/AutoPkg_Setup_for_JSS) - Script that installs AutoPkg and JSSImporter.
+* [AutoPkg Setup Script for Jamf Pro](https://github.com/rtrouton/autopkg_setup_for_jamf_pro) - Another script that installs AutoPkg and JSSImporter.
+* [AutoPkg-CI](https://github.com/timsutton/autopkg-ci) - Automate AutoPkg runs using Jenkins.
