@@ -10,7 +10,7 @@ Finds a filename for use in other Processors.
 
 ## Input Variables
 - **pattern:**
-    - **description:** Shell glob pattern to match files by
+    - **description:** Shell glob pattern to match files by, ** can be used for recursive pattern matching
     - **required:** True
 - **find\_method:**
     - **description:** Type of pattern to match. Currently only supported type is "glob" (also the default)
