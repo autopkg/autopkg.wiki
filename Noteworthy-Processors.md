@@ -108,6 +108,12 @@ While these were part of an early PR that has not seen activity in some time, th
 |---|---|
 [ExecutableFileVersioner](https://github.com/autopkg/apizz-recipes/blob/master/SharedProcessors/ExecutableFileVersioner.py)|For when the only way to reliably collect a version is to call the executable directly - ex. `autopkg version`.|
 
+#### [@triti](https://github.com/triti)
+
+|Processor|Description|
+|---|---|
+[XMLReader](https://github.com/autopkg/triti-recipes/blob/master/SharedProcessors/XMLReader.py)|Read and return values from XML files.|
+
 #### [@grahampugh](https://github.com/grahampugh)
 
 A bunch of (not exclusively) Jamf-centric Processors. See also [JSSImporter](https://github.com/jssimporter/JSSImporter) and [JamfUploader](https://github.com/autopkg/grahampugh-recipes/tree/master/JamfUploaderProcessors)
