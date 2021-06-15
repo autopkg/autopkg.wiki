@@ -19,6 +19,7 @@ Here are links to some additional resources surrounding AutoPkg and related tool
 ### Conference session videos
 Listed in reverse chronological order (⭐️ = Important):
 
+* [Digging for download URLs for AutoPkg recipes](https://youtu.be/yTkgrCUoxDM) - Ben Toms, MacDevOpsYVR, 2021 June 10
 * [AutoPkg recipes in YAML](https://youtu.be/hDb5LGiDAR0) - Graham Pugh, Texas Apple Admins Virtual Meetup, 2021 March 30
 * [Things I Learned from the AutoPkg Maintainers](https://youtu.be/J2OKjsqhRZk) - Anthony Reimer, Mac Admins Campfire Sessions 2020
 * [Jamf and AutoPkg](https://www.youtube.com/watch?v=-450-J4kgCk) - Graham Pugh, Jamf Nation User Conference 2019
