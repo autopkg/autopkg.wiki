@@ -1,4 +1,4 @@
-**NOTE:** Windows is NOT officially supported and a work in progress. Not all functionality will work.
+**NOTE:** AutoPkg Windows is NOT officially supported today and is a work in progress. Not all functionality will work.
 
 ## Prerequisites:
 
