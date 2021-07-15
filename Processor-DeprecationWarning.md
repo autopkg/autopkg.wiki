@@ -3,6 +3,8 @@
 ## Description
 This processor outputs a warning that the recipe has been deprecated.
 
+    Requires version 1.1.
+
 ## Input Variables
 - **warning\_message:**
     - **required:** False
