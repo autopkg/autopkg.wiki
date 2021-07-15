@@ -2,6 +2,7 @@
 
 * [[Introduction|Home]]
 * [[Getting Started]]
+  * [[Windows|Getting-Started-On-Windows]]
 * [[FAQ]]
 * [[More Resources]]
 * **AutoPkg Reference**
