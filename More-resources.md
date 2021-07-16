@@ -43,4 +43,4 @@ Listed in reverse chronological order (⭐️ = Important):
 * [autopkg-cache-cleaner](https://github.com/mpanighetti/autopkg-cache-cleaner) - A shell script that prunes your AutoPkg cache.
 * [AutoPkg Setup for JSS](https://github.com/grahampugh/AutoPkg_Setup_for_JSS) - Script that installs AutoPkg and JSSImporter.
 * [AutoPkg Setup Script for Jamf Pro](https://github.com/rtrouton/autopkg_setup_for_jamf_pro) - Another script that installs AutoPkg and JSSImporter.
-* [AutoPkg-CI](https://github.com/timsutton/autopkg-ci) - Automate AutoPkg runs using Jenkins.
+* [AutoPkg-CI](https://github.com/timsutton/autopkg-ci) - Automate AutoPkg runs using Jenkins (no longer maintained, for reference only).
