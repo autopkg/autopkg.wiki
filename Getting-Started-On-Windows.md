@@ -12,5 +12,6 @@ There are a few prerequisites required to run AutoPkg on Windows
 
 Strongly Recommended:
 
-- GIT
+- [GIT for Windows](https://gitforwindows.org/index.html)
 - Chocolatey or Windows Package Manager (to install the above)
+- [Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701)
