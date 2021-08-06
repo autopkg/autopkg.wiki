@@ -19,4 +19,6 @@ AutoPkg loads Preferences from a file on windows (and linux) but does not curren
 
 At the moment you must create one.
 
-For Windows: `C:\Users\username\AppData\Local\Autopkg\config.json`
+For Windows, Generally: 
+
+- `C:\Users\_YOUR_USER_NAME_\AppData\Local\Autopkg\config.json`
