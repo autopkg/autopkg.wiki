@@ -12,3 +12,11 @@ Recommended:
 - Windows Terminal
 - Visual Studio Code
   - Python Extension
+
+## AutoPkg Prefs
+
+AutoPkg loads Preferences from a file on windows (and linux) but does not currently automatically create the file if it does not exist, and it won't add preferences to it if it is missing.
+
+At the moment you must create one.
+
+For Windows: `C:\Users\username\AppData\Local\Autopkg\config.json`
