@@ -22,4 +22,4 @@ At the moment you must create one.
 For Windows, Generally: 
 
 - `C:\Users\_YOUR_USER_NAME_\AppData\Local\Autopkg\config.json`
-- Given by `appdirs.user_config_dir(APP_NAME, appauthor=False)`
+- Given by `appdirs.user_config_dir("Autopkg", appauthor=False)`
