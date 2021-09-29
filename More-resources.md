@@ -9,6 +9,7 @@ Here are links to some additional resources surrounding AutoPkg and related tool
 * [Mac Labs Blog](https://maclabs.jazzace.ca) – Anthony Reimer, since 2014 (AutoPkg posts marked with 📦)
 * [Subject: Mac](https://grahamrpugh.com/archives/index.html) – Graham Pugh, since 2015
 * [Alan Siu's Blog](https://www.alansiu.net/tag/autopkg/) – Alan Siu, since 2019
+* [ElliotJordan.com](https://www.elliotjordan.com/tags/autopkg) – Elliot Jordan, since 2021
 * [St. Ignatius College Prep Tech Blog](https://technology.siprep.org/tag/autopkg/) – Alan Siu, 2015–17
 * [The Geeky Gordo](https://geekygordo.com/tag/autopkg/) – Steve Wood, 2013–15
 
@@ -16,7 +17,6 @@ Here are links to some additional resources surrounding AutoPkg and related tool
 Listed in reverse chronological order
 
 * [Running AutoPkg in Github Actions](https://engineering.gusto.com/running-autopkg-in-github-actions/) – Gusto Engineering (William Theaker), 2021
-* [Switch AutoPkg Recipes to HTTPS](https://www.elliotjordan.com/posts/autopkg-https/) – Elliot Jordan, 2021
 * [AutoPkg & munki ou comment gérer correctement votre catalogue logiciel](http://blog.inig-services.com/archives/1621) - Yoann Gini, 2014
 * [AutoPkg change notifications](https://seankaiser.com/blog/2013/12/16/autopkg-change-notifications/) - Sean Kaiser, 2013
 * [AutoPkg and Jenkins under one admin account](https://swytechnotes.wordpress.com/2013/10/21/autopkg-and-jenkins-under-one-admin-account/) - Steve Yuroff, 2013
