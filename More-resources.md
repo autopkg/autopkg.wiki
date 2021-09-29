@@ -2,19 +2,24 @@ Here are links to some additional resources surrounding AutoPkg and related tool
 
 ### Blog posts
 
-* Greg Neagle: [AutoPkg 2020: MacSysAdmin 2019 Links](https://managingosx.wordpress.com/2019/10/02/autopkg-2020-macsysadmin-2019-links/) - October 2019
-* Rich Trouton's [posts](https://derflounder.wordpress.com/category/autopkg/) about AutoPkg on the Der Flounder blog - 2013–present
-* Graham R Pugh's [blog](https://grahamrpugh.com/archives/index.html) has posts about AutoPkg - 2015-present
-* Anthony Reimer's Mac Labs [Blog](https://maclabs.jazzace.ca) has posts about AutoPkg (marked with 📦) - 2014–present
-* Alan Siu's [posts](https://www.alansiu.net/tag/autopkg/) about AutoPkg on his blog - 2019–present
-* Alan Siu's [posts](https://technology.siprep.org/tag/autopkg/) about AutoPkg on the St. Ignatius College Prep Tech Blog - 2015–2017
-* Greg Neagle: [Using AutoPkg for “General Purpose” Packaging](https://managingosx.wordpress.com/2015/07/30/using-autopkg-for-general-purpose-packaging/) - July 30, 2015
-* Steve Wood's [posts](https://geekygordo.com/tag/autopkg/) about AutoPkg on The Geeky Gordo blog - 2013–2015
-* Steve Yuroff: [AutoPkg and Jenkins under one admin account](https://swytechnotes.wordpress.com/2013/10/21/autopkg-and-jenkins-under-one-admin-account/) - Oct. 21, 2013
-* Sean Kaiser: [AutoPkg change notifications](https://seankaiser.com/blog/2013/12/16/autopkg-change-notifications/) - Dec. 16, 2013
-* Yoann Gini: [AutoPkg & munki ou comment gérer correctement votre catalogue logiciel](http://blog.inig-services.com/archives/1621) - français - Jul. 20, 2014
-* Elliot Jordan [Switch AutoPkg Recipes to HTTPS](https://www.elliotjordan.com/posts/autopkg-https/)
-* Gusto Engineering: [Running AutoPkg in Github Actions](https://engineering.gusto.com/running-autopkg-in-github-actions/)
+#### Blogs with Multiple Posts
+
+* [Managing OS X](https://managingosx.wordpress.com/?s=AutoPkg) – Greg Neagle, since 2013
+* [Der Flounder](https://derflounder.wordpress.com/category/autopkg/) – Rich Trouton, since 2013
+* [Mac Labs Blog](https://maclabs.jazzace.ca) – Anthony Reimer, since 2014 (AutoPkg posts marked with 📦)
+* [Subject: Mac](https://grahamrpugh.com/archives/index.html) – Graham Pugh, since 2015
+* [Alan Siu's Blog](https://www.alansiu.net/tag/autopkg/) – Alan Siu, since 2019
+* [St. Ignatius College Prep Tech Blog](https://technology.siprep.org/tag/autopkg/) – Alan Siu, 2015–17
+* [The Geeky Gordo](https://geekygordo.com/tag/autopkg/) – Steve Wood, 2013–15
+
+#### Individual Posts
+Listed in reverse chronological order
+
+* [Running AutoPkg in Github Actions](https://engineering.gusto.com/running-autopkg-in-github-actions/) – Gusto Engineering (William Theaker), 2021
+* [Switch AutoPkg Recipes to HTTPS](https://www.elliotjordan.com/posts/autopkg-https/) – Elliot Jordan, 2021
+* [AutoPkg & munki ou comment gérer correctement votre catalogue logiciel](http://blog.inig-services.com/archives/1621) - Yoann Gini, 2014
+* [AutoPkg change notifications](https://seankaiser.com/blog/2013/12/16/autopkg-change-notifications/) - Sean Kaiser, 2013
+* [AutoPkg and Jenkins under one admin account](https://swytechnotes.wordpress.com/2013/10/21/autopkg-and-jenkins-under-one-admin-account/) - Steve Yuroff, 2013
 
 ### Conference session videos
 Listed in reverse chronological order (⭐️ = Important):
