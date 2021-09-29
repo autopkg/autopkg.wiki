@@ -9,7 +9,7 @@ Here are links to some additional resources surrounding AutoPkg and related tool
 * [Mac Labs Blog](https://maclabs.jazzace.ca) – Anthony Reimer, since 2014 (AutoPkg posts marked with 📦)
 * [Subject: Mac](https://grahamrpugh.com/archives/index.html) – Graham Pugh, since 2015
 * [Alan Siu's Blog](https://www.alansiu.net/tag/autopkg/) – Alan Siu, since 2019
-• [The Macintosh Guy](https://macintoshguy.wordpress.com/?s=autopkg&submit=Search) – Tony Williams, since 2020
+* [The Macintosh Guy](https://macintoshguy.wordpress.com/?s=autopkg&submit=Search) – Tony Williams, since 2020
 * [ElliotJordan.com](https://www.elliotjordan.com/tags/autopkg) – Elliot Jordan, since 2021
 * [St. Ignatius College Prep Tech Blog](https://technology.siprep.org/tag/autopkg/) – Alan Siu, 2015–17
 * [The Geeky Gordo](https://geekygordo.com/tag/autopkg/) – Steve Wood, 2013–15
