@@ -13,8 +13,11 @@ There are tasks that recipe writers have found helpful when handling management 
 
 [@homebysix](https://github.com/homebysix)
 
-* [FindAndReplace](https://github.com/autopkg/homebysix-recipes/blob/master/FindAndReplace/FindAndReplace.py)
-* [VersionSplitter](https://github.com/autopkg/homebysix-recipes/blob/master/VersionSplitter/VersionSplitter.py)
+|Processor|Description|
+|---|---|
+|[FindAndReplace](https://github.com/autopkg/homebysix-recipes/blob/master/FindAndReplace/FindAndReplace.py)|Searches the input variable specified and replaces instances of the "find" string with the "replace" string.|
+|[OptionSelector](https://github.com/autopkg/homebysix-recipes/blob/master/Eclipse/OptionSelector.py)|Processor can select options used by subsequent processing steps.|
+|[VersionSplitter](https://github.com/autopkg/homebysix-recipes/blob/master/VersionSplitter/VersionSplitter.py)|Splits version numbers and returns the specified index.|
 
 #### [@thenikola](https://github.com/thenikola)
 
@@ -46,12 +49,6 @@ There are tasks that recipe writers have found helpful when handling management 
 |[PkgInfoVersioner](https://github.com/autopkg/n8felton-recipes/blob/master/SharedProcessors/PkgInfoVersioner.py)|Finds a package given it's package ID and modifies the PackageInfo version, resulting in the receipt database containing the modified version information.|
 |[SourceForgeBestReleaseURLProvider](https://github.com/autopkg/n8felton-recipes/blob/master/SharedProcessors/SourceForgeBestReleaseURLProvider.py)|Provides URLs to the "Best Release" of a project on SourceForge. The "Best Release" is set by the project maintainer, and while one would think that should always be the "latest stable" release, that is not always the case. Always verify output.|
 |[YAML](https://github.com/autopkg/n8felton-recipes/blob/master/SharedProcessors/YAML.py)|Parse YAML into usable autopkg variables|
-
-#### [@sheagcraig](https://github.com/sheagcraig)
-
-|Processor|Description|
-|---|---|
-|[OptionSelector](https://github.com/autopkg/sheagcraig-recipes/blob/master/Eclipse/OptionSelector.py)|Processor can select options used by subsequent processing steps|
 
 #### [@gerardkok](https://github.com/gerardkok)
 
