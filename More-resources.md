@@ -25,6 +25,7 @@ Listed in reverse chronological order
 ### Conference session videos
 Listed in reverse chronological order (⭐️ = Important):
 
+* [AutoPkg Everything](https://www.macsysadmin.se/video/day3session4.mp4) - Graham Pugh, MacSysAdmin 2021
 * [AutoPkg in the Cloud](https://www.macsysadmin.se/video/day1session3.mp4) - Rich Trouton, MacSysAdmin 2021
 * [Digging for download URLs for AutoPkg recipes](https://youtu.be/yTkgrCUoxDM) - Ben Toms, MacDevOpsYVR 2021
 * [AutoPkg recipes in YAML](https://youtu.be/hDb5LGiDAR0) - Graham Pugh, Texas Apple Admins Virtual Meetup, 2021 March 30
