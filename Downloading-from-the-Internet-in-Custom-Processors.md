@@ -98,7 +98,7 @@ You can test this directly in the Python 3 interpreter, using a curl command sim
 The string vs. bytes difference may make it easier to handle the resulting output in your processor.
 
 ## Bring your own building blocks with self.download_with_curl(curl_cmd)
-If the two convenience functions above aren't sufficient, you can construct your own curl command from scratch and execute it directly using [`download_with_curl()`](https://github.com/autopkg/autopkg/blob/master/Code/autopkglib/URLGetter.py#L195-L202). It also takes in the `text` argument for giving you either string or byte results.
+If the two convenience functions above aren't sufficient, you can construct your own curl command from scratch and execute it directly using [`download_with_curl()`](https://github.com/autopkg/autopkg/blob/master/Code/autopkglib/URLGetter.py#L183-L190). It also takes in the `text` argument for giving you either string or byte results.
 
 Both `download()` and `download_to_file()` call this function under the hood, but if you don't want to use any of the conveniences, you can roll your own, potentially using the other utility functions listed in the next section.
 
