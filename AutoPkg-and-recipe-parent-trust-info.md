@@ -1,6 +1,10 @@
 ### TL;DR:
-As of AutoPkg 1.x and greater, you are expected to verify and trust the recipes you run. This is new behavior compared to the 0.x releases.  
-Make overrides for _every_ recipe you run. Run `autopkg update-trust-info override_name` to add trust info to any existing override.
+* You are expected to verify and trust the recipes you run.
+* Make overrides for _every_ recipe you run.
+* Trust information is stored in the override upon creation, establishing that you trust that version of the recipe.
+* When a recipe (or custom processor used by the recipe) changes, you need to re-establish trust by auditing the changes.
+* Once you have confirmed that you trust the updated recipe, run `autopkg update-trust-info override_name` to update the trust info in the override.
+* Best practice is to enable strict trust verification (e.g, `defaults write com.github.autopkg FAIL_RECIPES_WITHOUT_TRUST_INFO -bool YES`) so that changed recipes fail, allowing you a chance to audit the changes first. Otherwise, the recipe will run with a warning.
 
 ### Introduction
 AutoPkg encourages the use of recipes created and shared by others. You can leverage the hard work done by other admins without having to re-invent the wheel yourself. You can add "repos" of other people's recipes using the `autopkg repo-add` command.
@@ -20,7 +24,7 @@ A bad actor could initially share an innocuous recipe that behaves exactly as ex
 
 ### Parent Trust Info
 
-AutoPkg 1.0 introduces a new mechanism and some new tools to help with these issues. When creating a recipe override, certain information about the parent recipe(s) and the processors they use is stored in the recipe override. If a parent recipe or the non-core processors used by the parent recipes change after the override is created, running the recipe override will fail with an error. This is your cue to audit the changes for that recipe to make sure nothing unexpected has been introduced.
+AutoPkg 1.0 introduced a new mechanism and some new tools to help with these issues. When creating a recipe override, certain information about the parent recipe(s) and the processors they use is stored in the recipe override. If a parent recipe or the non-core processors used by the parent recipes change after the override is created, running the recipe override will fail with an error. This is your cue to audit the changes for that recipe to make sure nothing unexpected has been introduced.
 
 #### Storing Trust Info
 
@@ -52,6 +56,8 @@ or at the command-line using the `-k`flag:
 autopkg run OracleJava10.munki -k FAIL_RECIPES_WITHOUT_TRUST_INFO=yes
 ```
 
+Enabling this setting will also cause any recipe that has changed since trust was established to fail. This is considered best practice.
+
 Note: If you have enabled FAIL_RECIPES_WITHOUT_TRUST_INFO using AutoPkg's preferences, you cannot override that setting when running a recipe from the command line using `-k FAIL_RECIPES_WITHOUT_TRUST_INFO=no`. If you wish to turn off strict trust verification for a short while (e.g., while testing new or changed recipes), you may either disable the appropriate AutoPkg preference for the duration required:
 
 ```
@@ -64,7 +70,7 @@ or use the `--ignore-parent-trust-verification-errors` option from the command l
 autopkg run --ignore-parent-trust-verification-errors Foo.download
 ```
 
-### Proposed 'best-practice' workflow at a glance
+### Workflow at a glance
 
 Here's an example 'big picture' expected workflow:
 
