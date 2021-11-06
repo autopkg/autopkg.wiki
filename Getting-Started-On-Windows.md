@@ -4,8 +4,8 @@
 
 There are a few prerequisites required to run AutoPkg on Windows
 
-- [Python3 and Pip](https://www.python.org/downloads/windows/)
-- [GIT for Windows](https://gitforwindows.org/index.html)
+- [Python3 and Pip](https://linkify.me/cMqRj3o)
+- [GIT for Windows](https://linkify.me/b3mHlTc)
 
 Recommended:
 
