@@ -25,8 +25,10 @@ Listed in reverse chronological order
 ### Conference session videos
 Listed in reverse chronological order (⭐️ = Important):
 
+* [Making package uploading and deployment easier with JamfUploader](https://youtu.be/srz4U9RHliQ) - Graham Pugh and Anthony Reimer, Jamf Nation User Conference 2021
+* [AutoPkgr + Jamf Pro: A Perfect Match](https://youtu.be/CPFSA4OOuOQ) - Shawn Honsberger, Jamf Nation User Conference 2021
 * [AutoPkg Everything](https://www.macsysadmin.se/video/day3session4.mp4) - Graham Pugh, MacSysAdmin 2021
-* [AutoPkg in the Cloud](https://www.macsysadmin.se/video/day1session3.mp4) - Rich Trouton, MacSysAdmin 2021
+* [AutoPkg in the Cloud](https://www.macsysadmin.se/video/day1session3.mp4) - Rich Trouton, MacSysAdmin 2021 ([JNUC 2021 version](https://youtu.be/0CoXfhHqdEY) also available)
 * [Digging for download URLs for AutoPkg recipes](https://youtu.be/yTkgrCUoxDM) - Ben Toms, MacDevOpsYVR 2021
 * [AutoPkg recipes in YAML](https://youtu.be/hDb5LGiDAR0) - Graham Pugh, Texas Apple Admins Virtual Meetup, 2021 March 30
 * [Things I Learned from the AutoPkg Maintainers](https://youtu.be/J2OKjsqhRZk) - Anthony Reimer, Mac Admins Campfire Sessions 2020
