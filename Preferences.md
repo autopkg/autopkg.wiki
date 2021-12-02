@@ -15,7 +15,7 @@ The following preferences can be set to customize behavior of autopkg. All use t
 <tr><td>RECIPE_REPO_DIR</td><td>String</td><td>~/Library/AutoPkg/RecipeRepos</td><td>Parent directory in which to store recipe repos added with `autopkg repo-add`.</td></tr>
 <tr><td>GIT_PATH</td><td>String</td><td>(None)</td><td>Absolute path to a git binary to use for the various 'repo' subcommands using Git. This overrides the default behavior of using the first 'git' executable found in the PATH environment variable, falling back to `/usr/bin/git`.</td></tr>
 <tr><td>GITHUB_TOKEN</td><td>String</td><td>(None)</td><td>GitHub personal access token (actual token, not a path to a file) for making GitHub requests without the usual rate limitation.</td></tr>
-<tr><td>GITHUB_TOKEN_PATH</td><td>String</td><td>(None)</td><td>Path to a file containing a GitHub personal access token for making GitHub requests without the usual rate limitation. Defaults to `~/.autopkg_gh_token`</td></tr>
+<tr><td>GITHUB_TOKEN_PATH</td><td>String</td><td>`~/.autopkg_gh_token`</td><td>Path to a file containing a GitHub personal access token for making GitHub requests without the usual rate limitation.</td></tr>
 </table>
 
 This is not a complete list. Processor input variables can be set as preferences this way. However keep in mind that if recipes or recipe overrides also set the same variable that those values will be what autopkg respects. You might want to read up on [recipe overrides](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides) and [input variables](https://github.com/autopkg/autopkg/wiki/Input-Variables) to gain context about the interaction of variables, recipes and overrides.
