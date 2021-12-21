@@ -23,10 +23,6 @@ There are tasks that recipe writers have found helpful when handling management 
 
 * [GoToMeetingURLProvider](https://github.com/autopkg/homebysix-recipes/blob/ffb0c7f044e2f36b917c6b5d33b0ee7434124068/GoToMeeting/GoToMeetingURLProvider.py)
 
-#### [@cgerke](https://github.com/cgerke)
-
-* [PkgDistributionCreator](https://github.com/autopkg/cgerke-recipes/blob/master/SharedProcessors/PkgDistributionCreator.py)
-
 #### [@keeleysam](https://github.com/keeleysam)
 
 * [MunkiPkginfoReceiptsEditor](https://github.com/autopkg/keeleysam-recipes/blob/master/GoogleTalkPlugin/MunkiPkginfoReceiptsEditor.py)
