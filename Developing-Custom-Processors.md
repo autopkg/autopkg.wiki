@@ -1,3 +1,81 @@
+# Developing Custom Processors
+Custom processors are Python files with some specific boilerplate templates. You can run any Python code inside a custom processor, which means you can do just about anything in one.
+
+## Basic Processor Structure
+All processors are structured the same basic way:
+* A custom processor class that inherits from `Processor` or `URLGetter`
+* The class defines `input_variables` and `output_variables`, which determines what input is expected/required and what output is provided
+* The class must have a `main()` function
+* If you want to be able to execute a processor standalone (and not just within the context of running a recipe), you need to run `execute_shell()` at the bottom of the file
+
+Look at the [Sample Custom Processor](https://github.com/autopkg/recipes/blob/master/SampleSharedProcessor/SampleSharedProcessor.py), which is a good example of the boilerplate:
+```
+from autopkglib import Processor, ProcessorError
+
+__all__ = ["SampleSharedProcessor"]
+
+
+class SampleSharedProcessor(Processor):
+    """This processor doesn't do anything useful. It is a demonstration of using
+    a shared processor via a recipe repo."""
+
+    description = __doc__
+    input_variables = {
+        "shared_processor_input_var": {
+            "required": True,
+            "description": "Test the use of an input variable in a shared processor.",
+        }
+    }
+    output_variables = {
+        "module_file_path": {"description": "Outputs this module's file path."}
+    }
+
+    def main(self):
+        // do stuff here
+        print("My custom processor!")
+
+
+if __name__ == "__main__":
+    PROCESSOR = SampleSharedProcessor()
+    PROCESSOR.execute_shell()
+```
+
+You could copy and paste this boilerplate and just put your code into `main()`, and replace the input/output variables, and run it.
+
+### Should I inherit from Processor, or URLGetter?
+If your custom processor needs to [download anything from the internet](https://github.com/autopkg/autopkg/wiki/Downloading-from-the-Internet-in-Custom-Processors), use `URLGetter` as your base class. Otherwise, use `Processor`.
+
+## Where do custom processors go?
+All processors must be within AutoPkg's search paths to be found.
+Generally speaking, any custom processor needs to be in one of two places:
+* Within the same folder as the recipes that use it (**most common**)
+* In a shared folder with a stub recipe so it can located by identifier (see [Shared Processors](https://github.com/autopkg/autopkg/wiki/Processor-Locations#shared-recipe-processors))
+
+## How do I use it in a recipe?
+If the custom processor is in the same folder as the recipe, you can use the class name in your recipe directly.
+
+Example: recipes/Mozilla
+[Firefox.download](https://github.com/autopkg/recipes/blob/master/Mozilla/Firefox.download.recipe) uses a custom processor [MozillaURLProvider](https://github.com/autopkg/recipes/blob/master/Mozilla/MozillaURLProvider.py). The processor invocation within the recipe [looks like this](https://github.com/autopkg/recipes/blob/master/Mozilla/Firefox.download.recipe#L29-L41):
+```
+        <dict>
+            <key>Arguments</key>
+            <dict>
+                <key>product_name</key>
+                <string>firefox</string>
+                <key>release</key>
+                <string>%RELEASE%</string>
+                <key>locale</key>
+                <string>%LOCALE%</string>
+            </dict>
+            <key>Processor</key>
+            <string>MozillaURLProvider</string>
+        </dict>
+```
+
+The `Processor` key simply calls `MozillaURLProvider`, which is also the [name of the custom processor class](https://github.com/autopkg/recipes/blob/master/Mozilla/MozillaURLProvider.py#L74).
+
+See [Processor Locations](https://github.com/autopkg/autopkg/wiki/Processor-Locations) for more details.
+
 ## Running a Custom Processor standalone
 The Processor class comes with the convenience function `execute_shell()`. This function allows you to run a processor as a standalone script via the command line, which is helpful when developing, testing, or debugging a custom processor.
 
