@@ -21,6 +21,7 @@
       * [[Sharing Recipes]]
       * [[Parent Recipe Trust Information|Autopkg-and-recipe-parent-trust-info]]
       * [[Running Multiple Recipes]]
+      * [[GitHub Releases with No Assets]]
   * [[Processors]]
       * [[Processor Locations|Processor-Locations]]
       * [[Pre- and postprocessors|PreAndPostProcessorSupport]]
