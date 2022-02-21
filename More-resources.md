@@ -11,6 +11,7 @@ Here are links to some additional resources surrounding AutoPkg and related tool
 * [Alan Siu's Blog](https://www.alansiu.net/tag/autopkg/) – Alan Siu, since 2019
 * [MacBlog](https://www.macblog.org) – Matthew Warren, since 2019
 * [The Macintosh Guy](https://macintoshguy.wordpress.com/?s=autopkg&submit=Search) – Tony Williams, since 2020
+* [apizz - Yet another Mac admin blog](https://aporlebeke.wordpress.com/tag/autopkg/) – AP Orlebeke, since 2020
 * [ElliotJordan.com](https://www.elliotjordan.com/tags/autopkg) – Elliot Jordan, since 2021
 * [St. Ignatius College Prep Tech Blog](https://technology.siprep.org/tag/autopkg/) – Alan Siu, 2015–17
 * [The Geeky Gordo](https://geekygordo.com/tag/autopkg/) – Steve Wood, 2013–15
