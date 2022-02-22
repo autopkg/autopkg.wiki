@@ -1,6 +1,6 @@
 There are three ways that variables are established and their values set in AutoPkg:
 1. Via the Input section of the recipe;
-2. Via arguments passed to a processor; and
+2. Via the Arguments section of a Processor call; and
 3. Via output from a processor.
 
 Once a variable is set, it is in the environment for that run and can be used by any processor until the end of the run. By convention, variables in `UPPER_CASE` are Input variables and variables in `lower_case` are related to a processor (for more details and specific exceptions, [see the Input Variables page in this wiki](https://github.com/autopkg/autopkg/wiki/Input-Variables)).
