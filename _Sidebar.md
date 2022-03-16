@@ -76,6 +76,7 @@
       * [[URLTextSearcher|Processor-URLTextSearcher]]
       * [[Versioner|Processor-Versioner]]
   * **Development**
+      * [[Configuring a Mac for AutoPkg Development]]
       * [[Packaging releases on GitHub|Packaging-AutoPkg-For-Release-on-GitHub]]
       * [[Running Unit Tests|Running-Unit-Tests]]
       * [[Migrating Custom Processors to Python 3|Migrating-Custom-Processors-to-Python-3]]
