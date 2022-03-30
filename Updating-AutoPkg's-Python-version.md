@@ -19,6 +19,26 @@ cd Python.framework/Versions/current/bin
 ```
 5. Install the listed requirements in the requirements.txt file with pip:
 ```
-./pip3 install pyobjc
-./pip3 install X, Y, Z...
+./pip3 install pyobjc xattrs X Y Z...
+```
+6. Freeze the pip requirements into a new file:
+```
+./pip3 freeze > new_requirements.txt
+```
+7. Manually edit the new requirements file to reflect system requirements:
+```
+#
+# *nix Requirements
+#
+xattr==0.9.6; sys_platform == 'darwin' or sys_platform == 'linux'
+#
+# MacOS Requirements
+#
+pyobjc-core==8.4.1; sys_platform == 'darwin'
+pyobjc-framework-Accounts==8.4.1; sys_platform == 'darwin'
+...
+#
+# Windows Requirements
+#
+generateDS==2.35.24; sys_platform == 'win32'
 ```
