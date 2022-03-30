@@ -77,6 +77,7 @@ Ran 83 tests in 2.375s
 OK (skipped=5)
 ```
 11. Test some other AutoPkg functions
+```
 % autopkg run Firefox.download
 ```
 12. Test a build using AutoPkgGitMaster.pkg:
