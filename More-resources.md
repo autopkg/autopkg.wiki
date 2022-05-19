@@ -24,9 +24,10 @@ Listed in reverse chronological order
 * [AutoPkg change notifications](https://seankaiser.com/blog/2013/12/16/autopkg-change-notifications/) - Sean Kaiser, 2013
 * [AutoPkg and Jenkins under one admin account](https://swytechnotes.wordpress.com/2013/10/21/autopkg-and-jenkins-under-one-admin-account/) - Steve Yuroff, 2013
 
-### Conference session videos
+### Videos from Conferences and Meetups
 Listed in reverse chronological order (⭐️ = Important):
 
+* [Solving problems with custom AutoPkg processors](https://stream.lib.utah.edu/index.php?c=details&id=13501) - Matthew Warren, University of Utah Mac Admins Meeting, 2022 May 18
 * [Making package uploading and deployment easier with JamfUploader](https://youtu.be/srz4U9RHliQ) - Graham Pugh and Anthony Reimer, Jamf Nation User Conference 2021
 * [AutoPkgr + Jamf Pro: A Perfect Match](https://youtu.be/CPFSA4OOuOQ) - Shawn Honsberger, Jamf Nation User Conference 2021
 * [AutoPkg Everything](https://www.macsysadmin.se/video/day3session4.mp4) - Graham Pugh, MacSysAdmin 2021
@@ -53,6 +54,7 @@ Listed in reverse chronological order (⭐️ = Important):
 * [AutoPkgr](https://github.com/lindegroup/autopkgr) - A Mac app that serves as an interface for AutoPkg's basic features.
 * [Recipe Robot](https://github.com/homebysix/recipe-robot) - A tool for automatically creating sets of AutoPkg recipes for simple Mac apps.
 * [autopkg-cache-cleaner](https://github.com/mpanighetti/autopkg-cache-cleaner) - A shell script that prunes your AutoPkg cache.
+* [AutoPkg Conductor](https://github.com/rtrouton/autopkg-conductor) - A shell script for managing AutoPkg runs with optional reporting and scheduling options
 * [AutoPkg Setup for JSS](https://github.com/grahampugh/AutoPkg_Setup_for_JSS) - Script that installs AutoPkg and JSSImporter.
 * [AutoPkg Setup Script for Jamf Pro](https://github.com/rtrouton/autopkg_setup_for_jamf_pro) - Another script that installs AutoPkg and JSSImporter.
 * [AutoPkg-CI](https://github.com/timsutton/autopkg-ci) - Automate AutoPkg runs using Jenkins (no longer maintained, for reference only).
