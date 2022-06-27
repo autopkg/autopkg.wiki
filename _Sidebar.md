@@ -5,6 +5,7 @@
   * [[Windows|Getting-Started-On-Windows]]
 * [[FAQ]]
 * [[More Resources]]
+* [[Removing AutoPkg]]
 * **AutoPkg Reference**
   * [[Preferences]]
   * **Recipes**
