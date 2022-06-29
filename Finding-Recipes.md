@@ -1,3 +1,5 @@
+> NOTE: the GitHub search API has become unreliable of late. If `autopkg search` does not find what you are looking for, consider using the GitHub website and just searching. Go to https://github.com/autopkg, and use the search field in the upper left, specifying you want to search the autopkg organization. You then may want to examine the "code" results of that search.
+
 We encourage users who wish to share recipes they've written to [set up their own repo](Sharing-Recipes) within the [AutoPkg GitHub org](https://github.com/autopkg).
 
 One can browse the website for recipes, but a much easier way to discover recipes is to use AutoPkg's `search` verb:
