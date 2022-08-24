@@ -1,9 +1,10 @@
-There are three ways that variables are established and their values set in AutoPkg:
+There are four ways that variables are established and their values set in AutoPkg:
 1. Via the Input section of the recipe;
-2. Via the Arguments section of a Processor call; and
-3. Via output from a processor.
+2. Via the Arguments section of a Processor call;
+3. Via output from a processor; and
+4. Via [AutoPkg Preferences](https://github.com/autopkg/autopkg/wiki/Preferences).
 
-Once a variable is set, it is in the environment for that run and can be used by any processor until the end of the run. By convention, variables in `UPPER_CASE` are Input variables and variables in `lower_case` are related to a processor (for more details and specific exceptions, [see the Input Variables page in this wiki](https://github.com/autopkg/autopkg/wiki/Input-Variables)).
+Once a variable is set, it is in the environment for that run and can be used by any processor until the end of the run. By convention, variables in `UPPER_CASE` have string values (e.g., Input variables) and variables in `lower_case` are related to a processor or represent a non-string structure like boolean or dict. (For more details and specific exceptions, [see the Input Variables page in this wiki](https://github.com/autopkg/autopkg/wiki/Input-Variables).)
 
 ## Input Variables
 
@@ -20,6 +21,10 @@ Many core processors pass output variables with names that match (input) argumen
 There are also two side effects of this. You should assume that a variable established via a processor (input or output) may change its value during the run, especially if it is commonly used as a processor output variable. Running a recipe with at least two levels of verbosity (`autopkg run -vv`) will help you determine the value of a variable at various points during the recipe run. 
 
 As well, some processors have optional input arguments that match common output variable names. The `AppPkgCreator` processor is an example of where this needs to be handled carefully. If the value for `version` has been set by whatever means when `AppPkgCreator` is called, it will use that string for the version number and skip the routines that attempt to determine the version number from CFBundleShortVersionString in the app bundle. That is beneficial if CFBundleShortVersionString does not hold the version information you wish to use — you might have used `Versioner` to extract the version number from a different key in the Info.plist for the app, for example. However, if you want `AppPkgCreator` to determine the app version and you have established the value of `version` when running an earlier processor like `URLTextSearcher` (because the version string used for the download path is different in some way than the version number in CFBundleShortVersionString), you may need to arbitrarily set the value of `version` to an empty string when calling `AppPkgCreator` in order to run its versioning routine.
+
+## Preferences
+
+[AutoPkg’s preferences](https://github.com/autopkg/autopkg/wiki/Preferences) are used to establish many key operational functions, including the location of the recipe repos, overrides, and cache, as well as the repo search order and trust verification status. It is also possible to establish arbitrary variables and corresponding values (e.g., `defaults write com.github.autopkg VARIABLE value`). This is often done when multiple recipes need the same information, such as a server address (e.g., `MUNKI_REPO` for Munki, `JSS_URL` for JamfUploader). Any variable established this way will be loaded from the preferences on each run. Your recipe may choose to change the value during the run (e.g., using an Input variable with the same name), but it will reload the value stored in AutoPkg’s preferences for subsequent runs.
 
 ## Other Information on Variables
 
