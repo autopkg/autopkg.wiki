@@ -38,6 +38,8 @@ Requires version 0.5.0.
     - **description:** Full release notes body text from the chosen release.
 - **url:**
     - **description:** URL for the first asset found for the project's latest release.
+- **asset\_url:**
+    - **description:** The asset URL for the project's latest release. This is an API-only URL distinct from the browser\_download\_url, and is required for programmatically downloading assets from private repositories.
 - **version:**
     - **description:** Version info parsed, naively derived from the release's tag.
 

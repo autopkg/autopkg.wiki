@@ -16,6 +16,9 @@ Calls autopkgserver to create a package from an application.
 - **version:**
     - **required:** False
     - **description:** Version of the app. If not set, will be extracted from the CFBundleShortVersionString in the app's Info.plist.
+- **version\_key:**
+    - **required:** False
+    - **description:** Alternate key from which to get the app version. If the key does not exist in the app's Info.plist, a ProcessorError will be raised.
 - **force\_pkg\_build:**
     - **required:** False
     - **description:** When set, this forces building a new package even if a package already exists in the output directory with the same identifier and version number. Defaults to False

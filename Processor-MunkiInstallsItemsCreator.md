@@ -7,6 +7,9 @@ Generates an installs array for a pkginfo file.
 - **installs\_item\_paths:**
     - **required:** True
     - **description:** Array of paths to create installs items for.
+- **derive\_minimum\_os\_version:**
+    - **required:** False
+    - **description:** If minosversion is present in the installs array within additional\_pkginfo, then an additional key will be added to additional\_pkginfo named minimum\_os\_version with the value of minosversion.
 - **faux\_root:**
     - **required:** False
     - **description:** The root of an expanded package or filesystem.
