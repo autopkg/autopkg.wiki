@@ -79,3 +79,8 @@
       * [[URLTextSearcher|Processor-URLTextSearcher]]
       * [[Versioner|Processor-Versioner]]
 
+  * **Development**
+      * [[Packaging releases on GitHub|Packaging-AutoPkg-For-Release-on-GitHub]]
+      * [[Running Unit Tests|Running-Unit-Tests]]
+      * [[Migrating Custom Processors to Python 3|Migrating-Custom-Processors-to-Python-3]]
+      * [[Updating AutoPkg's Python version|Updating-AutoPkg's-Python-version]]
