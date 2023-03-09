@@ -1,6 +1,6 @@
 #### A brief "getting started" tutorial
 
-Some parts of this short tutorial assume you have a working Munki repo configured that you can mount from your admin machine. Munki isn't strictly required to use AutoPkg - for example, it can simply build packages. If you aren't using Munki, there are additional processors you can add on to work with [Jamf Pro](https://github.com/jssimporter/JSSImporter/wiki), LANrev, Filewave, SCCM, BigFix, and more. But Munki is free and open source, so we'll use it for this demonstration.
+Some parts of this short tutorial assume you have a working Munki repo configured that you can mount from your admin machine. Munki isn't strictly required to use AutoPkg - for example, it can simply build packages. If you aren't using Munki, there are additional processors you can add on to work with [Jamf Pro](https://github.com/grahampugh/jamf-upload/tree/main/JamfUploaderProcessors), LANrev, Filewave, SCCM, BigFix, and more. But Munki is free and open source, so we'll use it for this demonstration.
 
 ## Installation and configuration on macOS
 
