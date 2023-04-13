@@ -52,7 +52,7 @@ Generally speaking, any custom processor needs to be in one of two places:
 * In a shared folder with a stub recipe so it can located by identifier (see [Shared Processors](https://github.com/autopkg/autopkg/wiki/Processor-Locations#shared-recipe-processors))
 
 ## How do I use it in a recipe?
-If the custom processor is in the same folder as the recipe, you can use the class name in your recipe directly.
+If the custom processor is in the same folder as the recipe, you can just use class name directly in your recipe. Note that the `.py` source file name must match the class name exactly.
 
 Example: recipes/Mozilla
 [Firefox.download](https://github.com/autopkg/recipes/blob/master/Mozilla/Firefox.download.recipe) uses a custom processor [MozillaURLProvider](https://github.com/autopkg/recipes/blob/master/Mozilla/MozillaURLProvider.py). The processor invocation within the recipe [looks like this](https://github.com/autopkg/recipes/blob/master/Mozilla/Firefox.download.recipe#L29-L41):
