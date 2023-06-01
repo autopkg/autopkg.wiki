@@ -29,7 +29,7 @@ As an author/maintainer of a repository of recipes in the AutoPkg org, your reci
 
 - **Use linting**
 
-    Syntax errors in recipe files can generate errors for people running AutoPkg recipes, _even if the recipe with the error is not the one being run_. Therefore, make sure the recipes in your repo pass a simple linting check:
+    Syntax errors in recipe files can generate errors for people running AutoPkg recipes, _even if the recipe with the error is not the one being run_. Therefore, make sure the recipes in your repo pass a linting check. Here is a simple check you can use on plist recipes:
     ```
     find ~/path/to/your_repo -iname "*.recipe" -exec plutil -lint "{}" '+'
     ```
