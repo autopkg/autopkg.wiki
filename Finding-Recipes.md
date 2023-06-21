@@ -1,4 +1,4 @@
-> NOTE: the GitHub search API has become unreliable of late. If `autopkg search` does not find what you are looking for, consider using the GitHub website and just searching. Go to https://github.com/autopkg, and use the search field in the upper left, specifying you want to search the autopkg organization. You then may want to examine the "code" results of that search.
+> NOTE: the GitHub search API has become unreliable of late. If `autopkg search` does not find what you are looking for, consider using the GitHub website and just searching. Go to https://github.com/autopkg, and use the search field in the upper left, specifying you want to search the autopkg organization. You then may want to examine the "code" results of that search. For example: `https://github.com/search?q=org%3Aautopkg%20ThinLinc&type=code`
 
 We encourage users who wish to share recipes they've written to [set up their own repo](Sharing-Recipes) within the [AutoPkg GitHub org](https://github.com/autopkg).
 
