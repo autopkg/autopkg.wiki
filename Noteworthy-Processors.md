@@ -9,6 +9,7 @@ There are tasks that recipe writers have found helpful when handling management 
 | LANRev   | [LANRevImporter](https://github.com/jbaker10/LANrevImporter/blob/master/LANrevImporter.py) |
 | BigFix   | [AutoPkgBESEngine](https://github.com/CLCMacTeam/AutoPkgBESEngine)|
 | SCCM     | [CmmacCreator](https://github.com/autopkg/cgerke-recipes/blob/master/SharedProcessors/CmmacCreator.py) |
+| Intune   | [IntuneUploader](https://github.com/almenscorner/intune-uploader/tree/main)
 
 ## Generic Utilities
 
