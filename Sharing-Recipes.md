@@ -47,10 +47,6 @@ As an author/maintainer of a repository of recipes in the AutoPkg org, your reci
 
     As with many open source projects, your repository will likely receive pull requests (or "PRs") from fellow AutoPkg users and from AutoPkg org admins. These PRs are a crucial way that recipes are kept working and widely useful. As the owner of your recipes, you have final say in which changes you accept and which you deny, but try not to let PRs go months without any response at all.
 
-- **Ensure compatibility with Python 2 and 3** (processors only)
-
-    If you have custom or shared processors in your repository, try to ensure that they are compatible with both Python 2 (used by AutoPkg 1.x) and Python 3 (used by AutoPkg 2.x). Eventually only Python 3 compatibility will be needed, but backwards compatibility is desirable during our collective transition to AutoPkg 2.x. See the [Migrating Custom Processors to Python 3](https://github.com/autopkg/autopkg/wiki/Migrating-Custom-Processors-to-Python-3) page for helpful tips.
-
 ## Recipe deprecation
 
 When software developers cease development on an app, it's no longer necessary to maintain an AutoPkg recipe for that app. In those situations, you may want to add the [DeprecationWarning](https://github.com/autopkg/autopkg/wiki/Processor-DeprecationWarning) processor to your recipes.
