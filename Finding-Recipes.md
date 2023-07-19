@@ -20,3 +20,15 @@ This command is effectively running a custom [GitHub code search](https://help.g
 Searching file contents in addition to paths tends to produce some inaccurate results, but file path searching alone is not fuzzy enough and tends to miss results. The `--path-only` option restricts searches to file paths only. Also, see the `--user` option to search a different GitHub user than the default `autopkg`.
 
 A reminder that people are free to publish their recipes anywhere they wish (including private repos hosted locally or on GitHub) and AutoPkg's `repo-` commands will simply run the appropriate `git clone` and `git pull` commands.
+
+## Improve Search Reliability with a GitHub Personal Access Token
+
+The `autopkg search` command has been failing for some people with a HTTP request 401 error. The may be due to restrictions being set by GitHub. This can be improved by creating a GitHub personal access token (PAT). This is described here: [https://help.github.com/articles/creating-an-access-token-for-command-line-use/](https://help.github.com/articles/creating-an-access-token-for-command-line-use/). It is recommended to create a "classic" token and you don't need to give it any additional privileges.
+
+Once you have created the token, add it to your AutoPkg preferences file. One way to do this is with the `defaults` command:
+
+```bash
+defaults write "$HOME/Library/Preferences/com.github.autopkg.plist" GITHUB_TOKEN YourTokenHere
+```
+
+Your `autopkg search` commands will now use this token every time.
