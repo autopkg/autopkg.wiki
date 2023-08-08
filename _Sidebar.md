@@ -16,6 +16,7 @@
           * [[Defining Custom Variables]]
       * [[Recipe Search Order]]
       * [[Recipe Naming Conventions]]
+      * [[Parent‐Child Relationships]]
       * [[Recipe Overrides]]
       * [[Recipe-writing Guidelines|Recipe-Writing-Guidelines]]
       * [[Using CodeSignatureVerification]]
