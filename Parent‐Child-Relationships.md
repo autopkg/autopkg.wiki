@@ -1,4 +1,4 @@
-We describe recipes both by function (e.g., .download, .pkg, .munki) and by relationship (parent, child). While it is entirely possible to author monolithic recipes that are self-contained, it is more common (and best practice) to separate recipes out by function and have them reference each other in a chain.
+We describe recipes both by function (e.g., .download, .pkg, .munki) and by relationship (parent, child). While it is entirely possible to author monolithic recipes that are self-contained, it is more common ([and best practice](https://github.com/autopkg/autopkg/wiki/Recipe-Writing-Guidelines#separating-recipe-tasks)) to separate recipes out by function and have them reference each other in a chain.
 
 This chain is established by having a recipe declare a `ParentRecipe`. The recipe that declares a Parent recipe is referred to as a Child recipe. Any recipe can be used as a Parent recipe and it is possible (and very common) for more than two recipes to be chained together in this way.
 
