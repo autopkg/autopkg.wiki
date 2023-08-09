@@ -19,7 +19,7 @@ Because authors generally write recipes to serve their own specific needs, you m
 
 Similarly, if a recipe uses a [shared processor](https://github.com/autopkg/autopkg/wiki/Processor-Locations#shared-recipe-processors), AutoPkg will need to access the repo that hosts the shared processor in order to compile the processor steps for the single recipe object.
 
-For a recipe object to be assembled by AutoPkg, all of the necessary repos must be located locally on your AutoPkg runner and the repos must be listed in its `RECIPE_SEARCH_DIRS` (which happens by default when you add a repo using the `repo-add` verb).
+For a recipe object to be assembled by AutoPkg, all of the necessary repos must be located locally on your AutoPkg runner and the repos must be listed in its `RECIPE_SEARCH_DIRS`, which happens by default when you add a repo using the `repo-add` verb. (For more information on how AutoPkg searches for recipes, see the [Recipe Search Order](https://github.com/autopkg/autopkg/wiki/Recipe-Search-Order) Wiki page.)
 
 If you find a recipe you wish to use, you can also ask AutoPkg to add any repos needed to run that recipe and its parent(s) using the `--pull` flag when using the `make-override` or `info` verbs (e.g., `autopkg make-override Recipename.pkg --pull`).
 
