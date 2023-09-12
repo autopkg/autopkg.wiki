@@ -15,7 +15,7 @@ TeamViewerQS.munki.recipe          autopkg/hjuutilainen-recipes/TeamViewer/TeamV
 TeamViewerQS.download.recipe       autopkg/hjuutilainen-recipes/TeamViewer/TeamViewerQS.download.recipe
 ```
 
-This command is effectively running a custom [GitHub code search](https://help.github.com/articles/searching-code) with the following criteria: search only files with the file extension `.recipe`, within the user/org `autopkg`, and to search both file paths and contents. This is how the same search looks via the [GitHub website](https://github.com/search?q=teamviewer+user%3Aautopkg+extension%3Arecipe&type=Code&ref=advsearch&l=). 
+This command is effectively running a custom [GitHub code search](https://help.github.com/articles/searching-code) with the following criteria: search only files with the file extension `.recipe`, within the user/org `autopkg`, and to search both file paths and contents. This is how the same search looks via the [GitHub website](https://github.com/search?q=teamviewer+user%3Aautopkg+extension%3A%2A.recipe&type=Code&ref=advsearch&l=). 
 
 Searching file contents in addition to paths tends to produce some inaccurate results, but file path searching alone is not fuzzy enough and tends to miss results. The `--path-only` option restricts searches to file paths only. Also, see the `--user` option to search a different GitHub user than the default `autopkg`.
 
