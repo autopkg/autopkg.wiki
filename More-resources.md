@@ -28,6 +28,8 @@ Listed in reverse chronological order
 ### Videos from Conferences and Meetups
 Listed in reverse chronological order (⭐️ = Important):
 
+* [Using AutoPkg for Windows Software 2.0](https://youtu.be/BDdcXtjv6y4) - James Stewart, Mac Admins Conference, 2023 July 20
+* [GitHub Actions for Mac Admins](https://youtu.be/0a7927AGGkU) - James Smith, X World, 2023 March 30 (AutoPkg in a CI/CD environment)
 * [Demystifying JamfUploader](https://youtu.be/3DcoVdVyXtU) - Anthony Reimer and Graham Pugh, MacAdmins Campfire Sessions, 2022 July 14
 * [Solving problems with custom AutoPkg processors](https://stream.lib.utah.edu/index.php?c=details&id=13501) - Matthew Warren, University of Utah Mac Admins Meeting, 2022 May 18
 * [Making package uploading and deployment easier with JamfUploader](https://youtu.be/srz4U9RHliQ) - Graham Pugh and Anthony Reimer, Jamf Nation User Conference 2021
