@@ -3,6 +3,7 @@
 * [[Introduction|Home]]
 * [[Getting Started]]
   * [[Windows|Getting-Started-On-Windows]]
+* [[Overview of Using AutoPkg]]
 * [[FAQ]]
 * [[More Resources]]
 * [[Removing AutoPkg]]
