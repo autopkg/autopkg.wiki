@@ -138,7 +138,13 @@ Each line of status above is prefixed with a "processor", which are a list of ta
 
 The verbosity level can be increased to expose more internal data.
 
-You may also notice warnings about missing trust info. Those warnings are only warnings and won't stop the AutoPkg recipe from running. That said, it is more secure to make a recipe override and update trust info for recipes. More details at [AutoPkg and recipe parent trust info](https://github.com/autopkg/autopkg/wiki/AutoPkg-and-recipe-parent-trust-info)
+#### Trust info warnings ####
+You may also notice warnings about missing trust info. Here's one from the example run above:
+```
+    WARNING: /Users/gneagle/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
+```
+Those warnings are only warnings and won't stop the AutoPkg recipe from running. That said, it is more secure to make a recipe override and update trust info for recipes. More details at [AutoPkg and recipe parent trust info](https://github.com/autopkg/autopkg/wiki/AutoPkg-and-recipe-parent-trust-info)  
+If you want to silence those warnings now, you can record trust info for the GoogleChrome.pkg recipe by running `autopkg make-override GoogleChrome.pkg` -- but please read more about overrides and parent trust info later.
 
 ### Running a recipe by name
 
