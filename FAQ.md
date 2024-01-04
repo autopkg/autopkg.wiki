@@ -59,6 +59,10 @@ Or you may prefer to export these as is suggested in [this StackOverflow thread]
 
 Yes, and again, overrides are the way in which you'd go about doing so. It's similar to the workflow for [AppStore Apps](https://github.com/autopkg/nmcspadden-recipes#appstoreapp-recipe), in that you can use the `--name` option when making your override, to denote what option in that particular recipe you're taking advantage of. If you'd like to fetch several at once, e.g. in a recipe list, you can make multiple distinctly-named overrides and refer to each by its filename just like any other recipe. (No need to use the full path to the file, just like other overrides/recipes.)
 
+### Can autopkg get both the Intel version and the Apple silicon version of a product?
+
+Yes. This is actually a variation of the question above. Assuming the recipe you are using supports input variables to specify getting the Intel or Apple silicon versions of a product (often a variable named ARCH or similar), you'd create two overrides for the recipe, and set the ARCH (or whatever) variable to the required value for Intel in one override, and to the required value for Apple silicon in the other override. Note that vendors are terribly inconsistent in how they refer to "Intel" vs "Apple silicon" in both package naming and URLs. Generally recipes that support retrieving both versions will have info telling you what values to use to get a specific architecture.
+
 ### I'm getting a warning message "com.github.autopkg.recipe.foo is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set". Do I need to do something?
 
 It's optional, please see [this wiki page](https://github.com/autopkg/autopkg/wiki/Autopkg-and-recipe-parent-trust-info) for more info on how to operate AutoPkg in a safer way. This is just a warning message, it won't block you from operating AutoPkg as you had in the past (if you were using it previously).
