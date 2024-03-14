@@ -1,5 +1,4 @@
 #### Defining & using custom variables in recipes
-​
 ## Overview
 ​At the end of the day, AutoPkg input and output variables are just arbitrary strings that are used as a substitute for another string value.
 
@@ -56,3 +55,8 @@ Subsequent processors not listed below can then use `%previous_file%` and `%foun
 </dict>
 ​
 ```
+
+## Adding Comments via Custom Key/Value Pair
+One other application of this concept is to add a key/value pair that acts as documentation within your recipe. For those writing recipes in plist format, you may be used to adding comments in HTML or XML with the syntax `<!-- [comment] -->`. If you run your recipe through a formatting process like `plutil --convert xml1` (which is common practice), all of the comments of that type will be stripped. 
+
+An effective way to maintain those remarks is to instead add a key/value pair at the same level as `Processor` and `Arguments`, where the key name is `Comment` (by convention) and the string value is the comment you want to include. (This works equally well with YAML recipes.) As long as you maintain valid syntax, the comment will be preserved when run through a formatter like `plutil --convert xml1` but the contents will functionally be ignored by AutoPkg. The plist snippet directly above is an example of this usage.
