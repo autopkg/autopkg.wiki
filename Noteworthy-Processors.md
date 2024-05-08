@@ -10,6 +10,7 @@ There are tasks that recipe writers have found helpful when handling management 
 | BigFix   | [AutoPkgBESEngine](https://github.com/CLCMacTeam/AutoPkgBESEngine)|
 | SCCM     | [CmmacCreator](https://github.com/autopkg/cgerke-recipes/blob/master/SharedProcessors/CmmacCreator.py) |
 | Intune   | [IntuneUploader](https://github.com/almenscorner/intune-uploader/tree/main)
+| Kandji   | [KAPPA](https://github.com/kandji-inc/KAPPA?tab=readme-ov-file#usage) |
 
 ## Generic Utilities
 
