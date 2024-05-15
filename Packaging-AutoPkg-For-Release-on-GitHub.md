@@ -12,6 +12,8 @@ The wiki documentation should be updated for every release, and there is a [scri
 
 These are the steps to make a new release. The Github token must be generated from https://github.com/settings/tokens. It's recommended you save it somewhere.
 
+You'll also need to have Xcode installed (not just the Command Line Tools) as well as have `git` user and email configured.
+
 1. Update the CHANGELOG.md. The header should end in `...HEAD) (Unreleased)`.
 2. Commit the CHANGELOG.md and push to master.
 3. `cd Scripts`
