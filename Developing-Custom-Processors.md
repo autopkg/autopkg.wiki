@@ -88,7 +88,7 @@ defaults write /tmp/processor.plist verbose -int 3
 # Ensure the plist is in XML format (as of writing this, the code only expects XML format, not binary [or json])
 plutil -convert xml1 /tmp/processor.plist
 
-# Ensure your PYHTONPATH includes the AutoPkg libraries
+# Ensure your PYTHONPATH includes the AutoPkg libraries
 export PYTHONPATH=/Library/AutoPkg
 
 # Run your custom processor
@@ -97,7 +97,7 @@ export PYTHONPATH=/Library/AutoPkg
 
 ##### Sample Usage - Command line arguments/variables
 ```zsh
-# Ensure your PYHTONPATH includes the AutoPkg libraries
+# Ensure your PYTHONPATH includes the AutoPkg libraries
 export PYTHONPATH=/Library/AutoPkg
 
 # Run your custom processor
