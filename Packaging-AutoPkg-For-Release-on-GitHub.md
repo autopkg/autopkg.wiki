@@ -18,6 +18,7 @@ You'll also need to have Xcode installed (not just the Command Line Tools) as we
 2. Commit the CHANGELOG.md and push to master.
 3. `cd Scripts`
 4. `./make_new_release.py --next-version X --token Y --dry-run`
+    (The `--next-version` here is the likely version AFTER the release you're working on, for adding to the [changelog](https://github.com/autopkg/autopkg/blob/master/CHANGELOG.md).)
 
 Always use a dry-run to test out the entire process first, because if it fails partway through for any reason, recovering from an incomplete push is a painful process.
 
