@@ -9,7 +9,7 @@
 ### Introduction
 AutoPkg encourages the use of recipes created and shared by others. You can leverage the hard work done by other admins without having to re-invent the wheel yourself. You can add "repos" of other people's recipes using the `autopkg repo-add` command.
 
-But there is an element of risk in using other people's recipes -- a bad actor could create a malicious recipe, or a well-meaning admin could introduce an error into a recipe that causes unexpected issues.
+But there is an element of risk in using other people's recipes — a bad actor could create a malicious recipe, or a well-meaning admin could introduce an error into a recipe that causes unexpected issues.
 
 You should audit any third-party recipes you use, especially if you do not know the recipe creator/maintainer. This means becoming familiar enough with AutoPkg recipes to be able to read and understand them. The `audit` verb can assist with this, as any text you see displayed (when running it with a recipe path) is cause for at the least researching why the recipe is constructed that way, and either following up with the vendor or the recipe maintainer, if appropriate. Contents of a recipe that are flagged by `audit` are ones that:
 *   Are missing a CodeSignatureVerifier step
@@ -81,6 +81,14 @@ Here's an example 'big picture' expected workflow:
 1. On the next run of Foo.pkg.recipe, it would be stopped with an error because the parent recipe (or any associated changed custom processor) no longer matches the stored fingerprint(s) in the override
 1. The admin can then use `autopkg verify-trust-info -vv Foo.pkg` to get additional detail. They are encouraged to use this information to inspect the changes, perhaps looking at the git commit message and asking for help with interpreting what the changes mean (if desired) in the [#autopkg channel](https://macadmins.slack.com/archives/C056155B4) in MacAdmins Slack
 1. The admin can then confirm that the new recipe still meets their needs, and would therefore update the stored trust information for the recipe with `autopkg update-trust-info Foo.pkg`
+
+### Limitations
+
+The following items are not checked by this trust verification process:
+* Any changes to the AutoPkg code, including the core processors (technically, anything stored in `/Library/AutoPkg` is trusted),
+* Any processor run as a preprocessor or postprocessor,
+* Any processor added to an override Process dictionary,
+* Any Python shared library loaded by a processor in a recipe run (this could be a custom library written by a processor author, as is common with tools that integrate AutoPkg into an MDM product).
 
 ### Summary
 
