@@ -87,7 +87,7 @@ Here's an example 'big picture' expected workflow:
 The following items are not checked by this trust verification process:
 * Any changes to the AutoPkg code, including the core processors (technically, anything stored in `/Library/AutoPkg` is trusted),
 * Any processor run as a preprocessor or postprocessor,
-* Any processor added to an override Process dictionary,
+* Any processor added to an override Process dictionary (normally, an override does not have a Process dict, but it is still allowed),
 * Any Python shared library loaded by a processor in a recipe run (this could be a custom library written by a processor author, as is common with tools that integrate AutoPkg into an MDM product).
 
 ### Summary
