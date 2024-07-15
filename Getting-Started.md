@@ -8,12 +8,14 @@ AutoPkg is distributed as an installer package, and it's recommended to also ins
 
 ### Install AutoPkg
 
-Install the [latest pkg release](https://github.com/autopkg/autopkg/releases/latest). This will also install and load a LaunchDaemon used by AutoPkg's packaging component. This allows AutoPkg to build packages without requiring root privileges. Note that the pkg installer is unsigned, so if you install via double-clicking the pkg in the Finder, you will get a message stating that it cannot be opened.
+Install the [latest pkg release](https://github.com/autopkg/autopkg/releases/latest). This will also install and load a LaunchDaemon used by AutoPkg's packaging component. This allows AutoPkg to build packages without requiring root privileges. Note that the pkg installer is unsigned, so if you install via double-clicking the pkg in the Finder, you will get a message stating that it cannot be opened. Here is the message as seen in macOS Sonoma:
 
 <img width="260" alt="AutoPkg Gatekeeper message" src="https://github.com/autopkg/autopkg/assets/4193278/ba05da45-8563-45c8-9540-a32a19f16575">
 
-In order to install the pkg, you must Open the pkg from the contextual menu in the Finder (i.e., control-click or right-click on the AutoPkg pkg installer and select Open from the menu that appears).
- 
+The most reliable way to avoid this is to run the Installer app via its command line interface (admin privileges are required): `sudo /usr/sbin/installer -pkg /path/to/Autopkg-#.#.#.pkg -target /`.
+
+As well, in macOS Sonoma and earlier, you may install AutoPkg from the Finder. Open the pkg from the contextual menu (i.e., control-click or right-click on the AutoPkg pkg installer and select Open from the menu that appears).
+
 <img width="317" alt="Contextual menu with Open selected" src="https://github.com/autopkg/autopkg/assets/4193278/db29ea85-77ac-4403-bbaf-b1723d0bac8e">
 
 If successful, you will be asked to confirm you want to open the pkg by clicking the Open button. This will allow the installation of AutoPkg to proceed.
