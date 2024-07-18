@@ -13,6 +13,7 @@ Here are links to some additional resources surrounding AutoPkg and related tool
 * [The Macintosh Guy](https://macintoshguy.wordpress.com/?s=autopkg&submit=Search) – Tony Williams, since 2020
 * [apizz - Yet another Mac admin blog](https://aporlebeke.wordpress.com/tag/autopkg/) – AP Orlebeke, since 2020
 * [ElliotJordan.com](https://www.elliotjordan.com/tags/autopkg) – Elliot Jordan, since 2021
+* [Nathaniel Strauss](https://nwstrauss.com/tags/autopkg/) – Nathaniel Strauss, since 2023
 * [St. Ignatius College Prep Tech Blog](https://technology.siprep.org/tag/autopkg/) – Alan Siu, 2015–17
 * [The Geeky Gordo](https://geekygordo.com/tag/autopkg/) – Steve Wood, 2013–15
 
@@ -54,10 +55,11 @@ Listed in reverse chronological order (⭐️ = Important):
 ### Community tools
 
 * [AutoPkgr](https://github.com/lindegroup/autopkgr) - A Mac app that serves as an interface for AutoPkg's basic features.
+* [AutoPkgSetup](https://github.com/grahampugh/AutoPkgSetup) - A script to automatically install AutoPkg and optionally configure JamfUploader.
 * [Recipe Robot](https://github.com/homebysix/recipe-robot) - A tool for automatically creating sets of AutoPkg recipes for simple Mac apps.
 * [autopkg-cache-cleaner](https://github.com/mpanighetti/autopkg-cache-cleaner) - A shell script that prunes your AutoPkg cache.
 * [autopkg-scripts](https://github.com/grahampugh/osx-scripts/tree/main/autopkg-scripts) - A couple of scripts; one that will prune your AutoPkg cache, one that will update trust on all recipes in a recipe list.
 * [AutoPkg Conductor](https://github.com/rtrouton/autopkg-conductor) - A shell script for managing AutoPkg runs with optional reporting and scheduling options
-* [AutoPkg Setup Script for Jamf Pro](https://github.com/rtrouton/autopkg_setup_for_jamf_pro) - Another script that installs AutoPkg and JSSImporter.
+* [AutoPkg Setup Script for Jamf Pro](https://github.com/rtrouton/autopkg_setup_for_jamf_pro) - Another script that installs AutoPkg and JSSImporter (Note: JSSImporter is no longer supported).
 * [AutoPkg-CI](https://github.com/timsutton/autopkg-ci) - Automate AutoPkg runs using Jenkins (no longer maintained, for reference only).
 * [JamfRecipeMaker](https://grahamrpugh.com/2022/05/03/jamf-recipe-maker.html) - an AutoPkg processor that automatically generates Jamf recipes from inputted pkg or jss recipes.
