@@ -1,6 +1,6 @@
 #### Defining & using custom variables in recipes
 ## Overview
-​At the end of the day, AutoPkg input and output variables are just arbitrary strings that are used as a substitute for another string value.
+AutoPkg input and output variables that are strings can be used as a substitute for another string value using the `%variable_name%` syntax. By convention, all variable names in `ALL_CAPS` are strings. (For more information on naming conventions, see the [Input Variables page](https://github.com/autopkg/autopkg/wiki/Input-Variables).)
 
 While processors define a set of required and optional variables that can be used within its arguments, you can define your own custom variables within this structure. This is valuable when you need to use a particular processor multiple times within a recipe but need to persist the collected values, as on each subsequent processor run the previous output variable values get overwritten.
 
