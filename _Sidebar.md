@@ -20,7 +20,7 @@
       * [[Parent‐Child Relationships]]
       * [[Recipe Overrides]]
       * [[Recipe-writing Guidelines|Recipe-Writing-Guidelines]]
-      * [[Using CodeSignatureVerification]]
+      * [[Using CodeSignatureVerifier]]
       * [[Finding Recipes]]
       * [[Sharing Recipes]]
       * [[Parent Recipe Trust Information|Autopkg-and-recipe-parent-trust-info]]
