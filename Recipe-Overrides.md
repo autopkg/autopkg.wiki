@@ -186,3 +186,95 @@ Recipe overrides are saved to the recipe override directory.
 1. The default recipe override directory is `~/Library/AutoPkg/RecipeOverrides`
 1. You may set the RECIPE_OVERRIDE_DIRS [[preference|Preferences]] to an array of directories instead. All directories defined here will be searched when running recipes, but new overrides will be saved only to the first directory in the list.
 1. You may also specify an alternate recipe override directory using the `--override-dir` option to `autopkg`
+
+## Suggestions for Managing Munki Override Recipes with Non-Universal (arm64 and x-86_64) Architectures
+
+Apps which are not compiled to be Universal (working on both Apple Silicon and Intel Macs) will need multiple overrides (typically one per architecture). The following should be considered when creating an override for a Non-Universal app:
+
+- The resulting `pkginfo` file will need to contain the `supported_architectures` array indicating which architecture types this recipe supports.
+    - The `name` value in the munki pkginfo should be the same for both architectures. Munki will handle which `pkginfo` to use based on the `supported_architectures` array. This way, you will only need to add one `name` to your manifests.
+- The URL for the download recipe will need to be different for each architecture. Check the download.recipe to see if the author has provided helpful hints and a default in the munki.recipe.
+- Changing the `identifier` for each override file will allow AutoPkg to properly cache downloads.
+     - E.g. `local.munki.AppName.arm64` and `local.munki.AppName.x86_64`
+- You may want to make the `MUNKI_REPO_SUBDIR` different for each override.
+
+Below is an example of an `arm64` override. To make this work as an `x86-64` override, we would want to change:
+- The `Identifier` key value
+- The `ARCH` key value
+- The `MUNKI_REPO_SUBDIR` key value
+- The `url` key value
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Identifier</key>
+	<string>local.munki.Figma-arm64</string>
+	<key>Input</key>
+	<dict>
+		<key>ARCH</key>
+		<string>arm64</string>
+		<key>MUNKI_REPO_SUBDIR</key>
+		<string>Figma/Figma-arm64</string>
+		<key>NAME</key>
+		<string>Figma</string>
+		<key>pkginfo</key>
+		<dict>
+			<key>catalogs</key>
+			<array>
+				<string>testing</string>
+			</array>
+			<key>category</key>
+			<string>Productivity</string>
+			<key>description</key>
+			<string>Design, prototype, and gather feedback all in one place with Figma.</string>
+			<key>developer</key>
+			<string>Figma</string>
+			<key>display_name</key>
+			<string>Figma</string>
+			<key>name</key>
+			<string>%NAME%</string>
+			<key>supported_architectures</key>
+			<array>
+				<string>%ARCH%</string>
+			</array>
+			<key>unattended_install</key>
+			<true/>
+		</dict>
+		<key>url</key>
+		<string>https://desktop.figma.com/mac-arm/Figma.zip</string>
+	</dict>
+	<key>ParentRecipe</key>
+	<string>com.github.dataJAR-recipes.munki.Figma</string>
+	<key>ParentRecipeTrustInfo</key>
+	<dict>
+		<key>non_core_processors</key>
+		<dict/>
+		<key>parent_recipes</key>
+		<dict>
+			<key>com.github.dataJAR-recipes.download.Figma</key>
+			<dict>
+				<key>git_hash</key>
+				<string>f4813d7e69e7bfb064d7a8d1c85c9c2c9290f264</string>
+				<key>path</key>
+				<string>~/Library/AutoPkg/RecipeRepos/com.github.autopkg.dataJAR-recipes/Figma/Figma.download.recipe</string>
+				<key>sha256_hash</key>
+				<string>1dc83f36648a1437a3f06bf52222733d07fd8b2b8679c2f9f4f1b331a04f1393</string>
+			</dict>
+			<key>com.github.dataJAR-recipes.munki.Figma</key>
+			<dict>
+				<key>git_hash</key>
+				<string>7f2d853e594ffa778011b5f71e561f0ad9cc43bd</string>
+				<key>path</key>
+				<string>~/Library/AutoPkg/RecipeRepos/com.github.autopkg.dataJAR-recipes/Figma/Figma.munki.recipe</string>
+				<key>sha256_hash</key>
+				<string>5d3c5b99df1c1d34f4e155332ae9121c2c8d8ec98bcf7b9fda4090a730808032</string>
+			</dict>
+		</dict>
+	</dict>
+</dict>
+</plist>
+```
+
+
