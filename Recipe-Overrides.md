@@ -194,6 +194,7 @@ Apps which are not compiled to be Universal (working on both Apple Silicon and I
 - The resulting `pkginfo` file will need to contain the `supported_architectures` array indicating which architecture types this recipe supports.
     - The `name` value in the munki pkginfo should be the same for both architectures. Munki will handle which `pkginfo` to use based on the `supported_architectures` array. This way, you will only need to add one `name` to your manifests.
 - The URL for the download recipe will need to be different for each architecture. Check the download.recipe to see if the author has provided helpful hints and a default in the munki.recipe.
+     - Some vendors may us `arm64` and `x86_64` in their download URLs and some may not. Be aware that you may need to change one override key or multiple depending on how the URLs and recipes are constructed.
 - Changing the `identifier` for each override file will allow AutoPkg to properly cache downloads.
      - E.g. `local.munki.AppName.arm64` and `local.munki.AppName.x86_64`
 - You may want to make the `MUNKI_REPO_SUBDIR` different for each override.
