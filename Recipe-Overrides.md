@@ -198,7 +198,7 @@ Apps which are not compiled to be Universal (working on both Apple Silicon and I
      - E.g. `local.munki.AppName.arm64` and `local.munki.AppName.x86_64`
 - You may want to make the `MUNKI_REPO_SUBDIR` different for each override.
 
-Below is an example of an `arm64` override. To make this work as an `x86-64` override, we would want to change:
+Below is an example of an `arm64` override. To make this work as an `x86_64` override, we would want to change:
 - The `Identifier` key value
 - The `ARCH` key value
 - The `MUNKI_REPO_SUBDIR` key value
