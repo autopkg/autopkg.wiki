@@ -8,7 +8,7 @@ Here are links to some additional resources surrounding AutoPkg and related tool
 * [Der Flounder](https://derflounder.wordpress.com/category/autopkg/) – Rich Trouton, since 2013
 * [Mac Labs Blog](https://maclabs.jazzace.ca) – Anthony Reimer, since 2014 (AutoPkg posts marked with 📦)
 * [Subject: Mac](https://grahamrpugh.com/archives/index.html) – Graham Pugh, since 2015
-* [Alan Siu's Blog](https://www.alansiu.net/tag/autopkg/) – Alan Siu, since 2019
+* [Alan Siu's Blog](https://www.alansiu.net/tag/autopkg/) – Alan Siu, since 2015
 * [MacBlog](https://www.macblog.org) – Matthew Warren, since 2019
 * [The Macintosh Guy](https://macintoshguy.wordpress.com/?s=autopkg&submit=Search) – Tony Williams, since 2020
 * [apizz - Yet another Mac admin blog](https://aporlebeke.wordpress.com/tag/autopkg/) – AP Orlebeke, since 2020
