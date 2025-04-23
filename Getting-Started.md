@@ -8,9 +8,10 @@ AutoPkg is distributed as an installer package, and it's recommended to also ins
 
 ### Install AutoPkg
 
-Install the [latest pkg release](https://github.com/autopkg/autopkg/releases/latest). This will also install and load a LaunchDaemon used by AutoPkg's packaging component. This allows AutoPkg to build packages without requiring root privileges. Note that the pkg installer is unsigned, so if you install via double-clicking the pkg in the Finder, you will get a message stating that it cannot be opened. Here is the message as seen in macOS Sonoma:
+Install the [latest pkg release](https://github.com/autopkg/autopkg/releases/latest). This will also install and load a LaunchDaemon used by AutoPkg's packaging component. This allows AutoPkg to build packages without requiring root privileges. Note that the pkg installer is unsigned, so if you install via double-clicking the pkg in the Finder, you will get a message stating that it cannot be opened. Here is the message as seen in macOS Sonoma and macOS Sequoia respectively:
 
-<img width="260" alt="AutoPkg Gatekeeper message" src="https://github.com/autopkg/autopkg/assets/4193278/ba05da45-8563-45c8-9540-a32a19f16575">
+<img width="260" alt="AutoPkg Gatekeeper message in Sonoma" src="https://github.com/autopkg/autopkg/assets/4193278/ba05da45-8563-45c8-9540-a32a19f16575"> <img width="260" alt="AutoPkg Gatekeeper message in Sequoia" src="https://github.com/user-attachments/assets/b6ee2984-7ff1-4fe8-91bd-8c4d8f156247">
+
 
 The most reliable way to avoid this is to run the Installer app via its command line interface (admin privileges are required): `sudo /usr/sbin/installer -pkg /path/to/Autopkg-#.#.#.pkg -target /`.
 
