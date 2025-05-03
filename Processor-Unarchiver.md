@@ -20,7 +20,7 @@ Archive decompressor for zip and common tar-compressed formats.
 - **USE\_PYTHON\_NATIVE\_EXTRACTOR:**
     - **required:** False
     - **description:** Controls whether or not Unarchiver extracts the archive with native Python code, or calls out to a platform specific utility. The default is determined on a platform specific basis. Currently, this means that on macOS platform utilities are used, and otherwise Python is used.
-    - **default:** True
+    - **default:** False
 
 ## Output Variables
 
