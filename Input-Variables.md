@@ -11,6 +11,12 @@ Here are some commonly-used Input variables:
   <tr><td>pkginfo</td><td>Munki</td><td>This is a dict containing any "template" pkginfo data that should be used by Munki-related processors. This is the place to make any site-specific customizations to the pkginfo (catalogs, postinstall_scripts, unattended_install, etc.). The most sophisticated processors for certain recipes may still later merge in additional keys specific to the update.</td></tr>
 </table>
 
+#### Input variables from environment variables
+
+Input variables can also be sourced from environment variables, not just recipe overrides. You can do this by setting an environment variable with the same exact name/case as an input variable, plus a prefix of `AUTOPKG_`. This may be useful for secrets or any values you don't want to write directly in a recipe or override.
+
+For example, if you wanted to override `MUNKI_REPO_SUBDIR` via an environment variable, you would set `AUTOPKG_MUNKI_REPO_SUBDIR` with the value that you wanted
+
 ## Casing conventions
 
 Most Input variables should follow the all-upper-case naming convention. This is an indicator that the variable will be used in variable substitution, possibly in multiple places, later in the recipe.
