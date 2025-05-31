@@ -15,7 +15,9 @@ Here are some commonly-used Input variables:
 
 Input variables can also be sourced from environment variables, not just recipe overrides. You can do this by setting an environment variable with the same exact name/case as an input variable, plus a prefix of `AUTOPKG_`. This may be useful for secrets or any values you don't want to write directly in a recipe or override.
 
-For example, if you wanted to override `MUNKI_REPO_SUBDIR` via an environment variable, you would set `AUTOPKG_MUNKI_REPO_SUBDIR` with the value that you wanted
+For example, if you wanted to override `MUNKI_REPO_SUBDIR` via an environment variable, you would set `AUTOPKG_MUNKI_REPO_SUBDIR` with the value that you wanted.
+
+You can then subsequently use the variable within variable substitution as normal: `%MUNKI_REPO_SUBDIR%`. Note: you shouldn't include the prefix during substitution. 
 
 ## Casing conventions
 
