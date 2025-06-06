@@ -66,7 +66,7 @@ You can create arbitrary variables in the Input dict that are not otherwise defi
 
 One use of this is to create a kind of constant that gets used in other Input variables. This can be done by the recipe author or by the user in the override. Here is a simple example:
 
-A recipe defines the Input variables `NAME`, `PKG`, and `POLICY_NAME`. The title being deployed brands the app with a year (e.g., Adobe Photoshop 2025). Rather than type the year into each variable that needs it (increasing the possibility of an editing error each year), a new variable `RECIPE_YEAR` is added to the override and variable substitution is used (`%VERSION_YEAR%`) in the variable values that need it.
+A recipe defines the Input variables `NAME`, `PKG`, and `POLICY_NAME`. The title being deployed brands the app with a year (e.g., Adobe Photoshop 2025). Rather than type the year into each variable that needs it (increasing the possibility of an editing error each year), a new variable `VERSION_YEAR` is added to the override and variable substitution is used (`%VERSION_YEAR%`) in the variable values that need it.
 
 ```xml
 	<key>Input</key>
