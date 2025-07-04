@@ -36,3 +36,22 @@ If you're contributing relatively minor changes to AutoPkg, you probably do not 
     ...etc...
     ```
 
+## Code coverage
+
+An alternate method to run unit tests while capturing test coverage information is as follows:
+
+1. `cd` to the root level of the repo.
+
+1. Run unit tests:
+
+        /usr/local/autopkg/python -m coverage run -m unittest discover -vs Code
+
+1. Generate code coverage reports:
+
+        /usr/local/autopkg/python -m coverage report
+        /usr/local/autopkg/python -m coverage html
+        /usr/local/autopkg/python -m coverage xml
+
+This requires the `coverage` module to be installed in your AutoPkg Python environment, which you can do with:
+
+    /usr/local/autopkg/python -m pip install -U coverage
