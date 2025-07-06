@@ -35,11 +35,11 @@ This is meant to be a pure python replacement for URLDownloader
 - **COMPUTE\_HASHES:**
     - **required:** False
     - **default:** False
-    - **description:** Local path to the pkg/dmg we'd otherwise download. If provided, the download is skipped and we just use this package or disk image.
+    - **description:** Determine whether to compute md5, sha1, and sha256 hashes of the downloaded file.
 - **HEADERS\_TO\_TEST:**
     - **required:** False
     - **default:** ['ETag', 'Last-Modified', 'Content-Length']
-    - **description:** Local path to the pkg/dmg we'd otherwise download. If provided, the download is skipped and we just use this package or disk image.
+    - **description:** List of HTTP headers to compare against the previous download to detect changes. If 'CHECK\_FILESIZE\_ONLY' is enabled, this list is overridden to ['Content-Length'] only.
 
 ## Output Variables
 - **pathname:**
