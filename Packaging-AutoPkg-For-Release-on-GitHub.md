@@ -1,6 +1,6 @@
 AutoPkg is packaged using an [AutoPkg recipe](https://github.com/autopkg/recipes/blob/master/AutoPkg/AutoPkgGitMaster.pkg.recipe), which uses as its source a zipball downloaded from the tip of GitHub master branch.
 
-The process below is now automated with a [script](https://github.com/autopkg/autopkg/blob/master/Scripts/make_new_release.py), but still follows the same steps. Releases should be normally be done using this release script as opposed to manually.
+Much of the process below is automated with a [script](https://github.com/autopkg/autopkg/blob/master/Scripts/make_new_release.py). Releases should be normally be done using this release script as opposed to manually.
 
 **NOTE**: Prior to beginning these steps, ensure you have run through the AutoPkg [[unit tests|Running Unit Tests]] successfully.
 
