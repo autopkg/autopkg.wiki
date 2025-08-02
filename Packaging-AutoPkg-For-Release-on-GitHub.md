@@ -4,6 +4,10 @@ Much of the process below is automated with a [script](https://github.com/autopk
 
 **NOTE**: Prior to beginning these steps, ensure you have run through the AutoPkg [[unit tests|Running Unit Tests]] successfully.
 
+## Running unit tests before a new release
+
+Verify [unit tests](https://github.com/autopkg/autopkg/wiki/Running-Unit-Tests) all pass before releases. Additionally, consider whether any new features should have corresponding unit tests added.
+
 ## Updating the wiki before a new release
 
 The wiki documentation should be updated for every release, and there is a [script](https://github.com/autopkg/autopkg/blob/master/Scripts/generate_processor_docs.py) that will do this. It pulls the version from the same AutoPkg checkout and puts this in the commit note, so it is best to update the wiki immediately _before_ running the release build script steps below.
