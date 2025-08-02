@@ -2,11 +2,9 @@ AutoPkg is packaged using an [AutoPkg recipe](https://github.com/autopkg/recipes
 
 Much of the process below is automated with a [script](https://github.com/autopkg/autopkg/blob/master/Scripts/make_new_release.py). Releases should be normally be done using this release script as opposed to manually.
 
-**NOTE**: Prior to beginning these steps, ensure you have run through the AutoPkg [[unit tests|Running Unit Tests]] successfully.
-
 ## Running unit tests before a new release
 
-Verify [unit tests](https://github.com/autopkg/autopkg/wiki/Running-Unit-Tests) all pass before releases. Additionally, consider whether any new features should have corresponding unit tests added.
+Verify [[unit tests|Running Unit Tests]] all pass before releases. Additionally, consider whether any new features should have corresponding unit tests added.
 
 ## Updating the wiki before a new release
 
