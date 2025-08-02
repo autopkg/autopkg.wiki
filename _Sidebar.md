@@ -49,6 +49,7 @@
       * [[FileCreator|Processor-FileCreator]]
       * [[FileFinder|Processor-FileFinder]]
       * [[FileMover|Processor-FileMover]]
+      * [[FindAndReplace|Processor-FindAndReplace]]
       * [[FlatPkgPacker|Processor-FlatPkgPacker]]
       * [[FlatPkgUnpacker|Processor-FlatPkgUnpacker]]
       * [[GitHubReleasesInfoProvider|Processor-GitHubReleasesInfoProvider]]
