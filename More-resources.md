@@ -21,7 +21,7 @@ Listed in reverse chronological order
 
 * [Running AutoPkg in Github Actions](https://engineering.gusto.com/running-autopkg-in-github-actions/) – Gusto Engineering (William Theaker), 2021
 * [A beginner's guide to using AutoPkg with GitLab Runner](https://grahamrpugh.com/2020/07/10/gitlab-runner-and-autopkg.html) - Graham Pugh, 2020
-* [AutoPkg & munki ou comment gérer correctement votre catalogue logiciel](http://blog.inig-services.com/archives/1621) - Yoann Gini, 2014
+* [AutoPkg & munki ou comment gérer correctement votre catalogue logiciel](https://web.archive.org/web/20151001072211/http://blog.inig-services.com/archives/1621) - Yoann Gini, 2014
 * [AutoPkg change notifications](https://seankaiser.com/blog/2013/12/16/autopkg-change-notifications/) - Sean Kaiser, 2013
 * [AutoPkg and Jenkins under one admin account](https://swytechnotes.wordpress.com/2013/10/21/autopkg-and-jenkins-under-one-admin-account/) - Steve Yuroff, 2013
 
