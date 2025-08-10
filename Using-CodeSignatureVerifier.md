@@ -47,7 +47,7 @@ Also notice the processors placement after an `EndOfCheckPhase` step below, so t
 Please note that even getting valid output from one part of an application does not guarantee all resources that are part of it will pass verification.
 
 #### Adding package installer (.pkg) verification to your recipe
-To check for a valid signature from a _package_, run this command: `pkgutil --check-signature /path/to/pkg` and fit it into [this format](https://github.com/autopkg/recipes/blob/master/MSOfficeUpdates/MSOffice2011Updates.download.recipe#L51-L65) (assuming, as in the example, it's pulled down from the vendor in a DMG, and therefore the `pathname` can essentially point to its mount):
+To check for a valid signature from a _package_, run this command: `pkgutil --check-signature /path/to/pkg` and fit it into [this format](https://github.com/autopkg/recipes/blob/1ee7e469866f172ef5d16f147724cb4434f8b001/GoogleChrome/GoogleChromePkg.download.recipe#L35-L49) (assuming, as in the example, it's pulled down from the vendor in a DMG, and therefore the `pathname` can essentially point to its mount):
 
 ```
 <dict>   
