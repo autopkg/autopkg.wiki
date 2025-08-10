@@ -6,7 +6,7 @@ Another important role for recipe overrides is storing [recipe parent trust info
 
 ## Getting info
 
-Run `autopkg info [name](recipe)` to print out some useful info about the recipe:
+Run `autopkg info recipe` to print out some useful info about the recipe:
 
 ```
 Description:         Downloads Firefox disk image and imports into Munki.
