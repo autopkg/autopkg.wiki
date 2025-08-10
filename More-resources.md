@@ -42,14 +42,14 @@ Listed in reverse chronological order (⭐️ = Important):
 * [Things I Learned from the AutoPkg Maintainers](https://youtu.be/J2OKjsqhRZk) - Anthony Reimer, Mac Admins Campfire Sessions 2020
 * [Writing and Understanding AutoPkg Recipes](https://youtu.be/Pmm__UGbctg) - Anthony Reimer, MacTech Conference 2019
 * ⭐️ [AutoPkg 2020](https://docs.macsysadmin.se/2019/video/Day3Session4.mp4) - Greg Neagle, MacSysAdmin 2019
-* [AutoPkg Level-Up](https://youtube.com/watch?v=BI10WWrgG2A) - Anthony Reimer, Mac Admins at Penn State 2018
+* [AutoPkg Level-Up](https://youtu.be/BI10WWrgG2A) - Anthony Reimer, Mac Admins at Penn State 2018
 * [Getting All the Apps to Devices: When and How We Use Patch, AutoPkg, and VPP Together](https://www.jamf.com/resources/videos/getting-all-the-apps-to-devices-when-and-how-we-use-patch-autopkg-and-vpp-t/) - Ben Toms and John Miller, Jamf Nation User Conference 2017
-* ⭐️ [How (Not) To Do Bad Things With AutoPkg](https://youtube.com/watch?v=LnvQmLcDF8w) - Elliot Jordan, Mac Admins at Penn State 2017; earlier versions include [MacDevOpsYVR 2016](https://www.youtube.com/watch?v=Q_cvgGtJ71M) and [MacAD.UK (GitHub repo)](https://github.com/homebysix/how-not-to-do-bad-things-with-autopkg)
-* [AutoPkg, Munki & You: Automating 3rd party application updates](https://youtube.com//watch?v=Sz6kDdBtJvk) - Damon Vogel, Mac Admins at Penn State 2016
-* [Writing better AutoPkg recipes with the help of Recipe Robot](https://youtube.com//watch?v=5VKDzY8bBxI) - Shea Craig and Elliot Jordan, Mac Admins at Penn State 2016
+* ⭐️ [How (Not) To Do Bad Things With AutoPkg](https://youtu.be/LnvQmLcDF8w) - Elliot Jordan, Mac Admins at Penn State 2017; earlier versions include [MacDevOpsYVR 2016](https://youtu.be/Q_cvgGtJ71M) and [MacAD.UK (GitHub repo)](https://github.com/homebysix/how-not-to-do-bad-things-with-autopkg)
+* [AutoPkg, Munki & You: Automating 3rd party application updates](https://youtu.be/Sz6kDdBtJvk) - Damon Vogel, Mac Admins at Penn State 2016
+* [Writing better AutoPkg recipes with the help of Recipe Robot](https://youtu.be/5VKDzY8bBxI) - Shea Craig and Elliot Jordan, Mac Admins at Penn State 2016
 * [Using AutoPkg for Windows Software](https://youtu.be/w4WM6M89hmg) - James Stewart and Matt Hansen, Mac Admins at Penn State 2015
 * [AutoPkg: Crowd-sourcing Mac packaging and deployment](https://docs.macsysadmin.se/2014/video/Day2Session5.mp4) - Tim Sutton and Greg Neagle, MacSysAdmin 2014
-* ⭐️ [You Oughta Check Out AutoPkg](https://www.youtube.com/watch?v=mqK-MAEZekI) - Greg Neagle, Mac Admins at Penn State 2014
+* ⭐️ [You Oughta Check Out AutoPkg](https://youtu.be/mqK-MAEZekI) - Greg Neagle, Mac Admins at Penn State 2014
 * [Managing Updates - The Next Level](https://docs.macsysadmin.se/2013/2013doc.html) - Greg Neagle, MacSysAdmin 2013
 
 ### Community tools
