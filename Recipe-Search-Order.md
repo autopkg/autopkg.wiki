@@ -20,4 +20,4 @@ The recipe search directories are set in four possible ways:
 
 ### Finding the actual recipe
 
-See the [[Recipe naming conventions|recipe naming conventions]] details page.
+See the [[Recipe naming conventions]] details page.
