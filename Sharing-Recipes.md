@@ -69,7 +69,7 @@ Occasionally, recipe authors decide not to continue maintaining recipes for a sp
 
 ## Executive decisions
 
-One benefit of AutoPkg's system of shared repositories is some degree of central oversight. The [owners of the AutoPkg organization](https://github.com/orgs/autopkg/people?utf8=✓&query=role%3Aowner) reserve the right to take action without warning on shared repositories. This may include merging pull requests on the repo owner's behalf, modifying recipes/processors to resolve community-reported errors, and consolidation of recipes/processors that serve identical functions. In very rare cases, the AutoPkg org owners may choose to remove entire repositories if deemed necessary.
+One benefit of AutoPkg's system of shared repositories is some degree of central oversight. The [owners of the AutoPkg organization](https://github.com/orgs/autopkg/people?utf8=%E2%9C%93&query=role%3Aowner) reserve the right to take action without warning on shared repositories. This may include merging pull requests on the repo owner's behalf, modifying recipes/processors to resolve community-reported errors, and consolidation of recipes/processors that serve identical functions. In very rare cases, the AutoPkg org owners may choose to remove entire repositories if deemed necessary.
 
 ## No warranty
 
