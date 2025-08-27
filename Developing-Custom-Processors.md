@@ -31,7 +31,7 @@ class SampleSharedProcessor(Processor):
     }
 
     def main(self):
-        // do stuff here
+        # do stuff here
         print("My custom processor!")
 
 
