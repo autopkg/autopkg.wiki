@@ -119,6 +119,6 @@ The value listed as "True" in this example can be any non-empty value.
 
 If you only want to disable the CodeSignatureVerification processor part for a single run, you can specify that option like this:
 
-```
+```sh
 autopkg run -k DISABLE_CODE_SIGNATURE_VERIFICATION=1 [recipename]`
 ```

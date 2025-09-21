@@ -41,7 +41,7 @@ If there is trust information stored for a recipe, it is automatically verified 
 
 By default, if a recipe override does not have any trust info stored (or you attempt to run a shared recipe without an override), it will run after printing a brief warning.
 
-```
+```sh
 autopkg run MakeCatalogs.munki
 Processing MakeCatalogs.munki...
 WARNING: MakeCatalogs.munki is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
@@ -49,13 +49,13 @@ WARNING: MakeCatalogs.munki is missing trust info and FAIL_RECIPES_WITHOUT_TRUST
 
 You can make AutoPkg refuse to run shared recipes that do not have any trust info by setting FAIL_RECIPES_WITHOUT_TRUST_INFO. You can do that in AutoPkg's preferences:
 
-```
+```sh
 defaults write com.github.autopkg FAIL_RECIPES_WITHOUT_TRUST_INFO -bool YES
 ```
 
 or at the command-line using the `-k`flag:
 
-```
+```sh
 autopkg run OracleJava10.munki -k FAIL_RECIPES_WITHOUT_TRUST_INFO=yes
 ```
 
@@ -63,13 +63,13 @@ Enabling this setting will also cause any recipe that has changed since trust wa
 
 Note: If you have enabled FAIL_RECIPES_WITHOUT_TRUST_INFO using AutoPkg's preferences, you cannot override that setting when running a recipe from the command line using `-k FAIL_RECIPES_WITHOUT_TRUST_INFO=no`. If you wish to turn off strict trust verification for a short while (e.g., while testing new or changed recipes), you may either disable the appropriate AutoPkg preference for the duration required:
 
-```
+```sh
 defaults write com.github.autopkg FAIL_RECIPES_WITHOUT_TRUST_INFO -bool NO
 ```
 
 or use the `--ignore-parent-trust-verification-errors` option from the command line on each run:
 
-```
+```sh
 autopkg run --ignore-parent-trust-verification-errors Foo.download
 ```
 

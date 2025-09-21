@@ -88,7 +88,7 @@ If the release script fails to run completely, recovering takes a few steps.
 1. Revert the Release commit.
 2. Delete the remote tag, where X.Y.Z is the version:
 
- ```
+ ```bash
  git tag -d v.X.Y.Z
  git push origin :refs/tags/vX.Y.Z
  ```

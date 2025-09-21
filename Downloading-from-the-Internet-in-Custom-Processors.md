@@ -10,7 +10,7 @@ If you want to get started, use the next section to get going quickly. If you wa
 
 Import URLGetter from autopkglib, and create a processor class that is a subclass of URLGetter:
 
-```
+```python
 from autopkglib import URLGetter
 
 class MyProcessor(URLGetter):
@@ -57,7 +57,7 @@ def main(self):
 
 When you are creating a custom processor, most of the time the class is a subclass of [Processor](https://github.com/autopkg/autopkg/blob/34874d2f1f91dadfdafaaf5aba63f8231936657f/Code/autopkglib/__init__.py#L391), such as in the [MozillaURLProvider](https://github.com/autopkg/recipes/blob/25518b9b761f943d4c567fcb0944561b32ca3b89/Mozilla/MozillaURLProvider.py#L42):
 
-```
+```python
 from autopkglib import Processor
 
 class MozillaURLProvider(Processor):
@@ -65,7 +65,7 @@ class MozillaURLProvider(Processor):
 
 By using `URLGetter` as the base class, you inherit access to all of URLGetter's class methods - such as those listed above, like `download()` and `download_to_file()`. For example, [BareBonesURLProvider in autopkg-recipes](https://github.com/autopkg/recipes/blob/master/Barebones/BarebonesURLProvider.py#L20-L33) does this:
 
-```
+```python
 from autopkglib import ProcessorError
 from autopkglib.URLGetter import URLGetter
 
