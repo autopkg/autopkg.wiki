@@ -10,7 +10,7 @@ There are tasks that recipe writers have found helpful when handling management 
 | LANRev        | [LANRevImporter](https://github.com/jbaker10/LANrevImporter/blob/master/LANrevImporter.py) |
 | BigFix        | [AutoPkgBESEngine](https://github.com/CLCMacTeam/AutoPkgBESEngine)|
 | SCCM          | [CmmacCreator](https://github.com/autopkg/cgerke-recipes/blob/214cfd3ec5f8b3b30cab55538cc3dfc6fa67af54/SharedProcessors/CmmacCreator.py) |
-| Intune        | [IntuneUploader](https://github.com/almenscorner/intune-uploader/tree/main)
+| Intune        | [IntuneUploader](https://github.com/almenscorner/intune-uploader/tree/main) |
 | Kandji        | [KAPPA](https://github.com/kandji-inc/KAPPA?tab=readme-ov-file#usage) |
 | Workspace ONE | [WorkSpaceOneImporter](https://github.com/codeskipper/WorkSpaceOneImporter) |
 
