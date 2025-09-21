@@ -1,8 +1,8 @@
-# Automatic build (if the requirements.txt file works correctly)
+# Automatic build (if the `requirements.txt` file works correctly)
 
 1. Clone <https://github.com/gregneagle/relocatable-python>
 2. You will need some version of Python 3 already installed to use this. Either use the one from CLI Tools, or use Munki's Python. This example will use Munki's python.
-3. Call "make_relocatable_python.py" using Python 3, passing in AutoPkg's requirements.txt file:
+3. Call `make_relocatable_python.py` using Python 3, passing in AutoPkg's `requirements.txt` file:
 
     ```bash
     /usr/local/munki/munki-python make_relocatable_python_framework.py --pip-requirements=autopkg/requirements.txt --upgrade-pip --os-version=11 --python-version=3.10.4
@@ -12,7 +12,7 @@
 
 1. Clone <https://github.com/gregneagle/relocatable-python>
 2. You will need some version of Python 3 already installed to use this. Either use the one from CLI Tools, or use Munki's Python. This example will use Munki's python.
-3. Call "make_relocatable_python.py" using Python 3 with no requirements file file:
+3. Call `make_relocatable_python.py` using Python 3 with no requirements file file:
 
     ```bash
     /usr/local/munki/munki-python make_relocatable_python_framework.py --upgrade-pip --os-version=11 --python-version=3.10.4 --cache
@@ -24,7 +24,7 @@
     cd Python.framework/Versions/current/bin
     ```
 
-5. Install the listed requirements in the requirements.txt file with pip:
+5. Install the listed requirements in the `requirements.txt` file with pip:
 
     ```bash
     ./pip3 install pyobjc xattrs X Y Z...
@@ -54,7 +54,7 @@
     generateDS==2.35.24; sys_platform == 'win32'
     ```
 
-8. To make it Universal, we have to add this to the new requirements.txt:
+8. To make it Universal, we have to add this to the new `requirements.txt`:
 
     ```text
     --no-binary :all:
@@ -101,7 +101,7 @@
     % autopkg run Firefox.download
     ```
 
-12. Test a build using AutoPkgGitMaster.pkg:
+12. Test a build using `AutoPkgGitMaster.pkg`:
 
     ```bash
     % autopkg run AutoPkgGitMaster.pkg -vvvv -k PYTHON_VERSION=3.10.4 -k REQUIREMENTS_FILENAME=new_requirements.txt

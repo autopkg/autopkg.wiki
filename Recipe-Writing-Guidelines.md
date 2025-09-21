@@ -20,7 +20,7 @@ Custom processors are written in Python. There is not yet documentation for writ
 
 A number of the recipes in the AutoPkg [recipes repo](https://github.com/autopkg/recipes) have both `.munki` and `.pkg` variants. Because both recipes need to first download the software that's going to be later processed, it's possible to define the download steps in one place as a "parent recipe", by setting the identifier of the parent recipe in the `ParentRecipe` top-level key in the recipe. The parent recipe's steps will run before the child recipe's.
 
-A recipe may have a ParentRecipe, and that parent recipe may have a ParentRecipe of its own. For example, you could have one recipe (Foo.download.recipe) that downloads an item, a child recipe (Foo.pkg.recipe) that repackages the item, and child of that recipe (Foo.munki.recipe) that imports the pkg into your Munki repo.
+A recipe may have a ParentRecipe, and that parent recipe may have a ParentRecipe of its own. For example, you could have one recipe (`Foo.download.recipe`) that downloads an item, a child recipe (`Foo.pkg.recipe`) that repackages the item, and child of that recipe (`Foo.munki.recipe`) that imports the pkg into your Munki repo.
 
 There's no rule that your recipe(s) must be broken down into parent/child recipes if you only plan to ever use them with Munki, but by separating the tasks up front you make it easier should you or anyone else wish to add another variant to a recipe (for example, importing into some other software management system).
 
