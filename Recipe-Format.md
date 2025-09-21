@@ -115,11 +115,11 @@ See the following URLs for more info:
 </plist>
 ```
 
-### Input
+### Input (Firefox.download)
 
 Under `Input`, there are certain conventional variables present in all recipes, such as `NAME` (more on these in a separate page). Others are recipe-specific (or in this case, Mozilla-specific): `RELEASE` and `LOCALE`. The latter two correspond to the release branch and language version, respectively. The purpose of and possible values for these parameters should be described in the `Description` key for the recipe.
 
-### Process
+### Process (Firefox.download)
 
 Let's examine the `Process` section. Each item in the array should contain two keys: `Processor`, the name of a processor, and `Arguments`, values for any arguments supported by the processor.
 
@@ -255,13 +255,13 @@ Since this recipe builds upon Firefox.download, rather than duplicating it here,
 
 Let's look at **Input** and **Process** to understand how these modify the parent recipe.
 
-### Input
+### Input (Firefox.munki)
 
 **MUNKI_REPO_SUBDIR** is added to the Input dictionary; it specifies the subdirectory of the Munki repo in which to import the item; this is equivalent to the the `--subdirectory` option to the `makepkginfo` and `munkiimport` commands.
 
 **pkginfo** is an input variable used by the MunkiImporter processor. We define it in the Input dictionary so it can by overridden by others who might want to customize some elements.
 
-### Process
+### Process (Firefox.munki)
 
 All of the steps of the parent recipe are performed first: **MozillaURLProvider** finds the URL to the latest version of Firefox, and **URLDownloader** downloads it. One of the output variables of the **URLDownloader** step is `pathname`, which is the path to the downloaded item. This variable is used in the **CodeSignatureVerifier** step via [string substitution](#string-substitution) to help locate the app whose code signature is to be verified.
 
