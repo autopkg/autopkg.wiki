@@ -16,18 +16,23 @@ It can also take a `--recipe-list` option (or simply `-l`) pointing to a plain t
 
 In both cases, all downloads and imports will be performed in one operation and the summary will include all recipes:
 
-    % autopkg run Firefox.munki BBEdit.munki VLC.munki
-    Processing Firefox.munki...
-    Processing BBEdit.munki...
-    Processing VLC.munki...
-    Processing MakeCatalogs.munki...
+```bash
+% autopkg run Firefox.munki BBEdit.munki VLC.munki
+```
 
-    The following new items were imported into Munki:
-        Name     Version  Catalogs  Pkginfo Path                     Pkg Repo Path                  Icon Repo Path
-        ----     -------  --------  ------------                     -------------                  --------------
-        Firefox  86.0     testing   apps/firefox/Firefox-86.0.plist  apps/firefox/Firefox-86.0.dmg
-        BBEdit   13.5.4   testing   apps/BBEdit/BBEdit-13.5.4.plist  apps/BBEdit/BBEdit-13.5.4.dmg
-        VLC      3.0.12   testing   apps/VLC/VLC-3.0.12.plist        apps/VLC/VLC-3.0.12.dmg
+```console
+Processing Firefox.munki...
+Processing BBEdit.munki...
+Processing VLC.munki...
+Processing MakeCatalogs.munki...
+
+The following new items were imported into Munki:
+    Name     Version  Catalogs  Pkginfo Path                     Pkg Repo Path                  Icon Repo Path
+    ----     -------  --------  ------------                     -------------                  --------------
+    Firefox  86.0     testing   apps/firefox/Firefox-86.0.plist  apps/firefox/Firefox-86.0.dmg
+    BBEdit   13.5.4   testing   apps/BBEdit/BBEdit-13.5.4.plist  apps/BBEdit/BBEdit-13.5.4.dmg
+    VLC      3.0.12   testing   apps/VLC/VLC-3.0.12.plist        apps/VLC/VLC-3.0.12.dmg
+```
 
 You can also use the `list-recipes` verb to output a list of all recipes that were found:
 

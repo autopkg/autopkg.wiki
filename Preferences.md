@@ -2,7 +2,9 @@
 
 The following preferences can be set to customize behavior of autopkg. All use the domain `com.github.autopkg`, so to set, for example, the cache directory to an alternate location:
 
-`defaults write com.github.autopkg CACHE_DIR /path/to/cache/dir`
+```bash
+defaults write com.github.autopkg CACHE_DIR /path/to/cache/dir
+```
 
 ## Supported preferences
 
@@ -34,7 +36,8 @@ This does not replace or extend the behavior of overrides or passing in input va
 ## Converting existing preferences into an external file
 
 The easiest way to test this is to simply copy your existing AutoPkg preferences plist somewhere else:
-```
+
+```bash
 $ cp ~/Library/Preferences/com.github.autopkg.plist ~/autopkg_prefs.plist
 $ defaults delete com.github.autopkg
 $ autopkg repo-list --prefs ~/autopkg_prefs.plist

@@ -9,7 +9,8 @@ All processors are structured the same basic way:
 * If you want to be able to execute a processor standalone (and not just within the context of running a recipe), you need to run `execute_shell()` at the bottom of the file
 
 Look at the [Sample Custom Processor](https://github.com/autopkg/recipes/blob/master/SampleSharedProcessor/SampleSharedProcessor.py), which is a good example of the boilerplate:
-```
+
+```python
 from autopkglib import Processor, ProcessorError
 
 __all__ = ["SampleSharedProcessor"]
@@ -56,7 +57,8 @@ If the custom processor is in the same folder as the recipe, you can just use cl
 
 Example: recipes/Mozilla
 [Firefox.download](https://github.com/autopkg/recipes/blob/master/Mozilla/Firefox.download.recipe) uses a custom processor [MozillaURLProvider](https://github.com/autopkg/recipes/blob/master/Mozilla/MozillaURLProvider.py). The processor invocation within the recipe [looks like this](https://github.com/autopkg/recipes/blob/master/Mozilla/Firefox.download.recipe#L29-L41):
-```
+
+```xml
         <dict>
             <key>Arguments</key>
             <dict>
@@ -107,7 +109,8 @@ export PYTHONPATH=/Library/AutoPkg
 ```
 
 ##### Sample Output
-```
+
+```xml
 AppleSupportDownloadInfoProvider: Article URL: https://support.apple.com/kb/DL1888
 AppleSupportDownloadInfoProvider: Download URL: https://support.apple.com/downloads/DL1888/en_US/&
 AppleSupportDownloadInfoProvider: Full URL: https://updates.cdn-apple.com/2019/cert/041-88763-20191011-6e70f498-9d39-420c-b11b-b252b17233e2/HewlettPackardPrinterDrivers.dmg
