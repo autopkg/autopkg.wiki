@@ -89,7 +89,7 @@ See [Processor Locations](https://github.com/autopkg/autopkg/wiki/Processor-Loca
 
 The Processor class comes with the convenience function `execute_shell()`. This function allows you to run a processor as a standalone script via the command line, which is helpful when developing, testing, or debugging a custom processor.
 
-##### Sample Usage - Plist input
+### Sample Usage - Plist input
 
 ```zsh
 # Set processor required variables in the plist
@@ -106,7 +106,7 @@ export PYTHONPATH=/Library/AutoPkg
 /Library/AutoPkg/Python3/Python.framework/Versions/Current/bin/python3 ${HOME}/src/autopkg/n8felton-recipes/SharedProcessors/AppleSupportDownloadInfoProvider.py < /tmp/processor.plist
 ```
 
-##### Sample Usage - Command line arguments/variables
+### Sample Usage - Command line arguments/variables
 
 ```zsh
 # Ensure your PYTHONPATH includes the AutoPkg libraries
@@ -118,7 +118,7 @@ export PYTHONPATH=/Library/AutoPkg
 # Press CTRL-D to send EOF to Python waiting for stdin input. (Improvement for later).
 ```
 
-##### Sample Output
+### Sample Output
 
 ```xml
 AppleSupportDownloadInfoProvider: Article URL: https://support.apple.com/kb/DL1888

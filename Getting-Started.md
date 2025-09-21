@@ -158,7 +158,7 @@ Each line of status above is prefixed with a "processor", which are a list of ta
 
 The verbosity level can be increased to expose more internal data.
 
-#### Trust info warnings ####
+### Trust info warnings
 
 You may also notice warnings about missing trust info. Here's one from the example run above:
 
