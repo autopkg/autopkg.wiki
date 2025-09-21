@@ -95,7 +95,6 @@ Input values:
     IDENTIFIER = "com.github.autopkg.pkg.googlechrome";
     NAME = GoogleChrome;
 ```
-```
 
 ## Running a recipe
 
@@ -162,9 +161,11 @@ The verbosity level can be increased to expose more internal data.
 
 #### Trust info warnings ####
 You may also notice warnings about missing trust info. Here's one from the example run above:
+
+```console
+WARNING: /Users/gneagle/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
 ```
-    WARNING: /Users/gneagle/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
-```
+
 Those warnings are only warnings and won't stop the AutoPkg recipe from running. That said, it is more secure to make a recipe override and update trust info for recipes. More details at [AutoPkg and recipe parent trust info](https://github.com/autopkg/autopkg/wiki/AutoPkg-and-recipe-parent-trust-info)  
 If you want to silence those warnings now, you can record trust info for the GoogleChrome.pkg recipe by running `autopkg make-override GoogleChrome.pkg` -- but please read more about overrides and parent trust info later.
 
@@ -368,66 +369,71 @@ MozillaURLProvider
 MozillaURLProvider: Found URL https://download.mozilla.org/?product=firefox-latest-ssl&os=osx&lang=en-US
 URLDownloader
 URLDownloader: Item at URL is unchanged.
-    URLDownloader: Using existing /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/downloads/Firefox.dmg
-    EndOfCheckPhase
-    CodeSignatureVerifier
-    CodeSignatureVerifier: Mounted disk image /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/downloads/Firefox.dmg
-    CodeSignatureVerifier: Using path '/private/tmp/dmg.3hJzxP/Firefox.app' matched from globbed '/private/tmp/dmg.3hJzxP/Firefox*.app'.
-    CodeSignatureVerifier: Verifying code signature...
-    CodeSignatureVerifier: Deep verification enabled...
-    CodeSignatureVerifier: Strict verification not defined. Using codesign defaults...
-    CodeSignatureVerifier: /private/tmp/dmg.3hJzxP/Firefox.app: valid on disk
-    CodeSignatureVerifier: /private/tmp/dmg.3hJzxP/Firefox.app: satisfies its Designated Requirement
-    CodeSignatureVerifier: /private/tmp/dmg.3hJzxP/Firefox.app: explicit requirement satisfied
-    CodeSignatureVerifier: Signature is valid
-    MunkiImporter
-    MunkiImporter: Using repo lib: AutoPkgLib
-    MunkiImporter:         plugin: FileRepo
-    MunkiImporter:           repo: /Users/Shared/munki_repo
-    MunkiImporter: Item Firefox.dmg already exists in the munki repo as pkgs/apps/firefox/Firefox-86.0.dmg.
-    Receipt written to /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/receipts/Firefox-receipt-20210228-130655.plist
-    Processing Thunderbird.munki...
-    WARNING: Thunderbird.munki is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
-    MozillaURLProvider
-    MozillaURLProvider: Found URL https://download.mozilla.org/?product=thunderbird-latest-ssl&os=osx&lang=en-US
-    URLDownloader
-    URLDownloader: Item at URL is unchanged.
-    URLDownloader: Using existing /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/downloads/Thunderbird.dmg
-    EndOfCheckPhase
-    CodeSignatureVerifier
-    CodeSignatureVerifier: Mounted disk image /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/downloads/Thunderbird.dmg
-    CodeSignatureVerifier: Verifying code signature...
-    CodeSignatureVerifier: Deep verification enabled...
-    CodeSignatureVerifier: Strict verification not defined. Using codesign defaults...
-    CodeSignatureVerifier: /private/tmp/dmg.9lZgtt/Thunderbird.app: valid on disk
-    CodeSignatureVerifier: /private/tmp/dmg.9lZgtt/Thunderbird.app: satisfies its Designated Requirement
-    CodeSignatureVerifier: /private/tmp/dmg.9lZgtt/Thunderbird.app: explicit requirement satisfied
-    CodeSignatureVerifier: Signature is valid
-    MunkiImporter
-    MunkiImporter: Using repo lib: AutoPkgLib
-    MunkiImporter:         plugin: FileRepo
-    MunkiImporter:           repo: /Users/Shared/munki_repo
-    MunkiImporter: Item Thunderbird.dmg already exists in the munki repo as pkgs/apps/thunderbird/Thunderbird-78.8.0.dmg.
-    Receipt written to /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/receipts/Thunderbird-receipt-20210228-130713.plist
-    Processing MakeCatalogs.munki...
-    WARNING: MakeCatalogs.munki is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
-    MakeCatalogsProcessor
-    MakeCatalogsProcessor: No need to rebuild catalogs.
-    Receipt written to /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.makecatalogs/receipts/MakeCatalogs-receipt-20210228-130715.plist
+URLDownloader: Using existing /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/downloads/Firefox.dmg
+EndOfCheckPhase
+CodeSignatureVerifier
+CodeSignatureVerifier: Mounted disk image /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/downloads/Firefox.dmg
+CodeSignatureVerifier: Using path '/private/tmp/dmg.3hJzxP/Firefox.app' matched from globbed '/private/tmp/dmg.3hJzxP/Firefox*.app'.
+CodeSignatureVerifier: Verifying code signature...
+CodeSignatureVerifier: Deep verification enabled...
+CodeSignatureVerifier: Strict verification not defined. Using codesign defaults...
+CodeSignatureVerifier: /private/tmp/dmg.3hJzxP/Firefox.app: valid on disk
+CodeSignatureVerifier: /private/tmp/dmg.3hJzxP/Firefox.app: satisfies its Designated Requirement
+CodeSignatureVerifier: /private/tmp/dmg.3hJzxP/Firefox.app: explicit requirement satisfied
+CodeSignatureVerifier: Signature is valid
+MunkiImporter
+MunkiImporter: Using repo lib: AutoPkgLib
+MunkiImporter:         plugin: FileRepo
+MunkiImporter:           repo: /Users/Shared/munki_repo
+MunkiImporter: Item Firefox.dmg already exists in the munki repo as pkgs/apps/firefox/Firefox-86.0.dmg.
+Receipt written to /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/receipts/Firefox-receipt-20210228-130655.plist
+Processing Thunderbird.munki...
+WARNING: Thunderbird.munki is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
+MozillaURLProvider
+MozillaURLProvider: Found URL https://download.mozilla.org/?product=thunderbird-latest-ssl&os=osx&lang=en-US
+URLDownloader
+URLDownloader: Item at URL is unchanged.
+URLDownloader: Using existing /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/downloads/Thunderbird.dmg
+EndOfCheckPhase
+CodeSignatureVerifier
+CodeSignatureVerifier: Mounted disk image /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/downloads/Thunderbird.dmg
+CodeSignatureVerifier: Verifying code signature...
+CodeSignatureVerifier: Deep verification enabled...
+CodeSignatureVerifier: Strict verification not defined. Using codesign defaults...
+CodeSignatureVerifier: /private/tmp/dmg.9lZgtt/Thunderbird.app: valid on disk
+CodeSignatureVerifier: /private/tmp/dmg.9lZgtt/Thunderbird.app: satisfies its Designated Requirement
+CodeSignatureVerifier: /private/tmp/dmg.9lZgtt/Thunderbird.app: explicit requirement satisfied
+CodeSignatureVerifier: Signature is valid
+MunkiImporter
+MunkiImporter: Using repo lib: AutoPkgLib
+MunkiImporter:         plugin: FileRepo
+MunkiImporter:           repo: /Users/Shared/munki_repo
+MunkiImporter: Item Thunderbird.dmg already exists in the munki repo as pkgs/apps/thunderbird/Thunderbird-78.8.0.dmg.
+Receipt written to /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/receipts/Thunderbird-receipt-20210228-130713.plist
+Processing MakeCatalogs.munki...
+WARNING: MakeCatalogs.munki is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
+MakeCatalogsProcessor
+MakeCatalogsProcessor: No need to rebuild catalogs.
+Receipt written to /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.makecatalogs/receipts/MakeCatalogs-receipt-20210228-130715.plist
 
-    Nothing downloaded, packaged or imported.
+Nothing downloaded, packaged or imported.
+```
 
 This behavior keeps autopkg from re-importing the same items over and over into the Munki repo and from running `makecatalogs` unnecessarily.
 
 You can also run a list of recipes at once by using the `--recipe-list` parameter, and giving the path to a text file which contains a single recipe on each line:
 
-    % autopkg run -v --recipe-list Recipes.txt
+```bash
+% autopkg run -v --recipe-list Recipes.txt
+```
 
 A valid text file would be:
 
-    Firefox.munki
-    Thunderbird.munki
-    MakeCatalogs.munki
+```text
+Firefox.munki
+Thunderbird.munki
+MakeCatalogs.munki
+```
 
 ## What's next?
 
