@@ -3,6 +3,7 @@ We describe recipes both by function (e.g., .download, .pkg, .munki) and by rela
 Such relationships are established by having a recipe declare a `ParentRecipe`. The recipe that declares a Parent recipe is referred to as a Child recipe. Any recipe can be used as a Parent recipe and it is possible (and very common) for more than two recipes to be chained together in this way.
 
 For example, in the core `recipes` repo, you will find these recipes for Firefox:
+
 * [Firefox.download](https://github.com/autopkg/recipes/blob/master/Mozilla/Firefox.download.recipe)
 * [Firefox.munki](https://github.com/autopkg/recipes/blob/master/Mozilla/Firefox.munki.recipe)
 * [Firefox.pkg](https://github.com/autopkg/recipes/blob/master/Mozilla/Firefox.pkg.recipe)

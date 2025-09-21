@@ -17,7 +17,7 @@ Input variables can also be sourced from environment variables, not just recipe 
 
 For example, if you wanted to override `MUNKI_REPO_SUBDIR` via an environment variable, you would set `AUTOPKG_MUNKI_REPO_SUBDIR` with the value that you wanted.
 
-You can then subsequently use the variable within variable substitution as normal: `%MUNKI_REPO_SUBDIR%`. Note: you shouldn't include the prefix during substitution. 
+You can then subsequently use the variable within variable substitution as normal: `%MUNKI_REPO_SUBDIR%`. Note: you shouldn't include the prefix during substitution.
 
 ## Casing conventions
 

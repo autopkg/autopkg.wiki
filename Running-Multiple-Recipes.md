@@ -2,11 +2,9 @@
 
 `autopkg` has a several mechanisms for running multiple recipes in a single command invocation.
 
-
 ### Multiple arguments
 
 `autopkg run Firefox.munki TextWrangler.munki VLC.munki`
-
 
 ### Recipe lists
 

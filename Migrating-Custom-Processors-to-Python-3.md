@@ -1,16 +1,18 @@
 # Introduction
-With the release of AutoPkg 2, AutoPkg migrated to Python 3. 
+
+With the release of AutoPkg 2, AutoPkg migrated to Python 3.
 
 As such, custom processors in recipe repos will also need to be compatible with Python 3. This document will attempt to explain some of the tasks you might need to do.
 
-# Considerations 
+# Considerations
+
 AutoPkg 1.x is Python 2, AutoPkg 2.x Python 3.
 
 A custom processor which is written in Python 2 will only run in AutoPkg 1.x, & likewise a custom processor which is written in Python 3 will only run in AutoPkg 2.x.
 
 However, as AutoPkg 2 was only recently released recently. The best approach currently is to update your processors with code compatible with Python 2 and 3.
 
-The below advises on some ways to make your custom processors be compatible with Python 2 and 3, & therefore AutoPkg 1.x & AutoPkg 2.x. 
+The below advises on some ways to make your custom processors be compatible with Python 2 and 3, & therefore AutoPkg 1.x & AutoPkg 2.x.
 
 # Tools
 
@@ -19,12 +21,13 @@ The below advises on some ways to make your custom processors be compatible with
 [pylint](https://pylint.readthedocs.io/en/latest/) is another tool to help you ensure your code is compatible with Python 3.
 
 You can use `pip` to install these tools under your current Apple Python 2.7 install:
+
 ```
 pip install modernize
 pip install pylint
 ```
 
-There is also an Apple installer package built by Greg Neagle for an event at Penn State MacAdmins 2019 that makes these two tools available: https://www.dropbox.com/s/nxk5uq8b1vg2xij/psumacpytools-1.0.pkg
+There is also an Apple installer package built by Greg Neagle for an event at Penn State MacAdmins 2019 that makes these two tools available: <https://www.dropbox.com/s/nxk5uq8b1vg2xij/psumacpytools-1.0.pkg>
 
 # Guides
 
@@ -36,6 +39,7 @@ Here are a few guides outlining some strategies and techniques for making your c
 # Process
 
 ## Automatically generate Python 3 fixes
+
 Run `python-modernize /path/to/SomeProcessor.py`  
 `python-modernize`, when run without flags, generates a lot of output, including a UNIX diff-style output showing its suggested changes.
 
@@ -93,21 +97,29 @@ to the imports -- these imports make other Python imports behave as they do in P
 ```
             print proc.stdout.readline().rstrip()
 ```
+
 becomes
+
 ```
             print(proc.stdout.readline().rstrip())
 ```
+
 and
+
 ```
             print >> sys.stderr, proc.stderr
 ```
+
 becomes
+
 ```
             print(proc.stderr, file=sys.stderr)
 ```
+
 That's the entire set of changes `python-modernize` would perform.
 
 ## Apply the automatically-generated Python fixes
+
 If you accept the changes proposed by `python-modernize` (and until you get more experienced at this, you might as well), you can call the tool again with the `-w` flag to cause it to actually write its changes back to the original file:
 
 ```
@@ -121,6 +133,7 @@ python-modernize -w -n /path/to/SomeProcessor.py
 ```
 
 ## Double-check with PyLint
+
 Run `pylint --py3k /path/to/SomeProcessor.py` to check the updated file for syntax that is not Python 3-compatible.
 
 We'll use the `python-modernize`-updated AamporterProcessor as an example:
@@ -133,7 +146,7 @@ No config file found, using default configuration
 Your code has been rated at 10.00/10
 ```
 
-`pylint` found nothing to complain about. If it had, you might need to do some additional work to make your code Python 3 compatible. 
+`pylint` found nothing to complain about. If it had, you might need to do some additional work to make your code Python 3 compatible.
 
 ## Testing
 
@@ -146,6 +159,7 @@ Now the hard part. You should test your updated processor with both AutoPkg 1.3.
 Below are some common issues which might be encountered.
 
 ### ModuleNotFoundError: No module named 'FoundationPlist'
+
 Historically `FoundationPlist` shipped with AutoPkg as `FoundationPlist` can work with binary plists where Python 2's plistlib could not.
 
 However, as plistlib in Python 3 can work with binary plists `FoundationPlist` became superfluous & as such was dropped.
@@ -162,6 +176,7 @@ except ImportError:
 ```
 
 ### ModuleNotFoundError: No module named xxxx
+
 Some modules no longer exist in Python 3, & have been replaced.
 
 As an example, the StringIO module was replaced with the IO module in Python 3.
@@ -230,6 +245,7 @@ To add URLGetter:
 • Replace any urllib or urllib2 url open calls with 'self.download(request)' where 'request' is a string of the URL wanted to get.
 
 ### Error: execv() arg 2 must contain only strings
+
 The is likely raised via URLGetter.
 
 This processor needs a string passed to it, not a urllib.request

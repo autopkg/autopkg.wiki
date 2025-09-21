@@ -15,7 +15,6 @@ There is however, a special recipe, `MakeCatalogs.munki`, that's part of the [au
 
 If it detects that any new items were imported into the Munki repo during this run, it rebuilds catalogs. If no new items were imported, it does not. If this recipe is run separately from other Munki recipes, it will not detect a need to rebuild catalogs and _it will do nothing_.  If you need to rebuild Munki catalogs in this situation, just use Munki's `makecatalogs` tool.
 
-
 ### Everyone says a new version of Application X was released, but AutoPkg doesn't pick it up. Why?
 
 Many recipes rely on the same auto-update mechanism that's available within the application itself to detect new versions. Sometimes a release is made generally available via a web page before it is via the in-application update mechanism. This is very common with the Flash Player recipe - it is often available for download hours before it's published on Adobe's auto-update feed.
@@ -26,11 +25,11 @@ If you can't wait, in most cases you can override AutoPkg's download mechanism w
 
 `autopkg run --pkg /path/to/downloaded/package <recipe>`
 
-
-### Can I change a recipe to do *X* instead of *Y*? Do I use [overrides](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides) for that?
+### Can I change a recipe to do _X_ instead of _Y_? Do I use [overrides](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides) for that?
 
 Check the next FAQ as well, but it's possible that you can. The best way to know is by checking the recipe with `autopkg info [recipe name]` for the `Input` stanza to see if what you're trying to modify is listed in that section. If it is, congratulations! As described [here](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides), running `make-override` will provide you with a template you can make your changes in.
-If not, you could do any of the following: 
+If not, you could do any of the following:
+
 + Modify the recipe directly (not recommended, since it could cause difficulty when running a repo-update)
 + File an issue at the GitHub repo that the recipe came from (usually `https://github.com/autopkg/[repo name]`)
 + Fork the repo and add that flexibility in, sending a Pull Request to the originating repo to start the conversation with (very much recommended, tips [here](https://www.afp548.com/2014/08/05/look-less-silly-on-github/)).
@@ -47,7 +46,7 @@ It's possible that in the future, there will be a mechanism available to support
 
 Don't despair! The repo containing the recipe may have been updated to fix the issue. Try `autopkg repo-update <repo-name>` or just `autopkg repo-update all`. It's also possible that you have an override for the recipe and a recent recipe update has caused a conflict with your override. First check the documentation for the version of the recipe you have by looking at the description printed out with `autopkg info <recipe>`. If it's still unclear as to why the recipe is not working, you can find the author's recipe repo [on GitHub](https://github.com/autopkg) and open an issue.
 
-### I'm behind a proxy and recipes seem to be not working.
+### I'm behind a proxy and recipes seem to be not working
 
 You should set `http_proxy` and/or `https_proxy` environment variables so that AutoPkg code that makes requests to servers (Python's `urllib2` module and possibly the `curl` binary) will use them. You can either set them at the same time as the command invocation:
 

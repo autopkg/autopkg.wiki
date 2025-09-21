@@ -1,4 +1,5 @@
 There are tasks that recipe writers have found helpful when handling management systems and specific workflows or products. As described in [Processor Locations](https://github.com/autopkg/autopkg/wiki/Processor-Locations), anyone can make their own helper processors and use them across multiple recipes as needed. You therefore sometimes will not need to solve the same problem others already have to process a particular product or perform a function. This page, which is community-modifiable by anyone with a GitHub account, encourages writers of processors that would be of use to folks outside of the core autopkg recipes to list them here.
+
 ## Client Management Tool Related
 
 | Client Management Tool | Processor |
@@ -61,6 +62,6 @@ There are tasks that recipe writers have found helpful when handling management 
 |[XMLReader](https://github.com/autopkg/triti-recipes/blob/master/SharedProcessors/XMLReader.py)|Read and return values from XML files.|[@triti](https://github.com/triti)|
 |[YAML](https://github.com/autopkg/n8felton-recipes/blob/master/SharedProcessors/YAML.py)|Parse YAML into usable autopkg variables|[@n8felton](https://github.com/n8felton)|
 
-## Older Commit 
+## Older Commit
 
 While these were part of an early PR from [@paulsuh](https://github.com/paulsuh) that has not seen activity in some time, there are many interesting processors [here](https://github.com/autopkg/autopkg/compare/master...paulsuh:master) like the PkgSigner and (munki-specific) PkgInfoTemplateCreator processors.

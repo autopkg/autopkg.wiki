@@ -3,6 +3,7 @@ The following is a set of guidelines that should be followed when writing your o
 ### Finding examples
 
 There is quite a variety of tasks done to handle many common applications in the AutoPkg's own [recipes repo](https://github.com/autopkg/recipes). You can use existing, core AutoPkg processors to do things like:
+
 - download and cache from a URL
 - dynamically retrieve a URL from a Sparkle feed
 - mount DMGs
@@ -26,6 +27,7 @@ There's no rule that your recipe(s) must be broken down into parent/child recipe
 ### Identifiers
 
 It's very important to decide on a unique identifier for the recipe that will remain fixed. The reverse-domain naming style should contain:
+
 - home of the repo (probably usually `com.github.`)
 - maintainer/org name (ie. a GitHub user name, Google Code project, etc.)
 - what the recipe does (ie. `.download`, `.pkg`, `.munki`)
@@ -47,10 +49,11 @@ Any custom input variables you support in the recipe should be clearly documente
 Assuming you are sharing your recipe, consider these variable names to be your recipe's "API", because changing them will mean that the recipe will no longer be overridden as expected, for as long as a user is still overriding the old key name. The only time to change existing variable names might be for an entirely new recipe. Adding new variables to support new functionality in your recipe is ok, as long as existing functionality remains unchanged.
 
 Along the same lines, some authors have chosen to use input variables to declare constants, much like you would in a programming language. This can cause issues when sharing your recipes with others. The two most common examples of this method are:
+
 - to define complex strings (e.g., URLs, regular expressions), thus making the recipe a little easier to read; and
 - to define a value the author wanted to use more than once, making the recipe easier to write (reducing the odds of syntax errors).
 
-In the first case, the disadvantage is that any future changes to that value will not be updated in any existing override; the user will need to change the value manually or recreate the override. In the second case, a user who overrides the default value with their own may break the recipe if it depends on the default value. 
+In the first case, the disadvantage is that any future changes to that value will not be updated in any existing override; the user will need to change the value manually or recreate the override. In the second case, a user who overrides the default value with their own may break the recipe if it depends on the default value.
 
 Please carefully consider these possibilities when authoring your recipes; it may be better for sharing purposes to hard code constant values into the Process section of the recipe. If you do choose to use Input variables as constants, recommend in the Description section of your recipe that users delete those particular variables from their override, causing the default value from the parent recipe to be loaded upon run.
 

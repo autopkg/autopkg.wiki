@@ -7,7 +7,7 @@ An AutoPkg recipe is a file that contains several sections describing a sequence
 - **plist**: `.recipe`, `.recipe.plist`
 
 - **yaml**: `.recipe.yaml`
-  - `.recipe.yml` is NOT supported
+    - `.recipe.yml` is NOT supported
 
 ### Top-level keys
 
@@ -144,6 +144,7 @@ We'll look at an example below:
 #### MozillaURLProvider
 
 ##### Description
+
 Provides URL to the latest Firefox release.
 
 ##### Input variables
@@ -159,7 +160,7 @@ Provides URL to the latest Firefox release.
     - **description**: Product to fetch URL for. One of 'firefox', 'thunderbird'.
 - **base_url**:
     - **required**: False
-    - **description**: Default is  'https://download.mozilla.org/?product=%s-%s&os=osx&lang=%s.
+    - **description**: Default is  '<https://download.mozilla.org/?product=%s-%s&os=osx&lang=%s>.
 
 ##### Output variables
 

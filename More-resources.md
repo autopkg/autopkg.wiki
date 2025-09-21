@@ -17,6 +17,7 @@ Here are links to some additional resources surrounding AutoPkg and related tool
 * [The Geeky Gordo](https://geekygordo.com/tag/autopkg/) – Steve Wood, 2013–15
 
 #### Individual Posts
+
 Listed in reverse chronological order
 
 * [Running AutoPkg in Github Actions](https://engineering.gusto.com/running-autopkg-in-github-actions/) – Gusto Engineering (William Theaker), 2021
@@ -26,6 +27,7 @@ Listed in reverse chronological order
 * [AutoPkg and Jenkins under one admin account](https://swytechnotes.wordpress.com/2013/10/21/autopkg-and-jenkins-under-one-admin-account/) - Steve Yuroff, 2013
 
 ### Videos from Conferences and Meetups
+
 Listed in reverse chronological order (⭐️ = Important):
 
 * [AutoPkg for Jamf Pro with GitHub Actions](https://youtu.be/2_xT6Fy2Yi0) - Betsy Olaussen, Jamf Nation User Conference, 2023 September 19

@@ -38,9 +38,9 @@ This does not replace or extend the behavior of overrides or passing in input va
 The easiest way to test this is to simply copy your existing AutoPkg preferences plist somewhere else:
 
 ```bash
-$ cp ~/Library/Preferences/com.github.autopkg.plist ~/autopkg_prefs.plist
-$ defaults delete com.github.autopkg
-$ autopkg repo-list --prefs ~/autopkg_prefs.plist
+cp ~/Library/Preferences/com.github.autopkg.plist ~/autopkg_prefs.plist
+defaults delete com.github.autopkg
+autopkg repo-list --prefs ~/autopkg_prefs.plist
 ```
 
 You may also use JSON to pass in the same data, if that format is easier to set up in your automation environment.

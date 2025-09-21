@@ -27,12 +27,12 @@ autopkg run -v GoogleChrome.munki -k MUNKI_REPO="https://example.org/api" \
 `MunkiImporter` uses one of two different libraries when interacting with a Munki repository:
 
 1. **autopkglib**: By default, when the repo type is `FileRepo`, `MunkiImporter` will utilize the (this) built-in library. While this library only supports `FileRepo` repositories, it has the benefit of being available in all AutoPkg installs.
-2. **munkilibadapter**: This library is used whenever the repo plugin is not `FileRepo`, or when `force_munki_lib=True` is specified. 
+2. **munkilibadapter**: This library is used whenever the repo plugin is not `FileRepo`, or when `force_munki_lib=True` is specified.
 
 Worth noting is that the logic in these two libraries (when looking for existing pkgs/dmgs, for instance) does vary and should be tested if you plan on switching your workflow from using one library to the other (likely `autopkglib` to `munkilibadapter`).
 
 ### Icon Extraction
 
-AutoPkg supports extracting and uploading pkg/dmg icons. This functionality is _only_ available with the `munkilibadapter` library. 
+AutoPkg supports extracting and uploading pkg/dmg icons. This functionality is _only_ available with the `munkilibadapter` library.
 
 When `MunkiImporter` gets to the icon extraction stage, it will check to see which library is in use. If `munkilibadapter` is being used, it will continue. If `autopkglib` is in use, it will create a separate instance of `munkilibadapter` for use only with the icon aspect of work.

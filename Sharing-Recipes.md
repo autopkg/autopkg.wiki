@@ -9,7 +9,7 @@ Please first check the following in your own repo:
 - Browse through the other [Recipe Writing Guidelines](https://github.com/autopkg/autopkg/wiki/Recipe-Writing-Guidelines) to ensure you're familiar with our shared conventions.
 - It's an excellent idea to enable [two-factor authentication](https://github.com/settings/security) on your GitHub.com account, if you haven't already.
 
-## Migrating your repo to the AutoPkg org:
+## Migrating your repo to the AutoPkg org
 
 Once your recipes are ready, here's how to get your own repo in the AutoPkg org:
 
@@ -30,10 +30,12 @@ As an author/maintainer of a repository of recipes in the AutoPkg org, your reci
 - **Use linting**
 
     Syntax errors in recipe files can generate errors for people running AutoPkg recipes, _even if the recipe with the error is not the one being run_. Therefore, make sure the recipes in your repo pass a linting check. Here is a simple check you can use on plist recipes:
+
     ```
     find ~/path/to/your_repo -iname "*.recipe" -exec plutil -lint "{}" '+'
     ```
-    For more advanced linting, there are [pre-commit](https://pre-commit.com/) hooks that validate AutoPkg recipes here: https://github.com/homebysix/pre-commit-macadmin
+
+    For more advanced linting, there are [pre-commit](https://pre-commit.com/) hooks that validate AutoPkg recipes here: <https://github.com/homebysix/pre-commit-macadmin>
 
 - **Avoid duplicating existing recipes**
 

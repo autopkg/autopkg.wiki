@@ -6,12 +6,13 @@ The [CodeSignatureVerifier](https://github.com/autopkg/autopkg/wiki/Processor-Co
 
 2. Application bundles (.app). This option is necessary since not all software is supplied as packages. Instead, software is commonly released for download 'bare' at the root of a zip archive. CodeSignatureVerifier can look inside a DMG mount, but zip's must use the [Unarchiver](https://github.com/autopkg/autopkg/wiki/Processor-Unarchiver) processor first.
 
-Take into account the fact that both the computer running autopkg and the one that generates the required configuration settings should have the default `spctl` settings, meaning Gatekeeper allows apps from the App Store and those signed with an Apple-recognized Developer ID. 
+Take into account the fact that both the computer running autopkg and the one that generates the required configuration settings should have the default `spctl` settings, meaning Gatekeeper allows apps from the App Store and those signed with an Apple-recognized Developer ID.
+
 #### Adding Application bundle (.app) verification to your recipe
 
 For drag-drop apps downloaded as zip archives, you'd run `codesign --display -r- --deep -v /path/to/.appBundle` and paste the entire output of the `designated` key into [the format below](https://github.com/autopkg/hjuutilainen-recipes/blob/9a064b9e84771bfa2cea3e47411d3191ac39774e/SmileOnMyMac/TextExpander.download.recipe#L33-L60) (with the precursor step of adding the Unarchiver processor as necessary). Make sure that there is `Sealed Resources version=2` in the output, to verify that the developer signed it with the second version of Apple's signature format, as that is what the processor is strict about when checking.
 
-Also notice the processors placement after an `EndOfCheckPhase` step below, so that folks who run autopkg in 'check-only' mode won't needlessly unarchive the app and verify its contents every time the recipe runs. 
+Also notice the processors placement after an `EndOfCheckPhase` step below, so that folks who run autopkg in 'check-only' mode won't needlessly unarchive the app and verify its contents every time the recipe runs.
 
 ```
 <dict>
@@ -47,6 +48,7 @@ Also notice the processors placement after an `EndOfCheckPhase` step below, so t
 Please note that even getting valid output from one part of an application does not guarantee all resources that are part of it will pass verification.
 
 #### Adding package installer (.pkg) verification to your recipe
+
 To check for a valid signature from a _package_, run this command: `pkgutil --check-signature /path/to/pkg` and fit it into [this format](https://github.com/autopkg/recipes/blob/1ee7e469866f172ef5d16f147724cb4434f8b001/GoogleChrome/GoogleChromePkg.download.recipe#L35-L49) (assuming, as in the example, it's pulled down from the vendor in a DMG, and therefore the `pathname` can essentially point to its mount):
 
 ```
@@ -84,7 +86,6 @@ Code signature verification for .app bundles uses the `codesign` tool, which fir
 You can use `codesign` to evaluate self-signed signatures given a proper requirement string, which is what the CodeSignatureVerifier processor does when fed an app bundle. If there's no requirement string, CodeSignatureVerifier verifies the bundle against it's own designated requirement (which would allow it to succeed for specific Developer ID-signed apps with no OU designation). In most cases the requirement string should be copied by a recipe author from the apps designated requirement. Let's break down one of these requirement strings:
 
 `anchor apple generic and identifier "com.hjuutilainen.MunkiAdmin" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[ field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "8XXWJ76X9Y")`
-
 
 - `anchor apple generic` means that the code must be signed by Apple, including code signed using a signing certificate issued by Apple to other developers.
 - `identifier "com.hjuutilainen.MunkiAdmin"` means that the unique identifier string embedded in the code signature is exactly equal to "com.hjuutilainen.MunkiAdmin".

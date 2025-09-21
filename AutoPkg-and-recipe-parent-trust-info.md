@@ -1,4 +1,5 @@
-### TL;DR:
+### TL;DR
+
 * You are expected to verify and trust the recipes you run.
 * Make overrides for _every_ recipe you run.
 * Trust information is stored in the override upon creation, establishing that you trust that version of the recipe.
@@ -7,15 +8,17 @@
 * Best practice is to enable strict trust verification (e.g, `defaults write com.github.autopkg FAIL_RECIPES_WITHOUT_TRUST_INFO -bool YES`) so that changed recipes fail, allowing you a chance to audit the changes first. Otherwise, the recipe will run with a warning.
 
 ### Introduction
+
 AutoPkg encourages the use of recipes created and shared by others. You can leverage the hard work done by other admins without having to re-invent the wheel yourself. You can add "repos" of other people's recipes using the `autopkg repo-add` command.
 
 But there is an element of risk in using other people's recipes — a bad actor could create a malicious recipe, or a well-meaning admin could introduce an error into a recipe that causes unexpected issues.
 
 You should audit any third-party recipes you use, especially if you do not know the recipe creator/maintainer. This means becoming familiar enough with AutoPkg recipes to be able to read and understand them. The `audit` verb can assist with this, as any text you see displayed (when running it with a recipe path) is cause for at the least researching why the recipe is constructed that way, and either following up with the vendor or the recipe maintainer, if appropriate. Contents of a recipe that are flagged by `audit` are ones that:
-*   Are missing a CodeSignatureVerifier step
-*   Use non-HTTPS URLs for downloads
-*   Supply their own or leverage [shared](https://github.com/autopkg/autopkg/wiki/Processor-Locations#shared-recipe-processors) processors and therefore would run code not provided by AutoPkg itself
-*   Use processors that may potentially be modifying the original software downloaded from the vendor
+
+* Are missing a CodeSignatureVerifier step
+* Use non-HTTPS URLs for downloads
+* Supply their own or leverage [shared](https://github.com/autopkg/autopkg/wiki/Processor-Locations#shared-recipe-processors) processors and therefore would run code not provided by AutoPkg itself
+* Use processors that may potentially be modifying the original software downloaded from the vendor
     * Processors which move, copy, modify/edit, delete, or symlink the contents fall under this definition, and their paths are included in the output
 
 Vendors are known to make changes to their software format, its packaging, and download sites for distribution over time. Any of these can cause recipes to require updates to keep in sync. AutoPkg is designed to make it easy to "pull" updated shared recipes using the `autopkg repo-update` command. Some admins run `autopkg repo-update all` to easily update all of the recipes they may have added, which could be risky.
@@ -36,7 +39,7 @@ If there is trust information stored for a recipe, it is automatically verified 
 
 #### Making trust verification more strict
 
-By default, if a recipe override does not have any trust info stored (or you attempt to run a shared recipe without an override), it will run after printing a brief warning. 
+By default, if a recipe override does not have any trust info stored (or you attempt to run a shared recipe without an override), it will run after printing a brief warning.
 
 ```
 autopkg run MakeCatalogs.munki
@@ -85,6 +88,7 @@ Here's an example 'big picture' expected workflow:
 ### Limitations
 
 The following items are not checked by this trust verification process:
+
 * Any changes to the AutoPkg code, including the core processors (technically, anything stored in `/Library/AutoPkg` is trusted),
 * Any processor run as a preprocessor or postprocessor,
 * Any processor added to an override Process dictionary (normally, an override does not have a Process dict, but it is still allowed),

@@ -1,4 +1,5 @@
 There are four ways that variables are established and their values set in AutoPkg:
+
 1. Via the Input section of the recipe;
 2. Via the Arguments section of a Processor call;
 3. Via output from a processor; and
@@ -18,7 +19,7 @@ Processors commonly use output variables to pass useful information back to the 
 
 Many core processors pass output variables with names that match (input) arguments needed for subsequent processors. Because of this, you will see some recipes where there are processors used without arguments where the definition of said processors says that there are mandatory arguments. So long as these values have been set in the run environment, AutoPkg will use them. This allows for some convenient shorthand.
 
-There are also two side effects of this. You should assume that a variable established via a processor (input or output) may change its value during the run, especially if it is commonly used as a processor output variable. Running a recipe with at least two levels of verbosity (`autopkg run -vv`) will help you determine the value of a variable at various points during the recipe run. 
+There are also two side effects of this. You should assume that a variable established via a processor (input or output) may change its value during the run, especially if it is commonly used as a processor output variable. Running a recipe with at least two levels of verbosity (`autopkg run -vv`) will help you determine the value of a variable at various points during the recipe run.
 
 As well, some processors have optional input arguments that match common output variable names. The `AppPkgCreator` processor is an example of where this needs to be handled carefully. If the value for `version` has been set by whatever means when `AppPkgCreator` is called, it will use that string for the version number and skip the routines that attempt to determine the version number from CFBundleShortVersionString in the app bundle. That is beneficial if CFBundleShortVersionString does not hold the version information you wish to use — you might have used `Versioner` to extract the version number from a different key in the Info.plist for the app, for example. However, if you want `AppPkgCreator` to determine the app version and you have established the value of `version` when running an earlier processor like `URLTextSearcher` (because the version string used for the download path is different in some way than the version number in CFBundleShortVersionString), you may need to arbitrarily set the value of `version` to an empty string when calling `AppPkgCreator` in order to run its versioning routine.
 

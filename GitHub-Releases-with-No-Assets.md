@@ -22,4 +22,4 @@ Using the [`URLTextSearcher`](https://github.com/autopkg/autopkg/wiki/Processor-
 </dict>
 ```
 
-An example recipe where this is actively used for reference: https://github.com/autopkg/apizz-recipes/blob/master/TigerVNC/TigerVNC.download.recipe
+An example recipe where this is actively used for reference: <https://github.com/autopkg/apizz-recipes/blob/master/TigerVNC/TigerVNC.download.recipe>

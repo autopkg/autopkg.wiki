@@ -1,8 +1,11 @@
 # Developing Custom Processors
+
 Custom processors are Python files with some specific boilerplate templates. You can run any Python code inside a custom processor, which means you can do just about anything in one.
 
 ## Basic Processor Structure
+
 All processors are structured the same basic way:
+
 * A custom processor class that inherits from `Processor` or `URLGetter`
 * The class defines `input_variables` and `output_variables`, which determines what input is expected/required and what output is provided
 * The class must have a `main()` function
@@ -44,15 +47,19 @@ if __name__ == "__main__":
 You could copy and paste this boilerplate and just put your code into `main()`, and replace the input/output variables, and run it.
 
 ### Should I inherit from Processor, or URLGetter?
+
 If your custom processor needs to [download anything from the internet](https://github.com/autopkg/autopkg/wiki/Downloading-from-the-Internet-in-Custom-Processors), use `URLGetter` as your base class. Otherwise, use `Processor`.
 
 ## Where do custom processors go?
+
 All processors must be within AutoPkg's search paths to be found.
 Generally speaking, any custom processor needs to be in one of two places:
+
 * Within the same folder as the recipes that use it (**most common**)
 * In a shared folder with a stub recipe so it can located by identifier (see [Shared Processors](https://github.com/autopkg/autopkg/wiki/Processor-Locations#shared-recipe-processors))
 
 ## How do I use it in a recipe?
+
 If the custom processor is in the same folder as the recipe, you can just use class name directly in your recipe. Note that the `.py` source file name must match the class name exactly.
 
 Example: recipes/Mozilla
@@ -79,9 +86,11 @@ The `Processor` key simply calls `MozillaURLProvider`, which is also the [name o
 See [Processor Locations](https://github.com/autopkg/autopkg/wiki/Processor-Locations) for more details.
 
 ## Running a Custom Processor standalone
+
 The Processor class comes with the convenience function `execute_shell()`. This function allows you to run a processor as a standalone script via the command line, which is helpful when developing, testing, or debugging a custom processor.
 
 ##### Sample Usage - Plist input
+
 ```zsh
 # Set processor required variables in the plist
 defaults write /tmp/processor.plist ARTICLE_NUMBER '1888'
@@ -98,6 +107,7 @@ export PYTHONPATH=/Library/AutoPkg
 ```
 
 ##### Sample Usage - Command line arguments/variables
+
 ```zsh
 # Ensure your PYTHONPATH includes the AutoPkg libraries
 export PYTHONPATH=/Library/AutoPkg
