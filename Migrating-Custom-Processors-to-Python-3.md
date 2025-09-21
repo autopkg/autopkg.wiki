@@ -22,7 +22,7 @@ The below advises on some ways to make your custom processors be compatible with
 
 You can use `pip` to install these tools under your current Apple Python 2.7 install:
 
-```
+```bash
 pip install modernize
 pip install pylint
 ```
@@ -45,7 +45,7 @@ Run `python-modernize /path/to/SomeProcessor.py`
 
 Here's an example, using an AutoPkg processor that I never published (and which is no longer useful):
 
-```
+```bash
 $ python-modernize AamporterProcessor.py
  Loading the following fixers:
     lib2to3.fixes.fix_apply  (apply)
@@ -58,6 +58,11 @@ RefactoringTool: Skipping optional fixer: idioms
 RefactoringTool: Skipping optional fixer: set_literal
 RefactoringTool: Skipping optional fixer: ws_comma
 RefactoringTool: Refactored AamporterProcessor.py
+```
+
+If you call `python-modernize` with the `--diff` option, it will show you proposed changes to the file in standard unified diff format:
+
+```diff
 --- AamporterProcessor.py	(original)
 +++ AamporterProcessor.py	(refactored)
 @@ -15,6 +15,8 @@
@@ -87,32 +92,32 @@ RefactoringTool: AamporterProcessor.py
 
 `python-modernize` would add
 
-```
+```python
 from __future__ import absolute_import
 from __future__ import print_function
 ```
 
 to the imports -- these imports make other Python imports behave as they do in Python 3, and make the `print` function from Python 3 replace the `print` statement from Python 2. `python-modernize` would also fix the `print` statements in the code to make them Python 3 compatible:
 
-```
+```python
             print proc.stdout.readline().rstrip()
 ```
 
 becomes
 
-```
+```python
             print(proc.stdout.readline().rstrip())
 ```
 
 and
 
-```
+```python
             print >> sys.stderr, proc.stderr
 ```
 
 becomes
 
-```
+```python
             print(proc.stderr, file=sys.stderr)
 ```
 
@@ -122,13 +127,13 @@ That's the entire set of changes `python-modernize` would perform.
 
 If you accept the changes proposed by `python-modernize` (and until you get more experienced at this, you might as well), you can call the tool again with the `-w` flag to cause it to actually write its changes back to the original file:
 
-```
+```bash
 python-modernize -w /path/to/SomeProcessor.py
 ```
 
 `python-modernize` will create a backup of the unchanged file at `/path/to/SomeProcessor.py.bak`. If you have your Processors in a git repo (and you should), you may decide having these backups is unnecessary and just causes additional cleanup work. If so, you can tell `python-modernize` to skip creating backups using the `-n` flag:
 
-```
+```bash
 python-modernize -w -n /path/to/SomeProcessor.py
 ```
 
@@ -138,7 +143,7 @@ Run `pylint --py3k /path/to/SomeProcessor.py` to check the updated file for synt
 
 We'll use the `python-modernize`-updated AamporterProcessor as an example:
 
-```
+```bash
 $ pylint --py3k AamporterProcessor.py
 No config file found, using default configuration
 
@@ -168,7 +173,7 @@ Unfortunately, this is not a straight swap as the Python 2's plistlib's readPlis
 
 The below can be added to a processor to overcome this. Where FoundationPlist.readPlistFromString() was employed this can be changed to load_plist.
 
-```
+```python
 try:
     from plistlib import loads as load_plist
 except ImportError:
@@ -183,7 +188,7 @@ As an example, the StringIO module was replaced with the IO module in Python 3.
 
 Again we can import the needed module as required:
 
-```
+```python
 try:
     from StringIO import StringIO
 except ImportError:
@@ -198,13 +203,13 @@ Python 3's dict does not have the 'iteritems' attribute, swap this for 'items' &
 
 For example:
 
-```
+```python
 for key, value in some_dict.iteritems()
 ```
 
 becomes:
 
-```
+```python
 for key, value in some_dict.items()
 ```
 
@@ -218,13 +223,13 @@ The variable can be decoded as a string to overcome this issue.
 
 For example:
 
-```
+```python
 toc = toc.strip().split('\n')
 ```
 
 becomes:
 
-```
+```python
 toc = toc.decode("utf-8").strip().split('\n')
 ```
 

@@ -14,7 +14,7 @@ For drag-drop apps downloaded as zip archives, you'd run `codesign --display -r-
 
 Also notice the processors placement after an `EndOfCheckPhase` step below, so that folks who run autopkg in 'check-only' mode won't needlessly unarchive the app and verify its contents every time the recipe runs.
 
-```
+```xml
 <dict>
     <key>Processor</key>
     <string>EndOfCheckPhase</string>
@@ -51,7 +51,7 @@ Please note that even getting valid output from one part of an application does 
 
 To check for a valid signature from a _package_, run this command: `pkgutil --check-signature /path/to/pkg` and fit it into [this format](https://github.com/autopkg/recipes/blob/1ee7e469866f172ef5d16f147724cb4434f8b001/GoogleChrome/GoogleChromePkg.download.recipe#L35-L49) (assuming, as in the example, it's pulled down from the vendor in a DMG, and therefore the `pathname` can essentially point to its mount):
 
-```
+```xml
 <dict>   
     <key>Processor</key>   
     <string>CodeSignatureVerifier</string>   
@@ -110,7 +110,7 @@ Installer package verification uses the `pkgutil` tool, which verifies that the 
 
 It is possible to disable Code Signature Verification in an override or with the command line [`-k/--key`](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides#command-line-the--k--key-option) option. If you want to do this on every run, create an override for the recipe in question and add the following key pair in the `Input` stanza:
 
-```
+```xml
         <key>DISABLE_CODE_SIGNATURE_VERIFICATION</key>
         <string>True</string>
 ```

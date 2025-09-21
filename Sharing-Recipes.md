@@ -18,7 +18,7 @@ Once your recipes are ready, here's how to get your own repo in the AutoPkg org:
 1. Leave your original repo around, but update its README to give the new repo location and a warning that the recipes in the old repo will either go away or no longer be updated at their original location. There's no reason to keep the recipes around at the old location, and people using your old recipe repos will need to update their repos in AutoPkg with the new location.
 1. If your old repo was added to AutoPkg using `repo-add`, then the simplest way to switch to using the new location is to `repo-delete` it and `repo-add` the new one:
 
-    ```
+    ```bash
     autopkg repo-delete mygithubuser/my-old-recipes-repo
     autopkg repo-add autopkg/my-new-recipes-repo
     ```
@@ -31,7 +31,7 @@ As an author/maintainer of a repository of recipes in the AutoPkg org, your reci
 
     Syntax errors in recipe files can generate errors for people running AutoPkg recipes, _even if the recipe with the error is not the one being run_. Therefore, make sure the recipes in your repo pass a linting check. Here is a simple check you can use on plist recipes:
 
-    ```
+    ```bash
     find ~/path/to/your_repo -iname "*.recipe" -exec plutil -lint "{}" '+'
     ```
 

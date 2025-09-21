@@ -28,7 +28,7 @@ In your custom processor, you can use URLGetter's convenience functions to get e
 
 [`self.download(url)`](https://github.com/autopkg/autopkg/blob/master/Code/autopkglib/URLGetter.py#L204-L210) provides a simple function that takes a URL and gives you the resulting output.
 
-```
+```python
 def main(self):
   # Use curl to fetch a URL and store the result in a variable.
   # Ideal for fetching structured data (JSON or XML), not ideal for storing large downloads
@@ -40,7 +40,7 @@ def main(self):
 
 In some cases, you'll need to download a file directly to disk inside a custom processor. You can use [`self.download_to_file(url, filename)`](https://github.com/autopkg/autopkg/blob/master/Code/autopkglib/URLGetter.py#L212-L221), which downloads a file to the path you provide:
 
-```
+```python
 def main(self):
   # Use curl to download a file to disk.
   # Ideal for zipped or archived files that contain information you need, 
@@ -80,7 +80,7 @@ class BarebonesURLProvider(URLGetter):
 
 Both functions have an optional argument `headers`, which allows you to pass custom headers to the curl command, such as in [AdobeReaderURLProvider in autopkg-recipes](https://github.com/autopkg/recipes/blob/25518b9b761f943d4c567fcb0944561b32ca3b89/AdobeReader/AdobeReaderURLProvider.py#L72-L74):
 
-```
+```python
         request_url = base_url % (os_version, language)
         header = {"x-requested-with": "XMLHttpRequest"}
         json_response = self.download(request_url, headers=header)
@@ -90,7 +90,7 @@ Both functions have an optional argument `headers`, which allows you to pass cus
 
 If you are reading in simple plain text from a URL, you can use the `text=True` argument to `self.download()` in order to get back a string value of the result, such as in [AdobeReaderURLProvider in autopkg-recipes](https://github.com/autopkg/recipes/blob/25518b9b761f943d4c567fcb0944561b32ca3b89/AdobeReader/AdobeReaderUpdatesURLProvider.py#L98):
 
-```
+```python
         url = AR_UPDATER_BASE_URL + AR_URL_TEMPLATE % major_version
         version_string = self.download(url, text=True)
 ```
@@ -99,7 +99,7 @@ The main difference is that the output of the curl command is turned into standa
 
 You can test this directly in the Python 3 interpreter, using a curl command similar to what would happen above:
 
-```
+```python
 >>> data = subprocess.run(["curl", "--silent", "--compressed", "--location", "https://armmf.adobe.com/arm-manifests/mac/11/current_version_url_template.txt"], capture_output=True, bufsize=1, text=True)
 >>> type(data.stdout)
 <class 'str'>
