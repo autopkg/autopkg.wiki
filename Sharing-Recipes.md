@@ -39,7 +39,7 @@ As an author/maintainer of a repository of recipes in the AutoPkg org, your reci
 
 - **Avoid duplicating existing recipes**
 
-    Your recipes will appear in search results, and it can be confusing to people getting started with AutoPkg to see multiple recipes with the same name. Therefore, please see if there's a recipe that does what you want in an existing repo before uploading a new one of your own. If an existing recipe can be easily modified to do what you want (e.g. adding code signature verification to a download recipe, as seen [here](https://github.com/autopkg/keeleysam-recipes/pull/87/files)), consider submitting a pull request to its author instead of creating a new recipe.
+    Your recipes will appear in search results, and it can be confusing to people getting started with AutoPkg to see multiple recipes with the same name. Therefore, please see if there's a recipe that does what you want in an existing repo before uploading a new one of your own. If an existing recipe can be easily modified to do what you want (e.g. adding code signature verification to a download recipe, as seen [in this pull request](https://github.com/autopkg/keeleysam-recipes/pull/87/files)), consider submitting a pull request to its author instead of creating a new recipe.
 
 - **Try to repair broken recipes**
 
@@ -53,7 +53,7 @@ As an author/maintainer of a repository of recipes in the AutoPkg org, your reci
 
 When software developers cease development on an app, it's no longer necessary to maintain an AutoPkg recipe for that app. In those situations, you may want to add the [DeprecationWarning](https://github.com/autopkg/autopkg/wiki/Processor-DeprecationWarning) processor to your recipes.
 
-It's typically only necessary to add the DeprecationWarning processor to the first recipe in a chain of recipes, which is often the "download" recipe. See [here](https://github.com/autopkg/homebysix-recipes/blob/284484e233065b6298795e51656bb7941255f3c4/YellowMug/EasyCrop.download.recipe#L22-L25) for an example.
+It's typically only necessary to add the DeprecationWarning processor to the first recipe in a chain of recipes, which is often the "download" recipe. See [this EasyCrop recipe example](https://github.com/autopkg/homebysix-recipes/blob/284484e233065b6298795e51656bb7941255f3c4/YellowMug/EasyCrop.download.recipe#L22-L25) for an example.
 
 ## Transferring recipe ownership
 
