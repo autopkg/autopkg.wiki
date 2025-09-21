@@ -12,7 +12,7 @@ Some AutoPkg recipes utilize the `MunkiImporter` processor step, instructing Aut
 
 Below is an example of specifying a plugin for usage. In this example, we're using the `MWA2APIRepo` plugin and we're setting the `MUNKI_REPO` value per the directions of the plugin. The plugin also requires authentication information (for the MWA web api, in this case) so we're providing that in advance so that AutoPkg can run without user interaction.
 
-```
+```bash
 MUNKIREPO_AUTHTOKEN="Basic XXXXXXXYYYYYYYZZZZZZZZ=="
 export MUNKIREPO_AUTHTOKEN
 
