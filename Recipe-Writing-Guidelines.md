@@ -1,6 +1,6 @@
 The following is a set of guidelines that should be followed when writing your own recipes, especially if you wish to share them with others via a Git repository. The AutoPkg `repo-` commands make it easy to add and update recipes from others' repos.
 
-### Finding examples
+### Finding Examples
 
 There is quite a variety of tasks done to handle many common applications in the AutoPkg's own [recipes repo](https://github.com/autopkg/recipes). You can use existing, core AutoPkg processors to do things like:
 
@@ -16,7 +16,7 @@ Sometimes vendors make a stable URL available that always points to the latest v
 
 Custom processors are written in Python. There is not yet documentation for writing your own, but hopefully these examples can get you started.
 
-### Separating recipe tasks
+### Separating Recipe Tasks
 
 A number of the recipes in the AutoPkg [recipes repo](https://github.com/autopkg/recipes) have both `.munki` and `.pkg` variants. Because both recipes need to first download the software that's going to be later processed, it's possible to define the download steps in one place as a "parent recipe", by setting the identifier of the parent recipe in the `ParentRecipe` top-level key in the recipe. The parent recipe's steps will run before the child recipe's.
 
@@ -40,7 +40,7 @@ For example:
 
 When a recipe override is created by an AutoPkg user, it will use the recipe's identifier to identify your recipe as the `ParentRecipe` (as overrides are actually child recipes). This means that if you should change your identifier, the override will no longer be able to locate your recipe. So, unless your recipe is very new and you are resolving a conflict or confusion about the recipe's identifier, it's strongly recommended to never change your recipe identifier once it has been made publicly available.
 
-### Input variables
+### Input Variables
 
 Your recipe may support additional parameters for pulling alternate versions, branches, languages, etc, and can do so via input variables. At other points in the recipe these values can be substituted in via enclosing `%` characters. For example, the `Firefox.download` [recipe](https://github.com/autopkg/recipes/blob/master/Mozilla/Firefox.download.recipe) supports `LOCALE` and `RELEASE` input variables. You'll notice these are simply passed as arguments to the `MozillaURLProvider` processor.
 

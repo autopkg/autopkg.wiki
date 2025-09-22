@@ -5,7 +5,7 @@ AutoPkg's download processor makes use of a couple of standard HTTP headers ("la
 For example:  
 VLC is hosted on multiple mirrors, and the different mirrors have different "last-modified" time stamps. If AutoPkg gets a mirror with a "last-modified" date that's different than what AutoPkg previously saw for VLC, AutoPkg will download the "newer" VLC. Of course, once it's downloaded, AutoPkg will discover it's a VLC version it already has.
 
-### Every time I run a .munki recipe it keeps importing the item into my repo. Why?
+### Every Time I Run a .munki Recipe It Keeps Importing the Item Into My Repo. Why?
 
 AutoPkg doesn't automatically rebuild your Munki catalogs for you, so the new items copied to the repo don't actually exist in any catalogs.
 
@@ -25,7 +25,7 @@ If you can't wait, in most cases you can override AutoPkg's download mechanism w
 
 `autopkg run --pkg /path/to/downloaded/package <recipe>`
 
-### Can I change a recipe to do _X_ instead of _Y_? Do I use [overrides](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides) for that?
+### Can I Change a Recipe To Do _X_ Instead Of _Y_? Do I Use [Overrides](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides) For That?
 
 Check the next FAQ as well, but it's possible that you can. The best way to know is by checking the recipe with `autopkg info [recipe name]` for the `Input` stanza to see if what you're trying to modify is listed in that section. If it is, congratulations! As described [in the Recipe Overrides documentation](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides), running `make-override` will provide you with a template you can make your changes in.
 If not, you could do any of the following:
@@ -42,7 +42,7 @@ Because an override can't replace an entire step of a recipe, it's necessary to 
 
 It's possible that in the future, there will be a mechanism available to support this. An alternate approach is to package your script(s) separately from the update such that they need not be bundled along with every application update.
 
-### This recipe used to work, but now it doesn't. What should I try?
+### This Recipe Used To Work, but Now It Doesn't. What Should I Try?
 
 Don't despair! The repo containing the recipe may have been updated to fix the issue. Try `autopkg repo-update <repo-name>` or just `autopkg repo-update all`. It's also possible that you have an override for the recipe and a recent recipe update has caused a conflict with your override. First check the documentation for the version of the recipe you have by looking at the description printed out with `autopkg info <recipe>`. If it's still unclear as to why the recipe is not working, you can find the author's recipe repo [on GitHub](https://github.com/autopkg) and open an issue.
 
@@ -58,7 +58,7 @@ Or you may prefer to export these as is suggested in [this StackOverflow thread]
 
 Yes, and again, overrides are the way in which you'd go about doing so. It's similar to the workflow for [AppStore Apps](https://github.com/autopkg/nmcspadden-recipes#appstoreapp-recipe), in that you can use the `--name` option when making your override, to denote what option in that particular recipe you're taking advantage of. If you'd like to fetch several at once, e.g. in a recipe list, you can make multiple distinctly-named overrides and refer to each by its filename just like any other recipe. (No need to use the full path to the file, just like other overrides/recipes.)
 
-### Can autopkg get both the Intel version and the Apple silicon version of a product?
+### Can AutoPkg Get Both the Intel Version and the Apple Silicon Version Of a Product?
 
 Yes. This is actually a variation of the question above. Assuming the recipe you are using supports input variables to specify getting the Intel or Apple silicon versions of a product (often a variable named ARCH or similar), you'd create two overrides for the recipe, and set the ARCH (or whatever) variable to the required value for Intel in one override, and to the required value for Apple silicon in the other override. Note that vendors are terribly inconsistent in how they refer to "Intel" vs "Apple silicon" in both package naming and URLs. Generally recipes that support retrieving both versions will have info telling you what values to use to get a specific architecture.
 
@@ -70,11 +70,11 @@ It's optional, please see [this wiki page](https://github.com/autopkg/autopkg/wi
 
 This is commonly due to a botched download (due to proxy failures or other network conditions) that leaves you with what would be non-functional software - in that case it's doing you a favor by alerting you! In the rare case that the codesigning actually changed, you may just need to update the recipe repo and trust info (if applicable). If you have a good reason and still want to ignore this warning, please review the last section on this page: [Using CodeSignatureVerification](https://github.com/autopkg/autopkg/wiki/Using-CodeSignatureVerification#disabling-codesignatureverification-in-an-existing-recipe)
 
-### If there is more than one recipe available with the same name, how can I make certain that AutoPkg is referencing the particular one I want?
+### If There Is More Than One Recipe Available With the Same Name, How Can I Make Certain That AutoPkg Is Referencing the Particular One I Want?
 
 If you specify a recipe by name, (e.g., `autopkg run SomeProduct.download`), AutoPkg uses the first recipe that matches that name in the [[recipe search order|Recipe Search Order]]. If that doesn't reference the recipe you want, you can specify the recipe identifier instead of the recipe name (e.g., `autopkg make-override com.github.foo.download.someproduct`) — this works with all the recipe-related verbs and is case-sensitive. Alternatively, you may specify the full path to the recipe (e.g., `autopkg run /Users/someuser/Library/AutoPkg/Recipes/SomeProduct.download`) — this does not work with `make-override`, but can be used with other recipe-related verbs such as `run`.
 
-### How do I provide a GitHub Personal Access Token to AutoPkg?
+### How Do I Provide a GitHub Personal Access Token To AutoPkg?
 
 It can be beneficial to provide a Personal Access Token to AutoPkg. An example of why someone might need to do this is if they are hitting GitHub's API rate limit, which can sometimes happen when executing automated searching (e.g., using the `autopkg info -p` command to pull parent repositories). In version [1.0.4](https://github.com/autopkg/autopkg/releases/tag/v1.0.4), AutoPkg introduced a way to use a [personal access token](https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token). AutoPkg looks for either a GITHUB_TOKEN preference key or a file containing the token present in the logged-in user's home folder: `~/.autopkg_gh_token`.
 

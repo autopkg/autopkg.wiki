@@ -2,7 +2,7 @@
 
 Some parts of this short tutorial assume you have a working Munki repo configured that you can mount from your admin machine. Munki isn't strictly required to use AutoPkg - for example, it can simply build packages. If you aren't using Munki, there are additional processors you can add on to work with [Jamf Pro](https://github.com/grahampugh/jamf-upload/tree/main/JamfUploaderProcessors), [Kandji](https://github.com/kandji-inc/KAPPA), LANrev, Filewave, SCCM, BigFix, and more. But Munki is free and open source, so we'll use it for this demonstration.
 
-## Installation and configuration on macOS
+## Installation and Configuration On macOS
 
 AutoPkg is distributed as an installer package, and it's recommended to also install Git for the purpose of installing and updating community recipes. AutoPkg requires macOS 10.6 or later.
 
@@ -34,7 +34,7 @@ If we're using Munki, we must also define the `MUNKI_REPO` preference as the pat
 
 Also, ensure the latest [Munki tools](https://github.com/munki/munki/releases/latest) are installed.
 
-### Install some recipes
+### Install Some Recipes
 
 ```bash
 autopkg repo-add recipes
@@ -169,7 +169,7 @@ WARNING: /Users/gneagle/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/G
 Those warnings are only warnings and won't stop the AutoPkg recipe from running. That said, it is more secure to make a recipe override and update trust info for recipes. More details at [AutoPkg and recipe parent trust info](https://github.com/autopkg/autopkg/wiki/AutoPkg-and-recipe-parent-trust-info)  
 If you want to silence those warnings now, you can record trust info for the GoogleChrome.pkg recipe by running `autopkg make-override GoogleChrome.pkg` -- but please read more about overrides and parent trust info later.
 
-### Running a recipe by name
+### Running a Recipe By Name
 
 While you can provide a full path to a recipe to run it, you can also just use the recipe name that appears in the output of `autopkg list-recipes`, which is a more convenient way to specify a recipe to run. This time, let's run a Munki recipe.
 

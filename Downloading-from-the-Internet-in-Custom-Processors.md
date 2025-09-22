@@ -6,7 +6,7 @@ If you want to get started, use the next section to get going quickly. If you wa
 
 # How to download in a custom processor with URLGetter, the quick way
 
-## Use URLGetter as your Processor's base class
+## Use URLGetter As Your Processor's Base Class
 
 Import URLGetter from autopkglib, and create a processor class that is a subclass of URLGetter:
 
@@ -120,7 +120,7 @@ Both `download()` and `download_to_file()` call this function under the hood, bu
 
 In order to make constructing requests easy, URLGetter also provides some nice convenience functions that you can use:
 
-### Figuring out where curl is
+### Figuring Out Where Curl Is
 
 `curl_binary()` looks for what copy of curl to actually execute, in the following order:
 
@@ -129,7 +129,7 @@ In order to make constructing requests easy, URLGetter also provides some nice c
 * the first `curl` found in the PATH (similar to typing `which curl` in your Terminal)
 * `/usr/bin/curl`
 
-### Adding headers and curl options from preferences
+### Adding Headers and Curl Options From Preferences
 
 Headers that are passed in through the environment variable `request_headers` are processed using `add_curl_headers()`.
 

@@ -2,15 +2,15 @@ AutoPkg is packaged using an [AutoPkg recipe](https://github.com/autopkg/recipes
 
 Much of the process below is automated with a [script](https://github.com/autopkg/autopkg/blob/master/Scripts/make_new_release.py). Releases should be normally be done using this release script as opposed to manually.
 
-## Running unit tests before a new release
+## Running Unit Tests Before a New Release
 
 Verify [[unit tests|Running Unit Tests]] all pass before releases. Additionally, consider whether any new features should have corresponding unit tests added.
 
-## Updating the wiki before a new release
+## Updating the Wiki Before a New Release
 
 The wiki documentation should be updated for every release, and there is a [script](https://github.com/autopkg/autopkg/blob/master/Scripts/generate_processor_docs.py) that will do this. It pulls the version from the same AutoPkg checkout and puts this in the commit note, so it is best to update the wiki immediately _before_ running the release build script steps below.
 
-## Releasing a new package with the script
+## Releasing a New Package With the Script
 
 These are the steps to make a new release. The Github token must be generated from <https://github.com/settings/tokens>. It's recommended you save it somewhere.
 
@@ -24,7 +24,7 @@ You'll also need to have Xcode installed (not just the Command Line Tools) as we
 
 Always use a dry-run to test out the entire process first, because if it fails partway through for any reason, recovering from an incomplete push is a painful process.
 
-## Manual release steps
+## Manual Release Steps
 
 For reference, a package release should be done by taking the following steps (assuming we're releasing version `1.2.3`):
 
@@ -81,7 +81,7 @@ git commit -m "Bumping version for development."
 git push
 ```
 
-## Recovering from a partial release
+## Recovering From a Partial Release
 
 If the release script fails to run completely, recovering takes a few steps.
 

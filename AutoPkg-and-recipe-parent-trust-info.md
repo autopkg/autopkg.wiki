@@ -73,7 +73,7 @@ or use the `--ignore-parent-trust-verification-errors` option from the command l
 autopkg run --ignore-parent-trust-verification-errors Foo.download
 ```
 
-### Workflow at a glance
+### Workflow At a Glance
 
 Here's an example 'big picture' expected workflow:
 

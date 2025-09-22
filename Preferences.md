@@ -1,4 +1,4 @@
-#### Preferences supported by autopkg
+#### Preferences Supported By AutoPkg
 
 The following preferences can be set to customize behavior of autopkg. All use the domain `com.github.autopkg`, so to set, for example, the cache directory to an alternate location:
 
@@ -6,7 +6,7 @@ The following preferences can be set to customize behavior of autopkg. All use t
 defaults write com.github.autopkg CACHE_DIR /path/to/cache/dir
 ```
 
-## Supported preferences
+## Supported Preferences
 
 <table>
   <tr><th>Preference key</th><th>Type</th><th>Default</th><th>Description</th></tr>
@@ -23,7 +23,7 @@ defaults write com.github.autopkg CACHE_DIR /path/to/cache/dir
 
 This is not a complete list. Processor input variables can be set as preferences this way. However keep in mind that if recipes or recipe overrides also set the same variable that those values will be what autopkg respects. You might want to read up on [recipe overrides](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides) and [input variables](https://github.com/autopkg/autopkg/wiki/Input-Variables) to gain context about the interaction of variables, recipes and overrides.
 
-# Using external preferences files
+# Using External Preferences Files
 
 As of [AutoPkg 1.2](https://github.com/autopkg/autopkg/releases/tag/v1.2), it's possible to use an external Plist or JSON file for passing in preferences to AutoPkg, using the `--prefs` argument to each verb.
 
@@ -33,7 +33,7 @@ You may also pass in arbitrary keys just as if you had used `defaults write`, bu
 
 This does not replace or extend the behavior of overrides or passing in input variables using `-k`. It is only intended to allow AutoPkg to consume its preferences from a source other than the macOS preferences system.
 
-## Converting existing preferences into an external file
+## Converting Existing Preferences Into an External File
 
 The easiest way to test this is to simply copy your existing AutoPkg preferences plist somewhere else:
 

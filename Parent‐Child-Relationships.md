@@ -14,7 +14,7 @@ If we look at the Firefox.munki recipe, it has only one processor: `MunkiImporte
 
 Similarly, if you look at the Firefox.pkg recipe, it uses 4 processor steps to create a package, but it also declares the same `ParentRecipe` as the Munki recipe: `com.github.autopkg.download.firefox-rc-en_US`. It is very common for download recipes to have more than one child recipe, as different management systems have different requirements for the kind of payloads they are able to deploy  (e.g., Munki can deploy a drag-and-drop app inside a dmg, but Jamf Pro requires a package installer). If you run Firefox.pkg, it will run all the processor steps in Firefox.download in order and then its own 4 processor steps.
 
-### Other Repos
+## Other Repos
 
 Because authors generally write recipes to serve their own specific needs, you may find that all the parent recipes for a particular recipe are not found in the same repo. For example, a Munki user may not choose to write a pkg recipe for a product if they don’t need it, but someone else who does can write the pkg recipe using the original download recipe as a Parent. This allows recipe authors to leverage the work of others while simultaneously avoiding duplication, but it can cause confusion for new users. In order for AutoPkg to assemble the single recipe object it will run, it needs to have access to all the repos of all the parent recipes, not just the child recipe you are invoking. In short, AutoPkg can’t run what it can’t find.
 
@@ -24,6 +24,6 @@ For a recipe object to be assembled by AutoPkg, all of the necessary repos must 
 
 If you find a recipe you wish to use, you can also ask AutoPkg to add any repos needed to run that recipe and its parent(s) using the `--pull` flag when using the `make-override` or `info` verbs (e.g., `autopkg make-override Recipename.pkg --pull`).
 
-### Overrides
+## Overrides
 
 Overrides are, by definition, child recipes, as they declare a `ParentRecipe` (the recipe you are overriding). Taking the above examples further, if you were running Firefox.munki in production, you would generally create an override for it and run the override. When you run the override, it sees that com.github.autopkg.munki.firefox-rc-en_US (Firefox.munki) is its parent, which itself has a parent of com.github.autopkg.download.firefox-rc-en_US (Firefox.download). Thus, it would create a single recipe object that runs the processors from Firefox.download, then Firefox.munki, then your override (which conventionally has no processors) in order.

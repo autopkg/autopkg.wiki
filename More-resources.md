@@ -1,8 +1,8 @@
-Here are links to some additional resources surrounding AutoPkg and related tools:
+Here are additional resources related to AutoPkg that you might find useful:
 
-### Blog posts
+## Blog Posts
 
-#### Blogs with Multiple Posts
+### Blogs with Multiple Posts
 
 * [Managing OS X](https://managingosx.wordpress.com/?s=AutoPkg) – Greg Neagle, since 2013
 * [Der Flounder](https://derflounder.wordpress.com/category/autopkg/) – Rich Trouton, since 2013
@@ -14,9 +14,10 @@ Here are links to some additional resources surrounding AutoPkg and related tool
 * [apizz - Yet another Mac admin blog](https://aporlebeke.wordpress.com/tag/autopkg/) – AP Orlebeke, since 2020
 * [ElliotJordan.com](https://www.elliotjordan.com/tags/autopkg) – Elliot Jordan, since 2021
 * [Nathaniel Strauss](https://nwstrauss.com/tags/autopkg/) – Nathaniel Strauss, since 2023
+* [Bryson Tyrrell's AutoPkg experiments](http://bryson3gps.wordpress.com/category/autopkg/)
 * [The Geeky Gordo](https://geekygordo.com/tag/autopkg/) – Steve Wood, 2013–15
 
-#### Individual Posts
+### Individual Posts
 
 Listed in reverse chronological order
 
@@ -26,7 +27,7 @@ Listed in reverse chronological order
 * [AutoPkg change notifications](https://seankaiser.com/blog/2013/12/16/autopkg-change-notifications/) - Sean Kaiser, 2013
 * [AutoPkg and Jenkins under one admin account](https://swytechnotes.wordpress.com/2013/10/21/autopkg-and-jenkins-under-one-admin-account/) - Steve Yuroff, 2013
 
-### Videos from Conferences and Meetups
+## Videos from Conferences and Meetups
 
 Listed in reverse chronological order (⭐️ = Important):
 
@@ -54,7 +55,7 @@ Listed in reverse chronological order (⭐️ = Important):
 * ⭐️ [You Oughta Check Out AutoPkg](https://youtu.be/mqK-MAEZekI) - Greg Neagle, Mac Admins at Penn State 2014
 * [Managing Updates - The Next Level](https://docs.macsysadmin.se/2013/2013doc.html) - Greg Neagle, MacSysAdmin 2013
 
-### Community tools
+## Community Tools
 
 * [AutoPkgr](https://github.com/lindegroup/autopkgr) - A Mac app that serves as an interface for AutoPkg's basic features.
 * [AutoPkgSetup](https://github.com/grahampugh/AutoPkgSetup) - A script to automatically install AutoPkg and optionally configure JamfUploader.

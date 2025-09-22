@@ -1,4 +1,4 @@
-## Options for running multiple recipes with AutoPkg
+## Options For Running Multiple Recipes With AutoPkg
 
 `autopkg` has a several mechanisms for running multiple recipes in a single command invocation.
 
@@ -36,7 +36,7 @@ You can also use the `list-recipes` verb to output a list of all recipes that we
 
 `autopkg list-recipes > /path/to/list_of_all_recipes.txt`
 
-### Plist recipe lists
+### Plist Recipe Lists
 
 AutoPkg can also accept a recipe list in a property list format when using the same `-l/--recipe-list` option, in which additional options limited to only this `autopkg run` may be stored for convenient re-use:
 

@@ -1,4 +1,4 @@
-#### Variables that are important to know about if writing recipes
+#### Variables That Are Important To Know About If Writing Recipes
 
 Most AutoPkg recipes to date follow roughly this pattern:
 

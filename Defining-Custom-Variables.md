@@ -1,4 +1,4 @@
-#### Defining & using custom variables in recipes
+#### Defining & Using Custom Variables In Recipes
 
 ## Overview
 
@@ -16,7 +16,7 @@ You can also define your own variables in the Input section of a recipe or overr
 Finally, you can add documentation to your code via custom variable (conventionally labelled as `Comment`).
 ​
 
-## Defining a custom variable in a processor call
+## Defining a Custom Variable In a Processor Call
 
 ​Defining a custom variable attached in the context of a particular processor call dict is as simple as supplying it as a key in the Arguments dictionary and setting its value to the previously collected output variable.
 ​
@@ -35,7 +35,7 @@ Finally, you can add documentation to your code via custom variable (conventiona
 
 ​
 
-### Process dict Example
+### Process Dict Example
 
 ​In the excerpt below (extracted from a `Process` dict), the `FileFinder` processor is used twice to collect the paths of two different files.
 
@@ -71,7 +71,7 @@ Subsequent processors (not listed below) can then use `%previous_file%` and `%fo
 </dict>
 ```
 
-## Defining a custom Input variable
+## Defining a Custom Input Variable
 
 You can create arbitrary variables in the Input dict that are not otherwise defined in the recipe proper.
 
