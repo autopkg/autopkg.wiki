@@ -1,6 +1,6 @@
-With the advent of AutoPkg 2.0, many custom processors that previously relied on `urllib2` in Python 2 will be forced to migrate to Python 3's `urllib`. The transition is not always simple and easy, and writing safe, resilient and well-crafted URL downloading code is still a significant amount of work.
+With the advent of AutoPkg 2.0, many custom processors that previously relied on `urllib2` in Python 2 need migrate to Python 3's `urllib`. The transition is not always simple and easy, and writing safe, resilient and well-crafted URL downloading code is still a significant amount of work.
 
-To ease the pain of that process, there's a new base processor class [URLGetter](https://github.com/autopkg/autopkg/wiki/Processor-URLGetter), which can be subclassed by custom processors in order to make use of some simple download functions. **URLGetter is not meant to replace URLDownloader; it is intended to make downloading things as part of a custom processor simpler.**
+To ease the pain of that process, the base processor class [URLGetter](https://github.com/autopkg/autopkg/wiki/Processor-URLGetter) can be subclassed by custom processors in order to make use of some simple download functions. **URLGetter is not meant to replace URLDownloader; it is intended to make downloading things as part of a custom processor simpler.**
 
 If you want to get started, use the next section to get going quickly. If you want a more detailed explanation for what's available, skip to the longer section.
 
