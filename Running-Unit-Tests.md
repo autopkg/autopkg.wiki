@@ -4,7 +4,7 @@ If you're contributing relatively minor changes to AutoPkg, you probably do not 
 
 ## Setup
 
-1. Install AutoPkg's (with embedded Python 3) and `git` if you haven't already.
+1. Install AutoPkg and `git` if you haven't already.
 
 2. Clone the AutoPkg repo to your local computer.
 
