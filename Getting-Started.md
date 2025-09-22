@@ -4,7 +4,9 @@ Some parts of this short tutorial assume you have a working Munki repo configure
 
 ## Installation and Configuration On macOS
 
-AutoPkg is distributed as an installer package, and it's recommended to also install Git for the purpose of installing and updating community recipes. AutoPkg requires macOS 10.6 or later.
+AutoPkg is distributed as an installer package, and it's recommended to also install Git for the purpose of installing and updating community recipes.
+
+It's strongly recommended to run AutoPkg on the most recent version of macOS, but basic features will work with macOS 10.11 and newer.
 
 ### Install AutoPkg
 
