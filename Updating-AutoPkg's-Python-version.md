@@ -69,7 +69,10 @@
 10. Run the tests using the script in the Scripts folder:
 
     ```bash
-    % ./run_tests.py 
+    ./run_tests.py 
+    ```
+
+    ```console
     ................sss.........................WARNING: Did not load any default preferences.
     ..WARNING: Did not load any default preferences.
     WARNING: Did not load any default preferences.
@@ -98,11 +101,11 @@
 11. Test some other AutoPkg functions
 
     ```bash
-    % autopkg run Firefox.download
+    autopkg run Firefox.download
     ```
 
 12. Test a build using `AutoPkgGitMaster.pkg`:
 
     ```bash
-    % autopkg run AutoPkgGitMaster.pkg -vvvv -k PYTHON_VERSION=3.10.4 -k REQUIREMENTS_FILENAME=new_requirements.txt
+    autopkg run AutoPkgGitMaster.pkg -vvvv -k PYTHON_VERSION=3.10.4 -k REQUIREMENTS_FILENAME=new_requirements.txt
     ```

@@ -81,7 +81,7 @@ AdobeFlashPlayer.pkg
 You can get info on a specific recipe:
 
 ```bash
-% autopkg info GoogleChrome.pkg
+autopkg info GoogleChrome.pkg
 ```
 
 ```console
@@ -102,7 +102,7 @@ Input values:
 In our first example we'll run `autopkg` with a full path to a recipe. Note the `-v` verbosity flag, which will print out some useful progress information:
 
 ```bash
-% autopkg run -v ~/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe
+autopkg run -v ~/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe
 ```
 
 ```console
@@ -176,7 +176,7 @@ If you want to silence those warnings now, you can record trust info for the Goo
 While you can provide a full path to a recipe to run it, you can also just use the recipe name that appears in the output of `autopkg list-recipes`, which is a more convenient way to specify a recipe to run. This time, let's run a Munki recipe.
 
 ```bash
-% autopkg run -v GoogleChrome.munki
+autopkg run -v GoogleChrome.munki
 ```
 
 ```console
@@ -229,7 +229,7 @@ Later we'll see how we can automate this step as well.
 Now, run the same command again: `autopkg run -v GoogleChrome.munki`
 
 ```bash
-% autopkg run -v GoogleChrome.munki
+autopkg run -v GoogleChrome.munki
 ```
 
 ```console
@@ -277,7 +277,7 @@ AutoPkg can run more than one recipe in a given session.
 One of the recipes available in the [autopkg/recipes](https://github.com/autopkg/recipes) recipe repo is "MakeCatalogs.munki". It does what you'd expect, but it's behavior is more subtle than just running `makecatalogs`. By default, it checks the results of any recipes that were run in the same session and only does a `makecatalogs` if something new was imported into the Munki repo. So running this recipe by itself is generally not very useful:
 
 ```bash
-% autopkg run -v MakeCatalogs.munki
+autopkg run -v MakeCatalogs.munki
 ```
 
 ```console
@@ -293,7 +293,7 @@ Nothing downloaded, packaged or imported.
 But if you add this recipe to the end of a run of other recipes that do import something, it does the right thing:
 
 ```bash
-% autopkg run -v Firefox.munki Thunderbird.munki MakeCatalogs.munki
+autopkg run -v Firefox.munki Thunderbird.munki MakeCatalogs.munki
 ```
 
 ```console
@@ -362,7 +362,7 @@ You can see it downloaded and imported Firefox, then Thunderbird, then rebuilt t
 If we run these recipes again, we see it skips the tasks that are not needed:
 
 ```bash
-% autopkg run -v Firefox.munki Thunderbird.munki MakeCatalogs.munki
+autopkg run -v Firefox.munki Thunderbird.munki MakeCatalogs.munki
 ```
 
 ```console
@@ -426,7 +426,7 @@ This behavior keeps autopkg from re-importing the same items over and over into 
 You can also run a list of recipes at once by using the `--recipe-list` parameter, and giving the path to a text file which contains a single recipe on each line:
 
 ```bash
-% autopkg run -v --recipe-list Recipes.txt
+autopkg run -v --recipe-list Recipes.txt
 ```
 
 A valid text file would be:

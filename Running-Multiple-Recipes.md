@@ -15,7 +15,7 @@ It can also take a `--recipe-list` option (or simply `-l`) pointing to a plain t
 In both cases, all downloads and imports will be performed in one operation and the summary will include all recipes:
 
 ```bash
-% autopkg run Firefox.munki BBEdit.munki VLC.munki
+autopkg run Firefox.munki BBEdit.munki VLC.munki
 ```
 
 ```console
