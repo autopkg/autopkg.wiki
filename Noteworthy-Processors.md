@@ -13,6 +13,7 @@ There are tasks that recipe writers have found helpful when handling management 
 | Intune        | [IntuneUploader](https://github.com/almenscorner/intune-uploader/tree/main) |
 | Kandji        | [KAPPA](https://github.com/kandji-inc/KAPPA?tab=readme-ov-file#usage) |
 | Workspace ONE | [WorkSpaceOneImporter](https://github.com/codeskipper/WorkSpaceOneImporter) |
+| Fleet         | [FleetImporter](https://github.com/autopkg/fleet-recipes) |
 
 ## Generic Utilities
 
