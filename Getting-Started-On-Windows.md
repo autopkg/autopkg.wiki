@@ -32,3 +32,9 @@ For Windows, Generally:
 
 - AutoPkg Dev Setup and Check: <https://github.com/jgstew/jgstew-recipes/blob/main/check_setup_win.bat>
 - GitHub Action that works on Windows: <https://github.com/jgstew/jgstew-recipes/blob/main/.github/workflows/VersionGetMajorMinor.yaml>
+
+### Conference Sessions
+
+- [From Mac to Windows: Expanding AutoPkg’s Reach](https://youtu.be/7tBAcXXuLRU) – Shoolin Saini, Albert Koch - PSU Mac Admins Conference 2025
+* [Using AutoPkg for Windows Software 2.0](https://youtu.be/BDdcXtjv6y4) - James Stewart - PSU Mac Admins Conference, 2023 July 20
+* [Using AutoPkg for Windows Software](https://youtu.be/w4WM6M89hmg) - James Stewart and Matt Hansen - PSU Mac Admins Conference 2015
