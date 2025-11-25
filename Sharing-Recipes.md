@@ -35,7 +35,10 @@ As an author/maintainer of a repository of recipes in the AutoPkg org, your reci
     find ~/path/to/your_repo -iname "*.recipe" -exec plutil -lint "{}" '+'
     ```
 
-    For more advanced linting, there are [pre-commit](https://pre-commit.com/) hooks that validate AutoPkg recipes here: <https://github.com/homebysix/pre-commit-macadmin>
+    For more advanced linting, consider using [pre-commit](https://pre-commit.com/) hooks that validate AutoPkg recipes here: <https://github.com/homebysix/pre-commit-macadmin>.
+
+    > [!TIP]
+    > Inclusion of a `.pre-commit-config.yaml` file in your repo will automatically enable pre-commit.ci automation for checking pull requests, committing autofixes, and periodically updating pre-commit hook versions.
 
 - **Avoid duplicating existing recipes**
 
