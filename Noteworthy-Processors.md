@@ -60,7 +60,6 @@ There are tasks that recipe writers have found helpful when handling management 
 |[VersionRegexGenerator](https://github.com/autopkg/grahampugh-recipes/blob/master/CommonProcessors/VersionRegexGenerator.py)|Generates a regex which encompasses the supplied version plus any realistic newer version. Useful in scoping computer groups in Jamf Pro for Munki-like patch version control.|[@grahampugh](https://github.com/grahampugh)|
 |[VersionSplitter](https://github.com/autopkg/homebysix-recipes/blob/master/VersionSplitter/VersionSplitter.py)|Splits version numbers and returns the specified index.|[@homebysix](https://github.com/homebysix)|
 |[VirusTotalAnalyzer](https://github.com/hjuutilainen/autopkg-virustotalanalyzer)|Query downloaded files from the VirusTotal database.|[@hjuutilainen](https://github.com/hjuutilainen)|
-|[XMLReader](https://github.com/autopkg/triti-recipes/blob/master/SharedProcessors/XMLReader.py)|Read and return values from XML files.|[@triti](https://github.com/triti)|
 |[YAML](https://github.com/autopkg/n8felton-recipes/blob/master/SharedProcessors/YAML.py)|Parse YAML into usable autopkg variables|[@n8felton](https://github.com/n8felton)|
 
 ## Older Commit
