@@ -10,14 +10,15 @@ Once you have setup AutoPkg (see [Getting Started](https://github.com/autopkg/au
 
 You can search for recipes in one of these ways:
 
+- In Terminal, use the command `autopkg search` with your desired search term.**
+- Use [autopkgweb.com](https://autopkgweb.com).
 - Use the Search bar on this page, which will offer to search this repo or search the org; you want to search the org (org:autopkg).
 - Go to the following URL, substituting your search term for SearchTerm (spaces should be escaped as `%20`): [https://github.com/search? type=code&q=org%3Aautopkg+SearchTerm](https://github.com/search?type=code&q=org%3Aautopkg+).
-- In Terminal, use the command `autopkg search` with your desired search term.**
 - If using [AutoPkgr](https://github.com/lindegroup/autopkgr) (a GUI front end to AutoPkg, developed independently from this project), you can search GitHub using the "Search for a recipe on GitHub" field.** If you use the Filter Recipes search field, it will only search the repos you have already downloaded.
 
-If you cannot find a recipe that suits your needs, you may write your own.
+For a deeper dive, see [[Finding Recipes]].
 
-** Note that this kind of search does not work reliably unless you [add a GitHub token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) to your [AutoPkg Preferences](https://github.com/autopkg/autopkg/wiki/Preferences) (e.g., `defaults write com.github.autopkg GITHUB_TOKEN GitHubTokenValue`). A future version of AutoPkg (likely 3.0) will first search internally amongst the recipe repos you have downloaded to partially avoid this issue.
+If you cannot find a recipe that suits your needs, you may write your own.
 
 ## Add recipe repo(s)
 

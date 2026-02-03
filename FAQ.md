@@ -79,3 +79,6 @@ If you specify a recipe by name, (e.g., `autopkg run SomeProduct.download`), Aut
 It can be beneficial to provide a Personal Access Token to AutoPkg. An example of why someone might need to do this is if they are hitting GitHub's API rate limit, which can sometimes happen when executing automated searching (e.g., using the `autopkg info -p` command to pull parent repositories). In version [1.0.4](https://github.com/autopkg/autopkg/releases/tag/v1.0.4), AutoPkg introduced a way to use a [personal access token](https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token). AutoPkg looks for either a GITHUB_TOKEN preference key or a file containing the token present in the logged-in user's home folder: `~/.autopkg_gh_token`.
 
 If you're only planning to use the token for `autopkg search foo`, you can set the scope (or permission) for your new token to `public_repo` and leave the other options unchecked.
+
+> [!NOTE]
+> As of AutoPkg 2.9.0, a GitHub token is not necessary for the `search` verb to work.
