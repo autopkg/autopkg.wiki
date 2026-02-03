@@ -5,7 +5,7 @@ AutoPkg's download processor makes use of a couple of standard HTTP headers ("la
 For example:  
 VLC is hosted on multiple mirrors, and the different mirrors have different "last-modified" time stamps. If AutoPkg gets a mirror with a "last-modified" date that's different than what AutoPkg previously saw for VLC, AutoPkg will download the "newer" VLC. Of course, once it's downloaded, AutoPkg will discover it's a VLC version it already has.
 
-### Every Time I Run a .munki Recipe It Keeps Importing the Item Into My Repo. Why?
+### Every time I run a .munki recipe it keeps importing the item into my repo. Why?
 
 AutoPkg doesn't automatically rebuild your Munki catalogs for you, so the new items copied to the repo don't actually exist in any catalogs.
 
