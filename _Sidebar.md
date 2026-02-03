@@ -39,7 +39,6 @@
 * **Processor Reference**
     * [[AppDmgVersioner|Processor-AppDmgVersioner]]
     * [[AppPkgCreator|Processor-AppPkgCreator]]
-    * [[BrewCaskInfoProvider|Processor-BrewCaskInfoProvider]]
     * [[CodeSignatureVerifier|Processor-CodeSignatureVerifier]]
     * [[Copier|Processor-Copier]]
     * [[CURLDownloader|Processor-CURLDownloader]]
@@ -82,6 +81,7 @@
     * [[URLDownloaderPython|Processor-URLDownloaderPython]]
     * [[URLGetter|Processor-URLGetter]]
     * [[URLTextSearcher|Processor-URLTextSearcher]]
+    * [[VariableSetter|Processor-VariableSetter]]
     * [[Versioner|Processor-Versioner]]
 
 ### Development

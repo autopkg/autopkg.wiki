@@ -7,6 +7,8 @@
 
 Calls autopkgserver to create a package.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **pkg\_request:**
@@ -15,6 +17,7 @@ Calls autopkgserver to create a package.
 - **force\_pkg\_build:**
     - **required:** False
     - **description:** When set, this forces building a new package even if a package already exists in the output directory with the same identifier and version number. Defaults to False
+    - **default:** False
 
 ## Output Variables
 
@@ -24,3 +27,4 @@ Calls autopkgserver to create a package.
     - **description:** True if a new package was actually requested to be built. False if a package with the same filename, identifier and version already exists and thus no package was built (see 'force\_pkg\_build' input variable.
 - **pkg\_creator\_summary\_result:**
     - **description:** Description of interesting results.
+

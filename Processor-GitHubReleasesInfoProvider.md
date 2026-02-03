@@ -5,8 +5,12 @@
 
 ## Description
 
-Get metadata from the latest release from a GitHub project using the GitHub Releases API.
-Requires version 0.5.0.
+Get metadata from the latest release from a GitHub project using the
+    GitHub Releases API.
+
+
+
+Introduced in AutoPkg version 0.5.0.
 
 ## Input Variables
 
@@ -30,16 +34,20 @@ Requires version 0.5.0.
     - **description:** Optional array of curl options to include with the download request.
 - **CURL\_PATH:**
     - **required:** False
-    - **default:** /usr/bin/curl
     - **description:** Path to curl binary. Defaults to /usr/bin/curl.
+    - **default:** /usr/bin/curl
 - **GITHUB\_URL:**
     - **required:** False
-    - **default:** <https://api.github.com>
-    - **description:** If your organization has an internal GitHub instance set this value to your internal GitHub URL ie. '<https://git.internal.corp.com/api/v3>'
+    - **description:** If your organization has an internal GitHub instance set this value to your internal GitHub URL ie. 'https://git.internal.corp.com/api/v3'
+    - **default:** https://api.github.com
 - **GITHUB\_TOKEN\_PATH:**
     - **required:** False
-    - **default:** ~/.autopkg\_gh\_token
     - **description:** Path to a file containing your GitHub token. Can be a relative path or absolute path. ie. '~/.custom\_gh\_token' or '/path/to/token' NOTE: the AutoPkg preference 'GITHUB\_TOKEN' takes precedence over this value.
+    - **default:** ~/.autopkg\_gh\_token
+- **GITHUB\_RELEASES\_PER\_PAGE:**
+    - **required:** False
+    - **default:** 30
+    - **description:** Number of releases to fetch per page, defaults to 30.
 
 ## Output Variables
 
@@ -53,3 +61,4 @@ Requires version 0.5.0.
     - **description:** Version info parsed, naively derived from the release's tag.
 - **asset\_created\_at:**
     - **description:** The release time of the asset.
+

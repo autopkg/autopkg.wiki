@@ -7,6 +7,8 @@
 
 Creates a disk image from a directory.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **dmg\_root:**
@@ -18,14 +20,20 @@ Creates a disk image from a directory.
 - **dmg\_format:**
     - **required:** False
     - **description:** The dmg format. Defaults to UDZO.
+    - **default:** UDZO
 - **dmg\_filesystem:**
     - **required:** False
     - **description:** The dmg filesystem. Defaults to HFS+.
+    - **default:** HFS+
 - **dmg\_zlib\_level:**
     - **required:** False
     - **description:** Compression level between '1' and '9' to use when using UDZO. Defaults to '5', a point beyond which very little space savings is gained.
+    - **default:** 5
 - **dmg\_megabytes:**
     - **required:** False
     - **description:** Value to set for the '-megabytes' option, useful as a workaround when hdiutil cannot accurately estimate the required size for the dmg before compression. Not normally required, and the option will not be used if this variable is not defined.
 
 ## Output Variables
+
+None.
+

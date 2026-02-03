@@ -9,6 +9,8 @@ Edit current munki pkginfo to set the 'catalog' key to the default
     catalog preference for munkiimport (com.googlecode.munki.munkiimport),
     if one has been set. Typically this would be run as a preprocessor.
 
+Introduced in AutoPkg version 0.4.2.
+
 ## Input Variables
 
 - **pkginfo:**
@@ -19,3 +21,4 @@ Edit current munki pkginfo to set the 'catalog' key to the default
 
 - **pkginfo:**
     - **description:** Updated pkginfo.
+

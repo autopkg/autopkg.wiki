@@ -7,8 +7,7 @@
 
 Flatten an expanded package using pkgutil.
 
-    Requires version 0.2.4.
-    
+Introduced in AutoPkg version 0.2.4.
 
 ## Input Variables
 
@@ -20,3 +19,6 @@ Flatten an expanded package using pkgutil.
     - **required:** True
 
 ## Output Variables
+
+None.
+

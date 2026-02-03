@@ -7,6 +7,8 @@
 
 Returns version information from a plist
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **input\_plist\_path:**
@@ -14,19 +16,20 @@ Returns version information from a plist
     - **description:** File path to a plist. Can point to a path inside a .dmg which will be mounted.
 - **plist\_version\_key:**
     - **required:** False
-    - **default:** CFBundleShortVersionString
     - **description:** Which plist key to use; defaults to CFBundleShortVersionString
+    - **default:** CFBundleShortVersionString
 - **skip\_single\_root\_dir:**
     - **required:** False
-    - **default:** False
     - **description:** If this flag is set, `input\_plist\_path` points inside a zip file, and there is a single directory inside the zip file at the root of the archive, then interpret the path in the archive as being relative to that directory. Example:
           input\_plist\_path=/tmp/some/archive.zip/path/to/version.plist
           archive.zip
             archive-abcdef/
               path/to/version.plist
         Will use `archive-abcdef/path/to/version.plist` as the final path. If there is more than one file or directory at the root, the Processor will fail.
+    - **default:** False
 
 ## Output Variables
 
 - **version:**
     - **description:** Version of the item.
+

@@ -7,6 +7,8 @@
 
 Modifies the receipts key in a Munki pkginfo.
 
+Introduced in AutoPkg version 2.7.
+
 ## Input Variables
 
 - **pkginfo\_repo\_path:**
@@ -17,3 +19,6 @@ Modifies the receipts key in a Munki pkginfo.
     - **description:** Array of package IDs to turn optional for Munki
 
 ## Output Variables
+
+None.
+

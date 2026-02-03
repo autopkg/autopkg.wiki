@@ -7,15 +7,18 @@
 
 Moves/renames a file.
 
-    Requires version 0.2.9.
+Introduced in AutoPkg version 0.2.9.
 
 ## Input Variables
 
 - **source:**
-    - **description:** Source file
     - **required:** True
+    - **description:** Full path to the file to be moved or renamed.
 - **target:**
-    - **description:** Target file
     - **required:** True
+    - **description:** Full path where the file should be moved to.
 
 ## Output Variables
+
+None.
+

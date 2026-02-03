@@ -7,6 +7,8 @@
 
 Copies source\_pkg to pkg\_path.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **source\_pkg:**
@@ -22,3 +24,4 @@ Copies source\_pkg to pkg\_path.
     - **description:** Path to copied pkg.
 - **pkg\_copier\_summary\_result:**
     - **description:** Description of interesting results.
+

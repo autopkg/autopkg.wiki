@@ -5,7 +5,9 @@
 
 ## Description
 
-Provides URL to the highest version number or latest update.
+Provides URL and version information from a Sparkle feed.
+
+Introduced in AutoPkg version 0.1.0.
 
 ## Input Variables
 
@@ -21,6 +23,7 @@ Provides URL to the highest version number or latest update.
 - **alternate\_xmlns\_url:**
     - **required:** False
     - **description:** Alternate URL for the XML namespace, if the appcast is using an alternate one. Defaults to that used for 'vanilla' Sparkle appcasts.
+    - **default:** http://www.andymatuschak.org/xml-namespaces/sparkle
 - **curl\_opts:**
     - **required:** False
     - **description:** Optional array of options to include with the download request.
@@ -30,6 +33,7 @@ Provides URL to the highest version number or latest update.
 - **urlencode\_path\_component:**
     - **required:** False
     - **description:** Boolean value to specify if the path component from the sparkle feed needs to be urlencoded. Defaults to True.
+    - **default:** True
 - **update\_channel:**
     - **required:** False
     - **description:** Sparkle 2 provides specifying what channel an update is on. You can specify which channel to look for via this key. If a channel is defined, and exists, then this defined channel will be used.
@@ -45,3 +49,4 @@ Provides URL to the highest version number or latest update.
     - **description:** Version for the download extracted from the feed. This is a human-readable version if the feed has it (e.g., 2.3.4-pre4), and the basic machine-readable version (e.g., 823a) otherwise.
 - **additional\_pkginfo:**
     - **description:** A pkginfo containing additional keys extracted from the appcast feed. Currently this is 'description' and 'minimum\_os\_version' if it was defined in the feed.
+

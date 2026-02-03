@@ -7,8 +7,13 @@
 
 Raises a ProcessorError if the PKG variable doesn't exist.
 
-    Requires version 0.5.1.
+Introduced in AutoPkg version 0.5.1.
 
 ## Input Variables
 
+None.
+
 ## Output Variables
+
+None.
+

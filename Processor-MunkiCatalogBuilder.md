@@ -5,9 +5,18 @@
 
 ## Description
 
-DEPRECATED. This processor now emits a warning and performs no function.
-    Previously it rebuilt Munki catalogs.
+DEPRECATED. This processor now emits a warning and performs no function. Previously it rebuilt Munki catalogs.
+
+Introduced in AutoPkg version 0.1.0.
+
+> [!WARNING]
+> **This processor was deprecated in AutoPkg version 2.7.5 and may be removed in a future release.**
 
 ## Input Variables
 
+None.
+
 ## Output Variables
+
+None.
+

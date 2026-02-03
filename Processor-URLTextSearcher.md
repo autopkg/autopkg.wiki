@@ -8,31 +8,32 @@
 Downloads a URL using curl and performs a regular expression match
     on the text.
 
-    Requires version 1.4.
+Introduced in AutoPkg version 0.2.9.
 
 ## Input Variables
 
 - **re\_pattern:**
+    - **required:** True
     - **description:** Regular expression (Python) to match against page.
-    - **required:** True
 - **url:**
-    - **description:** URL to download
     - **required:** True
+    - **description:** URL to search for the regex pattern.
 - **result\_output\_var\_name:**
-    - **description:** The name of the output variable that is returned by the match. If not specified then a default of "match" will be used.
     - **required:** False
+    - **description:** The name of the output variable that is returned by the match. If not specified then a default of "match" will be used.
     - **default:** match
 - **request\_headers:**
+    - **required:** False
     - **description:** Optional dictionary of headers to include with the download request.
-    - **required:** False
 - **curl\_opts:**
+    - **required:** False
     - **description:** Optional array of curl options to include with the download request.
-    - **required:** False
 - **re\_flags:**
-    - **description:** Optional array of strings of Python regular expression flags. E.g. IGNORECASE.
     - **required:** False
+    - **description:** Optional array of strings of Python regular expression flags. E.g. IGNORECASE.
 
 ## Output Variables
 
 - **result\_output\_var\_name:**
     - **description:** First matched sub-pattern from input found on the fetched URL. Note the actual name of variable depends on the input variable "result\_output\_var\_name" or is assigned a default of "match."
+

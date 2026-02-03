@@ -7,6 +7,8 @@
 
 Calls autopkginstalld to install a package.
 
+Introduced in AutoPkg version 0.4.0.
+
 ## Input Variables
 
 - **pkg\_path:**
@@ -25,3 +27,4 @@ Calls autopkginstalld to install a package.
     - **description:** Result of install request.
 - **installer\_summary\_result:**
     - **description:** Description of interesting results.
+

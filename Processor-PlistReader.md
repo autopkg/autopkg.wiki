@@ -12,7 +12,7 @@ Extracts values from top-level keys in a plist file, and assigns to
     'CFBundleShortVersionString' to 'version'. This can be used as a replacement
     for both the AppDmgVersioner and Versioner processors.
 
-    Requires version 0.2.5.
+Introduced in AutoPkg version 0.2.5.
 
 ## Input Variables
 
@@ -21,11 +21,12 @@ Extracts values from top-level keys in a plist file, and assigns to
     - **description:** Path to a plist to be read. If a path to a bundle (ie. a .app) is given, its Info.plist will be found and used. If the path is a folder, it will be searched and the first found bundle will be used. The path can also contain a dmg/iso file and it will be mounted.
 - **plist\_keys:**
     - **required:** False
+    - **description:** ('Dictionary of plist values to query. Key names should match a top-level key to read. Values should be the desired output variable name. Defaults to: ', "{'CFBundleShortVersionString': 'version'}")
     - **default:**
         - **CFBundleShortVersionString:** version
-    - **description:** ('Dictionary of plist values to query. Key names should match a top-level key to read. Values should be the desired output variable name. Defaults to: ', "{'CFBundleShortVersionString': 'version'}")
 
 ## Output Variables
 
 - **plist\_reader\_output\_variables:**
     - **description:** Output variables per 'plist\_keys' supplied as input. Note that this output variable is used as both a placeholder for documentation and for auditing purposes. One should use the actual named output variables as given as values to 'plist\_keys' to refer to the output of this processor.
+

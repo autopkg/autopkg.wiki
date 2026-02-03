@@ -8,6 +8,8 @@
 Calls autopkginstalld to copy items from a disk image to the root
     filesystem.
 
+Introduced in AutoPkg version 0.4.0.
+
 ## Input Variables
 
 - **dmg\_path:**
@@ -26,3 +28,4 @@ Calls autopkginstalld to copy items from a disk image to the root
     - **description:** Result of install request.
 - **install\_from\_dmg\_summary\_result:**
     - **description:** Description of interesting results.
+

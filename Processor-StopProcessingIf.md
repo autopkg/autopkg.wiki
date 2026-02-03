@@ -8,13 +8,16 @@
 Sets a variable to tell AutoPackager to stop processing a recipe if a
     predicate comparison evaluates to true.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **predicate:**
     - **required:** True
-    - **description:** NSPredicate-style comparison against an environment key. See <http://developer.apple.com/library/mac/#documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html>
+    - **description:** NSPredicate-style comparison against an environment key. See http://developer.apple.com/library/mac/#documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html
 
 ## Output Variables
 
 - **stop\_processing\_recipe:**
     - **description:** Boolean. Should we stop processing the recipe?
+

@@ -8,6 +8,8 @@
 Extracts the contents of a bundle-style pkg (possibly on a disk image)
     to pkgroot.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **pkg\_path:**
@@ -18,3 +20,6 @@ Extracts the contents of a bundle-style pkg (possibly on a disk image)
     - **description:** Path to where the new package root will be created.
 
 ## Output Variables
+
+None.
+

@@ -7,6 +7,8 @@
 
 Generates an installs array for a pkginfo file.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **installs\_item\_paths:**
@@ -29,3 +31,4 @@ Example:
 
 - **additional\_pkginfo:**
     - **description:** Pkginfo dictionary containing installs array.
+

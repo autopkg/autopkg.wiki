@@ -7,16 +7,21 @@
 
 Create a file.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **file\_path:**
     - **required:** True
-    - **description:** Path to a file to create.
+    - **description:** Full path where the new file will be created.
 - **file\_content:**
     - **required:** True
-    - **description:** Contents to put in file.
+    - **description:** Text content to write to the created file.
 - **file\_mode:**
     - **required:** False
     - **description:** String. Numeric mode for file in octal format.
 
 ## Output Variables
+
+None.
+

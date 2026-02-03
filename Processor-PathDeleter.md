@@ -7,6 +7,8 @@
 
 Deletes file paths.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **path\_list:**
@@ -14,3 +16,6 @@ Deletes file paths.
     - **description:** An array or list of pathnames to be deleted, even if that list contains a single item.
 
 ## Output Variables
+
+None.
+

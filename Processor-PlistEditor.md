@@ -8,6 +8,8 @@
 Merges data with an input plist (which can be empty) and writes a new
     plist.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **input\_plist\_path:**
@@ -21,3 +23,6 @@ Merges data with an input plist (which can be empty) and writes a new
     - **description:** A dictionary of data to be merged with the data from the input plist.
 
 ## Output Variables
+
+None.
+

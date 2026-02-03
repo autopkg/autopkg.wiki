@@ -7,6 +7,8 @@
 
 Extracts bundle ID and version of app inside dmg.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **dmg\_path:**
@@ -21,3 +23,4 @@ Extracts bundle ID and version of app inside dmg.
     - **description:** Bundle identifier of the app.
 - **version:**
     - **description:** Version of the app.
+

@@ -7,6 +7,8 @@
 
 Unpacks a package payload.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **pkg\_payload\_path:**
@@ -20,3 +22,6 @@ Unpacks a package payload.
     - **description:** Whether the contents of the destination directory will be removed before unpacking.
 
 ## Output Variables
+
+None.
+

@@ -7,6 +7,8 @@
 
 Merges two pkginfo dictionaries.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **pkginfo:**
@@ -20,3 +22,4 @@ Merges two pkginfo dictionaries.
 
 - **pkginfo:**
     - **description:** Merged pkginfo.
+

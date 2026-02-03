@@ -7,6 +7,8 @@
 
 Creates an PackageInfo file for a package.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **template\_path:**
@@ -26,3 +28,6 @@ Creates an PackageInfo file for a package.
     - **description:** 'flat' or 'bundle'.
 
 ## Output Variables
+
+None.
+

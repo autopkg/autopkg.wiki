@@ -7,7 +7,7 @@
 
 Verifies application bundle or installer package signature.
 
-    Requires version 0.3.1.
+Introduced in AutoPkg version 0.3.1.
 
 ## Input Variables
 
@@ -19,15 +19,16 @@ Verifies application bundle or installer package signature.
     - **description:** File path to an application bundle (.app) or installer package (.pkg or .mpkg). Can point to a path inside a .dmg which will be mounted.
 - **expected\_authority\_names:**
     - **required:** False
-    - **description:** An array of strings defining a list of expected certificate authority names. Complete list of the certificate name chain is required and it needs to be in the correct order. These can be determined by running:
-    pkgutil --check-signature <path\_to\_pkg>
+    - **description:** An array of strings defining a list of expected certificate authority names. Complete list of the certificate name chain is required and it needs to be in the correct order. These can be determined by running: 
+	pkgutil --check-signature <path\_to\_pkg>
 - **requirement:**
     - **required:** False
     - **description:** A requirement string to pass to codesign. This should always be set to the original designated requirement of the application and can be determined by running:
-    $ codesign --display -r- <path\_to\_app>
+	$ codesign --display -r- <path\_to\_app>
 - **deep\_verification:**
     - **required:** False
     - **description:** Boolean value to specify that any nested code content will be recursively verified as to its full content. Note that this option is ignored if the current system version is less than 10.9.
+    - **default:** True
 - **strict\_verification:**
     - **required:** False
     - **description:** Boolean value to control the strictness of signature validation. If not defined, codesign defaults are used. Note that this option is ignored if the current system version is less than 10.11.
@@ -36,3 +37,6 @@ Verifies application bundle or installer package signature.
     - **description:** Array of additional argument strings to pass to codesign.
 
 ## Output Variables
+
+None.
+

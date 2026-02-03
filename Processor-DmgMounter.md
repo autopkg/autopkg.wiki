@@ -7,6 +7,13 @@
 
 Base class for Processors that need to mount disk images.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
+None.
+
 ## Output Variables
+
+None.
+

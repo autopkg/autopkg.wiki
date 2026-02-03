@@ -7,6 +7,8 @@
 
 Copies source\_path to destination\_path.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **source\_path:**
@@ -20,3 +22,6 @@ Copies source\_path to destination\_path.
     - **description:** Whether the destination will be overwritten if necessary. Uses a boolean value.
 
 ## Output Variables
+
+None.
+

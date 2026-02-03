@@ -7,6 +7,8 @@
 
 Downloads a URL to the specified download\_dir using curl.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **url:**
@@ -25,18 +27,18 @@ Downloads a URL to the specified download\_dir using curl.
     - **required:** False
     - **description:** Filename to override the URL's tail.
 - **prefetch\_filename:**
-    - **default:** False
     - **required:** False
     - **description:** If True, URLDownloader attempts to determine filename from HTTP headers downloaded before the file itself. 'prefetch\_filename' overrides 'filename' option. Filename is determined from the first available source of information in this order:
-    1. Content-Disposition header
-    2. Location header
-    3. 'filename' option (if set)
-    4. last part of 'url'.  
+	1. Content-Disposition header
+	2. Location header
+	3. 'filename' option (if set)
+	4. last part of 'url'.  
 'prefetch\_filename' is useful for URLs with redirects.
-- **CHECK\_FILESIZE\_ONLY:**
     - **default:** False
+- **CHECK\_FILESIZE\_ONLY:**
     - **required:** False
     - **description:** If True, a server's ETag and Last-Modified headers will not be checked to verify whether a download is newer than a cached item, and only Content-Length (filesize) will be used. This is useful for cases where a download always redirects to different mirrors, which could cause items to be needlessly re-downloaded. Defaults to False.
+    - **default:** False
 - **PKG:**
     - **required:** False
     - **description:** Local path to the pkg/dmg we'd otherwise download. If provided, the download is skipped and we just use this package or disk image.
@@ -53,3 +55,4 @@ Downloads a URL to the specified download\_dir using curl.
     - **description:** Boolean indicating if the download has changed since the last time it was downloaded.
 - **url\_downloader\_summary\_result:**
     - **description:** Description of interesting results.
+

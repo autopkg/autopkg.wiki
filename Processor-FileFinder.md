@@ -9,18 +9,18 @@ Finds a filename for use in other Processors.
 
     Currently only supports glob filename patterns.
 
-    Requires version 0.2.3.
-    
+
+Introduced in AutoPkg version 0.2.3.
 
 ## Input Variables
 
 - **pattern:**
-    - **description:** Shell glob pattern to match files by
     - **required:** True
+    - **description:** Shell glob pattern to match files by
 - **find\_method:**
+    - **required:** False
     - **description:** Type of pattern to match. Currently only supported type is "glob" (also the default)
     - **default:** glob
-    - **required:** False
 
 ## Output Variables
 
@@ -30,3 +30,4 @@ Finds a filename for use in other Processors.
     - **description:** DMG-relative path of found filename
 - **found\_basename:**
     - **description:** Basename of found filename
+

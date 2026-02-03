@@ -5,7 +5,9 @@
 
 ## Description
 
-This processor outputs a warning that the recipe has been deprecated.
+This processor outputs a warning that a recipe has been deprecated.
+
+Introduced in AutoPkg version 1.1.
 
 ## Input Variables
 
@@ -16,4 +18,5 @@ This processor outputs a warning that the recipe has been deprecated.
 ## Output Variables
 
 - **deprecation\_summary\_result:**
-    - **description:** Description of interesting results.
+    - **description:** Summary of recipe deprecation warnings.
+

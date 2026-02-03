@@ -7,22 +7,24 @@
 
 Imports a pkg or dmg to the Munki repo.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **MUNKI\_REPO:**
-    - **description:** Path to a mounted Munki repo.
     - **required:** True
+    - **description:** Path to a mounted Munki repo.
 - **MUNKI\_REPO\_PLUGIN:**
-    - **description:** Munki repo plugin. Defaults to FileRepo. Munki must be installed and available  at MUNKILIB\_DIR if a plugin other than FileRepo is specified.
     - **required:** False
+    - **description:** Munki repo plugin. Defaults to FileRepo. Munki must be installed and available  at MUNKILIB\_DIR if a plugin other than FileRepo is specified.
     - **default:** FileRepo
 - **MUNKILIB\_DIR:**
-    - **description:** Directory path that contains munkilib. Defaults to /usr/local/munki
     - **required:** False
+    - **description:** Directory path that contains munkilib. Defaults to /usr/local/munki
     - **default:** /usr/local/munki
 - **force\_munki\_repo\_lib:**
-    - **description:** When True, munki code libraries will be utilized when the FileRepo plugin is used. Munki must be installed and available at MUNKILIB\_DIR
     - **required:** False
+    - **description:** When True, munki code libraries will be utilized when the FileRepo plugin is used. Munki must be installed and available at MUNKILIB\_DIR
     - **default:** False
 - **pkg\_path:**
     - **required:** True
@@ -55,11 +57,12 @@ Imports a pkg or dmg to the Munki repo.
     - **required:** False
     - **description:** Path to an uninstaller pkg, supported for Adobe installer\_type items.
 - **MUNKI\_PKGINFO\_FILE\_EXTENSION:**
+    - **required:** False
     - **description:** Extension for output pkginfo files. Default is 'plist'.
-    - **required:** False
+    - **default:** plist
 - **metadata\_additions:**
-    - **description:** A dictionary that will be merged with the pkginfo \_metadata.  Unique keys will be added, but overlapping keys will replace existing values.
     - **required:** False
+    - **description:** A dictionary that will be merged with the pkginfo \_metadata.  Unique keys will be added, but overlapping keys will replace existing values.
 
 ## Output Variables
 
@@ -73,3 +76,4 @@ Imports a pkg or dmg to the Munki repo.
     - **description:** True if item was imported.
 - **munki\_importer\_summary\_result:**
     - **description:** Description of interesting results.
+

@@ -7,6 +7,8 @@
 
 Calls autopkgserver to create a package from an application.
 
+Introduced in AutoPkg version 1.0.
+
 ## Input Variables
 
 - **app\_path:**
@@ -24,9 +26,11 @@ Calls autopkgserver to create a package from an application.
 - **version\_key:**
     - **required:** False
     - **description:** Alternate key from which to get the app version. If the key does not exist in the app's Info.plist, a ProcessorError will be raised.
+    - **default:** CFBundleShortVersionString
 - **force\_pkg\_build:**
     - **required:** False
     - **description:** When set, this forces building a new package even if a package already exists in the output directory with the same identifier and version number. Defaults to False
+    - **default:** False
 
 ## Output Variables
 
@@ -36,3 +40,4 @@ Calls autopkgserver to create a package from an application.
     - **description:** Version of the app.
 - **app\_pkg\_creator\_summary\_result:**
     - **description:** Description of interesting results.
+

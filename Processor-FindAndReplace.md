@@ -11,8 +11,9 @@ Searches the provided 'input\_string' and replaces instances of the 'find'
     Returns 'output\_string' (or other variable specified by 'result\_output\_var\_name')
     containing the result of the find/replace operation.
 
-    Requires version 2.7.6.
-    
+
+
+Introduced in AutoPkg version 2.7.6.
 
 ## Input Variables
 
@@ -27,10 +28,11 @@ Searches the provided 'input\_string' and replaces instances of the 'find'
     - **description:** The string that you want to replace the "find" string with.
 - **result\_output\_var\_name:**
     - **required:** False
-    - **default:** output\_string
     - **description:** The name of the output variable containing the result of the find/replace operation. If not specified then a default of "output\_string" will "be used.
+    - **default:** output\_string
 
 ## Output Variables
 
 - **output\_string:**
     - **description:** The result of find/replace on the input string.
+

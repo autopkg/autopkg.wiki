@@ -7,6 +7,8 @@
 
 Archive decompressor for zip and common tar-compressed formats.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **archive\_path:**
@@ -27,3 +29,6 @@ Archive decompressor for zip and common tar-compressed formats.
     - **default:** False
 
 ## Output Variables
+
+None.
+

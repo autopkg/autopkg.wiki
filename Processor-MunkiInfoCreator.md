@@ -7,6 +7,8 @@
 
 Creates a pkginfo file for a munki package.
 
+Introduced in AutoPkg version 0.1.0.
+
 ## Input Variables
 
 - **pkg\_path:**
@@ -26,3 +28,4 @@ Creates a pkginfo file for a munki package.
 
 - **munki\_info:**
     - **description:** The pkginfo property list.
+
