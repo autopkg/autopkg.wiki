@@ -1,38 +1,63 @@
-> [!NOTE]
-> **NOTE: The GitHub search API has become unreliable of late.**
-> If `autopkg search` does not find what you are looking for, or you get curl errors, consider using [autopkgweb.com](https://autopkgweb.com).
->
-> Alternatively, you can use the GitHub website to search. Go to <https://github.com/autopkg>, and use the search field in the upper left, specifying you want to search the autopkg organization. You then may want to examine the "code" results of that search. For example: `https://github.com/search?q=org%3Aautopkg%20ThinLinc&type=code`
+## Search verb
+
+> [!TIP]
+> **TIP: For more reliable search, upgrade to AutoPkg 2.9.0+.**
+> This version includes a redesigned search feature that works quicker and more reliably than previous versions.
 
 We encourage users who wish to share recipes they've written to [set up their own repo](Sharing-Recipes) within the [AutoPkg GitHub org](https://github.com/autopkg).
 
 One can browse the website for recipes, but a much easier way to discover recipes is to use AutoPkg's `search` verb:
 
 ```bash
-➜  autopkg search teamviewer
+% autopkg search TeamViewerQS
 
-Name                               Repo/path
-----                               ---------
-TeamViewer.download.recipe         autopkg/hjuutilainen-recipes/TeamViewer/TeamViewer.download.recipe
-TeamViewer.munki.recipe            autopkg/hjuutilainen-recipes/TeamViewer/TeamViewer.munki.recipe
-TeamViewerQS.munki.recipe          autopkg/hjuutilainen-recipes/TeamViewer/TeamViewerQS.munki.recipe
-TeamViewerQS.download.recipe       autopkg/hjuutilainen-recipes/TeamViewer/TeamViewerQS.download.recipe
+Name                                          Repo                    Path
+----                                          ----                    ----
+TeamViewerQS.intune.recipe                    almenscorner-recipes    TeamViewer/TeamViewerQS.intune.recipe
+TeamViewerQuickSupport.munki.recipe           hjuutilainen-recipes    TeamViewer/TeamViewerQuickSupport.munki.recipe
+TeamViewerQuickSupport.pkg.recipe             hjuutilainen-recipes    TeamViewer/TeamViewerQuickSupport.pkg.recipe
+TeamViewerQuickSupport.download.recipe        hjuutilainen-recipes    TeamViewer/TeamViewerQuickSupport.download.recipe
+TeamViewerQSCustomMultiple.download.recipe    jannheider-recipes      TeamViewer/TeamViewerQSCustomMultiple.download.recipe
+TeamViewerQSCustomMultiple.munki.recipe       jannheider-recipes      TeamViewer/TeamViewerQSCustomMultiple.munki.recipe
+TeamViewerQS.pkg.recipe                       justinrummel-recipes    TeamViewer/TeamViewerQS.pkg.recipe
+TeamViewerQSCustom.download.recipe            moofit-recipes          TeamViewer/TeamViewerQSCustom.download.recipe
+TeamViewerQSCustom.pkg.recipe                 moofit-recipes          TeamViewer/TeamViewerQSCustom.pkg.recipe
+TeamViewerQuickSupport.filewave.recipe        peshay-recipes          TeamViewer/TeamViewerQuickSupport.filewave.recipe
 ```
 
-This command is effectively running a custom [GitHub code search](https://help.github.com/articles/searching-code) with the following criteria: search only files with the file extension `.recipe`, within the user/org `autopkg`, and to search both file paths and contents. This is how the same search looks via the [GitHub website](https://github.com/search?q=teamviewer+user%3Aautopkg+path%3A%2A.recipe&type=Code&ref=advsearch&l=).
+Refer to `autopkg search -h` for more specific help and additional options.
 
-Searching file contents in addition to paths tends to produce some inaccurate results, but file path searching alone is not fuzzy enough and tends to miss results. The `--path-only` option restricts searches to file paths only. Also, see the `--user` option to search a different GitHub user than the default `autopkg`.
+### How search works
 
-A reminder that people are free to publish their recipes anywhere they wish (including private repos hosted locally or on GitHub) and AutoPkg's `repo-` commands will simply run the appropriate `git clone` and `git pull` commands.
+This command is downloading and searching within a structured [search index](https://github.com/autopkg/index) of all recipes in the AutoPkg GitHub org. This index is [updated](https://github.com/autopkg/index/blob/main/.github/workflows/build.yml) on GitHub every 4 hours. The full index is redownloaded only when changes are available.
 
-## Improve Search Reliability with a GitHub Personal Access Token
+Note that this search is case- and punctuation-insensitive, and does not include results from repositories hosted outside of github.com/autopkg.
 
-The `autopkg search` command has been failing for some people with a HTTP request 401 error. The may be due to restrictions being set by GitHub. This can be improved by creating a GitHub personal access token (PAT). This is described here: [https://help.github.com/articles/creating-an-access-token-for-command-line-use/](https://help.github.com/articles/creating-an-access-token-for-command-line-use/). It is recommended to create a "classic" token and you don't need to give it any additional privileges.
+### Filtering search results
 
-Once you have created the token, add it to your AutoPkg preferences file. One way to do this is with the `defaults` command:
+As with most shell commands, you can pipe the results into `grep` to further refine them. For example:
 
-```bash
-defaults write "$HOME/Library/Preferences/com.github.autopkg.plist" GITHUB_TOKEN YourTokenHere
+```sh
+% autopkg search TeamViewerQS | grep munki
+TeamViewerQuickSupport.munki.recipe           hjuutilainen-recipes    TeamViewer/TeamViewerQuickSupport.munki.recipe           
+TeamViewerQSCustomMultiple.munki.recipe       jannheider-recipes      TeamViewer/TeamViewerQSCustomMultiple.munki.recipe
 ```
 
-Your `autopkg search` commands will now use this token every time.
+## AutoPkgWeb.com
+
+If `autopkg search` does not find what you are looking for, consider using [autopkgweb.com](https://autopkgweb.com).
+
+This website is maintained by a member of the community and is not affiliated with or under the control of the AutoPkg project maintainers, but might be a useful resource for people searching for recipes.
+
+## GitHub code search
+
+Alternatively, you can search for recipes directly on GitHub. Go to <https://github.com/autopkg>, and use the search field at the top, specifying you want to search the autopkg organization. You then may want to examine the "code" results of that search.
+
+Here's an example search result URL: `https://github.com/search?q=org%3Aautopkg%20ThinLinc&type=code`
+
+## I found a recipe, now what?
+
+After locating one or more recipes you're interested in using, the typical next steps would be to:
+1. If there are multiple results, compare the recipes to understand which best suits your organization's needs.
+1. Use `autopkg repo-add <repo>` to [add the repository](https://github.com/autopkg/autopkg/wiki/Overview-of-Using-AutoPkg#add-recipe-repos) hosting the recipe to your local setup (if not already added).
+1. Use `autopkg make-override <recipe>` to [create an override](https://github.com/autopkg/autopkg/wiki/Overview-of-Using-AutoPkg#create-overrides) of the recipe which you can customize and run as needed.
