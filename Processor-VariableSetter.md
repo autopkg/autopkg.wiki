@@ -14,67 +14,70 @@ the same variable. This processor allows you to set new variables that can
 be used as input for other processors.
 
 Examples:
-    Yaml Recipe:
-    ```yaml
-    - Processor: URLDownloader
-    Arguments:
-        url: https://example.com/foo.app
-    - Processor: VariableSetter
-    Arguments:
-        app\_path: "%pathname%"
-        app\_version: "%version%"
-    - Processor: URLDownloader
-    Arguments:
-        url: https://example.com/foo.pkg
-    - Processor: VariableSetter
-    Arguments:
-        pkg\_path: "%pathname%"
-        pkg\_version: "%version%"
-    ```
 
-    Plist Recipe:
-    ```xml
+Yaml Recipe:
+
+```yaml
+- Processor: URLDownloader
+Arguments:
+    url: https://example.com/foo.app
+- Processor: VariableSetter
+Arguments:
+    app\_path: "%pathname%"
+    app\_version: "%version%"
+- Processor: URLDownloader
+Arguments:
+    url: https://example.com/foo.pkg
+- Processor: VariableSetter
+Arguments:
+    pkg\_path: "%pathname%"
+    pkg\_version: "%version%"
+```
+
+Plist Recipe:
+
+```xml
+<dict>
+    <key>Processor</key>
+    <string>URLDownloader</string>
+    <key>Arguments</key>
     <dict>
-        <key>Processor</key>
-        <string>URLDownloader</string>
-        <key>Arguments</key>
-        <dict>
-            <key>url</key>
-            <string>https://example.com/foo.app</string>
-        </dict>
+        <key>url</key>
+        <string>https://example.com/foo.app</string>
     </dict>
+</dict>
+<dict>
+    <key>Processor</key>
+    <string>VariableSetter</string>
+    <key>Arguments</key>
     <dict>
-        <key>Processor</key>
-        <string>VariableSetter</string>
-        <key>Arguments</key>
-        <dict>
-            <key>app\_path</key>
-            <string>%pathname%</string>
-            <key>app\_version</key>
-            <string>%version%</string>
-        </dict>
+        <key>app\_path</key>
+        <string>%pathname%</string>
+        <key>app\_version</key>
+        <string>%version%</string>
     </dict>
+</dict>
+<dict>
+    <key>Processor</key>
+    <string>URLDownloader</string>
+    <key>Arguments</key>
     <dict>
-        <key>Processor</key>
-        <string>URLDownloader</string>
-        <key>Arguments</key>
-        <dict>
-            <key>url</key>
-            <string>https://example.com/foo.pkg</string>
-        </dict>
+        <key>url</key>
+        <string>https://example.com/foo.pkg</string>
     </dict>
+</dict>
+<dict>
+    <key>Processor</key>
+    <string>VariableSetter</string>
+    <key>Arguments</key>
     <dict>
-        <key>Processor</key>
-        <string>VariableSetter</string>
-        <key>Arguments</key>
-        <dict>
-            <key>pkg\_path</key>
-            <string>%pathname%</string>
-            <key>pkg\_version</key>
-            <string>%version%</string>
-        </dict>
+        <key>pkg\_path</key>
+        <string>%pathname%</string>
+        <key>pkg\_version</key>
+        <string>%version%</string>
     </dict>
-    ```
+</dict>
+```
 
 
 Introduced in AutoPkg version 2.9.0.
