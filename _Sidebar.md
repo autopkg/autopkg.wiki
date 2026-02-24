@@ -89,7 +89,7 @@
 * [[Packaging releases on GitHub|Packaging-AutoPkg-For-Release-on-GitHub]]
 * [[Running Unit Tests|Running-Unit-Tests]]
 * [[Updating AutoPkg's Python version|Updating-AutoPkg's-Python-version]]
-* [[Recommendations-and-Guidelines-for-Good-Pull-Requests]]
+* [[Recommendations and Guidelines for Good Pull Requests|Recommendations-and-Guidelines-for-Good-Pull-Requests]]
 
 ### Legacy Documentation
 
