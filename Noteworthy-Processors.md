@@ -4,14 +4,15 @@ There are tasks that recipe writers have found helpful when handling management 
 
 | Client Management Tool | Processor |
 |----|----|
-| Jamf Pro      | [JamfUploader](https://github.com/autopkg/grahampugh-recipes/tree/master/JamfUploaderProcessors), [JamfCLIRunner](https://github.com/autopkg/grahampugh-recipes/blob/main/JamfCLI-Runner/README.md), [NotifyPatchServer](https://github.com/autopkg/lrz-recipes), [PatchBot](https://github.com/Honestpuck/PatchBotProcessors), [UpdateTitleEditor](https://github.com/lazymacadmin/UpdateTitleEditor) |
+| Jamf Pro      | [JamfUploader](https://github.com/autopkg/grahampugh-recipes/tree/master/JamfUploaderProcessors), [JamfCLIRunner](https://github.com/autopkg/grahampugh-recipes/blob/main/JamfCLI-Runner/README.md), [NotifyPatchServer](https://github.com/autopkg/lrz-recipes), [PatchBot](https://github.com/Honestpuck/PatchBotProcessors) |
+| Jamf Title Editor | [UpdateTitleEditor](https://github.com/lazymacadmin/UpdateTitleEditor), [TitleEditorHandoff](https://github.com/univ-of-utah-marriott-library-apple/Title-Editor---API-Automation-Associated-Scripts) |
 | JumpCloud     | [JumpCloudImporter](https://github.com/TheJumpCloud/JC-AutoPkg-Importer) |
 | FileWave      | [FileWaveImporter](https://github.com/autopkg/filewave/blob/master/FWTool/FileWaveImporter.py) |
 | LANRev        | [LANRevImporter](https://github.com/jbaker10/LANrevImporter/blob/master/LANrevImporter.py) |
 | BigFix        | [AutoPkgBESEngine](https://github.com/CLCMacTeam/AutoPkgBESEngine)|
 | SCCM          | [CmmacCreator](https://github.com/autopkg/cgerke-recipes/blob/214cfd3ec5f8b3b30cab55538cc3dfc6fa67af54/SharedProcessors/CmmacCreator.py) |
 | Intune        | [IntuneUploader](https://github.com/almenscorner/intune-uploader/tree/main) |
-| Kandji        | [KAPPA](https://github.com/kandji-inc/KAPPA?tab=readme-ov-file#usage) |
+| Iru (Kandji)      | [KAPPA](https://github.com/kandji-inc/KAPPA?tab=readme-ov-file#usage) |
 | Workspace ONE | [WorkSpaceOneImporter](https://github.com/codeskipper/WorkSpaceOneImporter) |
 | Fleet         | [FleetImporter](https://github.com/autopkg/fleet-recipes) |
 
