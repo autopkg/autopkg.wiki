@@ -4,7 +4,7 @@ The [CodeSignatureVerifier](https://github.com/autopkg/autopkg/wiki/Processor-Co
 
 1. Installer packages (.pkg or .mpkg).
 
-2. Application bundles (.app). This option is necessary since not all software is supplied as packages. Instead, software is commonly released for download 'bare' at the root of a zip archive. CodeSignatureVerifier can look inside a DMG mount, but zip's must use the [Unarchiver](https://github.com/autopkg/autopkg/wiki/Processor-Unarchiver) processor first.
+2. Application bundles (.app). This option is necessary since not all software is supplied as packages. Instead, software is commonly released for download 'bare' at the root of a zip archive. CodeSignatureVerifier can look inside a DMG mount, but zips must use the [Unarchiver](https://github.com/autopkg/autopkg/wiki/Processor-Unarchiver) processor first.
 
 Take into account the fact that both the computer running AutoPkg and the one that generates the required configuration settings should have the default `spctl` settings, meaning Gatekeeper allows apps from the App Store and those signed with an Apple-recognized Developer ID.
 
@@ -83,7 +83,7 @@ To check for a valid signature from a _package_, run this command: `pkgutil --ch
 
 Code signature verification for .app bundles uses the `codesign` tool, which first uses 'deep' verification to ensure all resources that make up the app are signed with [version 2 signatures](https://indiestack.com/2014/10/gatekeepers-opaque-whitelist/).  This does not guarantee that trust will be evaluated, as no system policies are run within the tool itself to consult a chain of trust. (The requirement itself could be bypassed along with Gatekeeper, although it should cause failures instead of false-positives.) Then it looks at the provided authority names to make sure they are as expected.
 
-You can use `codesign` to evaluate self-signed signatures given a proper requirement string, which is what the CodeSignatureVerifier processor does when fed an app bundle. If there's no requirement string, CodeSignatureVerifier verifies the bundle against it's own designated requirement (which would allow it to succeed for specific Developer ID-signed apps with no OU designation). In most cases the requirement string should be copied by a recipe author from the apps designated requirement. Let's break down one of these requirement strings:
+You can use `codesign` to evaluate self-signed signatures given a proper requirement string, which is what the CodeSignatureVerifier processor does when fed an app bundle. If there's no requirement string, CodeSignatureVerifier verifies the bundle against its own designated requirement (which would allow it to succeed for specific Developer ID-signed apps with no OU designation). In most cases the requirement string should be copied by a recipe author from the app's designated requirement. Let's break down one of these requirement strings:
 
 `anchor apple generic and identifier "com.hjuutilainen.MunkiAdmin" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[ field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "8XXWJ76X9Y")`
 
@@ -104,7 +104,7 @@ You can use `codesign` to evaluate self-signed signatures given a proper require
 
 2. Checks the `expected_authority_names` array to make sure that the specific issuers we expect were used.
 
-Installer package verification uses the `pkgutil` tool, which verifies that the item hasn't been tampered with and if it is trusted by the system as correctly signed with Apple at the root of trust. This check is done first and it must pass. Only if the package is valid and trusted with Apple as the root is the expected_authority_names array used and matched against the strings we'd get back after running pkgutil.
+Installer package verification uses the `pkgutil` tool, which verifies that the item hasn't been tampered with and that it is trusted by the system as correctly signed with Apple at the root of trust. This check is done first and it must pass. Only if the package is valid and trusted with Apple as the root is the expected_authority_names array used and matched against the strings we'd get back after running pkgutil.
 
 ### Disabling CodeSignatureVerification In an Existing Recipe
 
@@ -120,5 +120,5 @@ The value listed as "True" in this example can be any non-empty value.
 If you only want to disable the CodeSignatureVerification processor part for a single run, you can specify that option like this:
 
 ```bash
-autopkg run -k DISABLE_CODE_SIGNATURE_VERIFICATION=1 [recipename]`
+autopkg run -k DISABLE_CODE_SIGNATURE_VERIFICATION=1 [recipename]
 ```

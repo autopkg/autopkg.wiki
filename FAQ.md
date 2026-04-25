@@ -3,13 +3,13 @@
 AutoPkg's download processor makes use of a couple of standard HTTP headers ("last-modified" and "etag") to determine if the file has changed before requesting a download. If the vendor's web server does not send those headers, or the file is hosted on one of several replicas, AutoPkg cannot tell if the file on the server is different from the one it has.
 
 For example:  
-VLC is hosted on multiple mirrors, and the different mirrors have different "last-modified" time stamps. If AutoPkg gets a mirror with a "last-modified" date that's different than what AutoPkg previously saw for VLC, AutoPkg will download the "newer" VLC. Of course, once it's downloaded, AutoPkg will discover it's a VLC version it already has.
+VLC is hosted on multiple mirrors, and the different mirrors have different "last-modified" time stamps. If AutoPkg gets a mirror with a "last-modified" date that's different from what AutoPkg previously saw for VLC, AutoPkg will download the "newer" VLC. Of course, once it's downloaded, AutoPkg will discover it's a VLC version it already has.
 
 ### Every time I run a .munki recipe it keeps importing the item into my repo. Why?
 
 AutoPkg doesn't automatically rebuild your Munki catalogs for you, so the new items copied to the repo don't actually exist in any catalogs.
 
-There is however, a special recipe, `MakeCatalogs.munki`, that's part of the [autopkg/recipes](https://github.com/autopkg/recipes) repo. It must be run as part of the _same AutoPkg run_ as other Munki recipes, for example:
+There is, however, a special recipe, `MakeCatalogs.munki`, that's part of the [autopkg/recipes](https://github.com/autopkg/recipes) repo. It must be run as part of the _same AutoPkg run_ as other Munki recipes, for example:
 
 `autopkg run GoogleChrome.munki MakeCatalogs.munki`
 
@@ -38,7 +38,7 @@ If not, you could do any of the following:
 
 Not currently. The [[PkgCreator processor|Processor-PkgCreator]] can take a path to a scripts directory, but this is passed in as a [dictionary key](https://github.com/autopkg/autopkg/blob/812565979d73a3859b86ba1f2896dc737ed49c5b/Code/autopkgserver/autopkgserver#L69-L71) to the `pkg_request` variable. This means that the step of the recipe that runs the PkgCreator processor must be replaced with one that provides a path to the scripts directory.
 
-Because an override can't replace an entire step of a recipe, it's necessary to make your own modified copy of the pkg recipe. Making a new recipe and using the pkg recipe as a `ParentRecipe` is possible, however when the steps from the parent recipe run a package will still be built, so the pkg building will happen twice, once by the parent recipe and once in your recipe with its modifications.
+Because an override can't replace an entire step of a recipe, it's necessary to make your own modified copy of the pkg recipe. Making a new recipe and using the pkg recipe as a `ParentRecipe` is possible. However, when the steps from the parent recipe run, a package will still be built, so the pkg building will happen twice, once by the parent recipe and once in your recipe with its modifications.
 
 It's possible that in the future, there will be a mechanism available to support this. An alternate approach is to package your script(s) separately from the update such that they need not be bundled along with every application update.
 
@@ -72,7 +72,7 @@ This is commonly due to a botched download (due to proxy failures or other netwo
 
 ### If There Is More Than One Recipe Available With the Same Name, How Can I Make Certain That AutoPkg Is Referencing the Particular One I Want?
 
-If you specify a recipe by name, (e.g., `autopkg run SomeProduct.download`), AutoPkg uses the first recipe that matches that name in the [[recipe search order|Recipe Search Order]]. If that doesn't reference the recipe you want, you can specify the recipe identifier instead of the recipe name (e.g., `autopkg make-override com.github.foo.download.someproduct`) — this works with all the recipe-related verbs and is case-sensitive. Alternatively, you may specify the full path to the recipe (e.g., `autopkg run /Users/someuser/Library/AutoPkg/Recipes/SomeProduct.download`) — this does not work with `make-override`, but can be used with other recipe-related verbs such as `run`.
+If you specify a recipe by name (e.g., `autopkg run SomeProduct.download`), AutoPkg uses the first recipe that matches that name in the [[recipe search order|Recipe Search Order]]. If that doesn't reference the recipe you want, you can specify the recipe identifier instead of the recipe name (e.g., `autopkg make-override com.github.foo.download.someproduct`) — this works with all the recipe-related verbs and is case-sensitive. Alternatively, you may specify the full path to the recipe (e.g., `autopkg run /Users/someuser/Library/AutoPkg/Recipes/SomeProduct.download`) — this does not work with `make-override`, but can be used with other recipe-related verbs such as `run`.
 
 ### How Do I Provide a GitHub Personal Access Token To AutoPkg?
 

@@ -20,13 +20,13 @@ defaults write com.github.autopkg CACHE_DIR /path/to/cache/dir
 | `GITHUB_TOKEN_PATH` | String | `~/.autopkg_gh_token` | Path to a file containing a GitHub personal access token for making GitHub requests without the usual rate limitation. [Learn more](https://github.com/autopkg/autopkg/wiki/FAQ#how-do-i-provide-a-github-personal-access-token-to-autopkg). |
 | `FAIL_RECIPES_WITHOUT_TRUST_INFO` | Boolean | (None) | Determines whether recipes without trust information are prevented from running (`true`) or whether the recipe runs with a warning (`false` or not set). [Learn more](https://github.com/autopkg/autopkg/wiki/AutoPkg-and-recipe-parent-trust-info). |
 
-This is not a complete list. Processor input variables can be set as preferences this way. However keep in mind that if recipes or recipe overrides also set the same variable that those values will be what AutoPkg respects. You might want to read up on [recipe overrides](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides) and [input variables](https://github.com/autopkg/autopkg/wiki/Input-Variables) to gain context about the interaction of variables, recipes and overrides.
+This is not a complete list. Processor input variables can be set as preferences this way. However, keep in mind that if recipes or recipe overrides also set the same variable, those values will be what AutoPkg respects. You might want to read up on [recipe overrides](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides) and [input variables](https://github.com/autopkg/autopkg/wiki/Input-Variables) to gain context about the interaction of variables, recipes and overrides.
 
 # Using External Preferences Files
 
 As of [AutoPkg 1.2](https://github.com/autopkg/autopkg/releases/tag/v1.2), it's possible to use an external Plist or JSON file for passing in preferences to AutoPkg, using the `--prefs` argument to each verb.
 
-The external file must be a simple plist or JSON dictionary containing key/value pairs. They are treated identically as the macOS preference keys. AutoPkg will treat malformed preferences the same way it already does, which is to say that you may experience very unexpected results. AutoPkg expects this file to be writable, just like the macOS preferences. Operations that change the preferences, such as `autopkg repo-add` or `autopkg repo-delete` will attempt to write changes to this file, and failing to do so may result in unexpected behavior.
+The external file must be a simple plist or JSON dictionary containing key/value pairs. They are treated identically to the macOS preference keys. AutoPkg will treat malformed preferences the same way it already does, which is to say that you may experience very unexpected results. AutoPkg expects this file to be writable, just like the macOS preferences. Operations that change the preferences, such as `autopkg repo-add` or `autopkg repo-delete` will attempt to write changes to this file, and failing to do so may result in unexpected behavior.
 
 You may also pass in arbitrary keys just as if you had used `defaults write`, but they'll be ignored unless you have something that consumes them.
 

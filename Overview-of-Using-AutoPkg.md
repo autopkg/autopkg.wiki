@@ -1,4 +1,4 @@
-Once you have setup AutoPkg (see [Getting Started](https://github.com/autopkg/autopkg/wiki/Getting-Started#installation-and-configuration-on-macos) for installation and configuration details), you will want to use it to download and/or package and/or add to your management system software titles. For each title, your workflow will, most commonly, consist of the following steps:
+Once you have set up AutoPkg (see [Getting Started](https://github.com/autopkg/autopkg/wiki/Getting-Started#installation-and-configuration-on-macos) for installation and configuration details), you will want to use it to download and/or package and/or add to your management system software titles. For each title, your workflow will, most commonly, consist of the following steps:
 
 1. Search for recipe(s)
 2. Add recipe repo(s)
@@ -10,11 +10,11 @@ Once you have setup AutoPkg (see [Getting Started](https://github.com/autopkg/au
 
 You can search for recipes in one of these ways:
 
-- In Terminal, use the command `autopkg search` with your desired search term.**
+- In Terminal, use the command `autopkg search` with your desired search term.
 - Use [autopkgweb.com](https://autopkgweb.com).
 - Use the Search bar on this page, which will offer to search this repo or search the org; you want to search the org (org:autopkg).
 - Go to the following URL, substituting your search term for SearchTerm (spaces should be escaped as `%20`): [https://github.com/search? type=code&q=org%3Aautopkg+SearchTerm](https://github.com/search?type=code&q=org%3Aautopkg+).
-- If using [AutoPkgr](https://github.com/lindegroup/autopkgr) (a GUI front end to AutoPkg, developed independently from this project), you can search GitHub using the "Search for a recipe on GitHub" field.** If you use the Filter Recipes search field, it will only search the repos you have already downloaded.
+- If using [AutoPkgr](https://github.com/lindegroup/autopkgr) (a GUI front end to AutoPkg, developed independently from this project), you can search GitHub using the "Search for a recipe on GitHub" field. If you use the Filter Recipes search field, it will only search the repos you have already downloaded.
 
 For a deeper dive, see [[Finding Recipes]].
 
@@ -22,7 +22,7 @@ If you cannot find a recipe that suits your needs, you may write your own.
 
 ## Add recipe repo(s)
 
-In order to run your recipes, AutoPkg needs a local copy of the repository (repo) that contains the recipes used. Since recipes can reference other recipes (though a [parent-child relationship](https://github.com/autopkg/autopkg/wiki/Parent-Child-Relationships)), the recipe you wish to use may require more than one repo.
+In order to run your recipes, AutoPkg needs a local copy of the repository (repo) that contains the recipes used. Since recipes can reference other recipes (through a [parent-child relationship](https://github.com/autopkg/autopkg/wiki/Parent-Child-Relationships)), the recipe you wish to use may require more than one repo.
 
 The most common way to add a repo is using the `repo-add` verb (e.g., `autopkg repo-add recipes` adds the core recipes repo). You may also add all necessary recipes when creating your override (see the next step). If you run a recipe and it states that a recipe is not found, pay attention to the error message to determine which repo you need to add.
 

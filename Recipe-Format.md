@@ -22,16 +22,16 @@ An AutoPkg recipe is a file that contains several sections describing a sequence
 
 ### Variables
 
-The recipe processing chain maintains an "environment" of variables and their values, which can be thought of similar to shell environment variables, and which are present for the duration of that recipe's execution. Certain variables are present before the processing starts, for example all values in the `Input` section, and application preferences read from AutoPkg's defaults domain.
+The recipe processing chain maintains an "environment" of variables and their values, which can be thought of as similar to shell environment variables, and which are present for the duration of that recipe's execution. Certain variables are present before the processing starts, for example all values in the `Input` section, and application preferences read from AutoPkg's defaults domain.
 
 Each processor has read/write access to the entire environment, and may require certain input variables to perform its task. Often it will set at least one output variable on completion, and these are saved back to the environment and made available to the next processor in the chain. A list of conventional `Input` variables is available on the [[Input Variables]] page.
 
 ### String substitution
 
-Any text enclosed in percent-signs (ie. `%RELEASE%`) will be substituted with the data present for that key name in the `Input` section. This is how processor-specific variables can be controlled, for example:
+Any text enclosed in percent-signs (i.e., `%RELEASE%`) will be substituted with the data present for that key name in the `Input` section. This is how processor-specific variables can be controlled, for example:
 
 - a specific version number to fetch for an application's own "update feed info" provider
-- certain values substituted directly into URLs (for example, an application with multiple sparkle feeds for beta and normal releases: `https://some.app/sparkle/%RELEASE%/feed.xml`
+- certain values substituted directly into URLs (for example, an application with multiple sparkle feeds for beta and normal releases: `https://some.app/sparkle/%RELEASE%/feed.xml`)
 
 ## Example 1: Firefox.download
 
@@ -256,7 +256,7 @@ Let's look at **Input** and **Process** to understand how these modify the paren
 
 ### Input (Firefox.munki)
 
-**MUNKI_REPO_SUBDIR** is added to the Input dictionary; it specifies the subdirectory of the Munki repo in which to import the item; this is equivalent to the the `--subdirectory` option to the `makepkginfo` and `munkiimport` commands.
+**MUNKI_REPO_SUBDIR** is added to the Input dictionary; it specifies the subdirectory of the Munki repo in which to import the item; this is equivalent to the `--subdirectory` option to the `makepkginfo` and `munkiimport` commands.
 
 **pkginfo** is an input variable used by the MunkiImporter processor. We define it in the Input dictionary so it can by overridden by others who might want to customize some elements.
 

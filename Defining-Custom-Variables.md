@@ -4,7 +4,7 @@
 
 AutoPkg input and output variables that are strings can be used as a substitute for another string value using the `%variable_name%` syntax. By convention, all variable names in `ALL_CAPS` are strings. (For more information on naming conventions, see the [Input Variables page](https://github.com/autopkg/autopkg/wiki/Input-Variables).)
 
-While processors define a set of required and optional variables that can be used within its arguments, you can define your own custom variables within this structure. This is valuable when you need to use a particular processor multiple times within a recipe but need to persist the collected values, as on each subsequent processor run the previous output variable values get overwritten.
+While processors define a set of required and optional variables that can be used within their arguments, you can define your own custom variables within this structure. This is valuable when you need to use a particular processor multiple times within a recipe but need to persist the collected values, as on each subsequent processor run the previous output variable values get overwritten.
 
 Typically, recipes do not need the previous values of a given output variable to persist. For example, if a recipe needs to find multiple files (`FileFinder`) and copy each of them to a central location (`Copier`) in order to create a package installer (`.pkg`), you can simply run the necessary processors for one file and repeat those processor steps for each additional file. Once you've completed the larger task of copying the files from the collected paths, storing what the previous values were for each item is unnecessary. However, if there is a particular reason you need to find all the files first (e.g., to include multiple values in a postinstall script that are extracted by different runs of the same processor), defining a custom variable(s) to store the result(s) of your earlier runs can be a solution.
 
@@ -13,7 +13,7 @@ You can also define your own variables in the Input section of a recipe or overr
 1. When you have a string that appears in more than one Input variable in the exact same form (e.g., the calendar year for a software title that changes annually), that you would prefer to change in only one place;
 2. When a processor in your recipe supports variable substitution from an external file (notably, the user-defined XML templates that some of the Jamf Uploader processors use).
 
-Finally, you can add documentation to your code via custom variable (conventionally labelled as `Comment`).
+Finally, you can add documentation to your code via a custom variable (conventionally labelled as `Comment`).
 ​
 
 ## Defining a Custom Variable In a Processor Call
@@ -94,7 +94,7 @@ A recipe defines the Input variables `NAME`, `PKG`, and `POLICY_NAME`. The title
 
 ```
 
-Another case is when a processor takes an external file as an argument and parses the text looking for variable substitution. A notable case of this use is by [the Jamf Uploader series of processors](https://github.com/autopkg/grahampugh-recipes/tree/main/JamfUploaderProcessors). For example, JamfPolicyUploader requires that an XML template by supplied by the user via the `policy_template` Argument. The XML template can includes one or more variable substitutions (e.g., `%SITE%`) as per AutoPkg syntax. The processor ingests the XML file, makes variable substitutions as required, and uses that to create/update the policy in Jamf Pro. These variable names could be defined in the `.jamf` recipe if you write your own recipe (e.g., `SITE` would be a reasonable one to include if you use Sites in Jamf Pro). They could also be added after the fact in the override. If a variable substitution specified in the template does not have a corresponding value defined, the recipe will fail, even though the recipe(s) do not show the need for said variable. (This would be an argument for including such a variable in your `.jamf` recipe rather than adding it exclusively to your override, even if you didn’t need it for all uses of that recipe.)
+Another case is when a processor takes an external file as an argument and parses the text looking for variable substitution. A notable case of this use is by [the Jamf Uploader series of processors](https://github.com/autopkg/grahampugh-recipes/tree/main/JamfUploaderProcessors). For example, JamfPolicyUploader requires that an XML template be supplied by the user via the `policy_template` Argument. The XML template can include one or more variable substitutions (e.g., `%SITE%`) as per AutoPkg syntax. The processor ingests the XML file, makes variable substitutions as required, and uses that to create/update the policy in Jamf Pro. These variable names could be defined in the `.jamf` recipe if you write your own recipe (e.g., `SITE` would be a reasonable one to include if you use Sites in Jamf Pro). They could also be added after the fact in the override. If a variable substitution specified in the template does not have a corresponding value defined, the recipe will fail, even though the recipe(s) do not show the need for said variable. (This would be an argument for including such a variable in your `.jamf` recipe rather than adding it exclusively to your override, even if you didn’t need it for all uses of that recipe.)
 
 ## Adding Comments via Custom Key/Value Pair
 

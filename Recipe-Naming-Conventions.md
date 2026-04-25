@@ -3,7 +3,7 @@ A recipe can be a simple plist or yaml file, but it can also be a folder, simila
 Going through each search directory in order, `autopkg` will look for files ending in ".recipe", ".recipe.plist", or ".recipe.yaml", starting from the root of the directory, and return the first one it finds.
 
 1. `NAME.recipe`
-1. `**/NAME.recipe` (where `**` is equivalent to basic shell globbing, returning any directory at this level in the tree) AutoPkg does not recurse any deeper than one directory "below" a given search directory.
+1. `**/NAME.recipe` (where `**` is equivalent to basic shell globbing, returning any directory at this level in the tree). AutoPkg does not recurse any deeper than one directory "below" a given search directory.
 1. `NAME.recipe.yaml`
 1. `**/NAME.recipe.yaml` (again, only one directory below)
 

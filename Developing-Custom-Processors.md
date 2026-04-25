@@ -7,7 +7,7 @@ Custom processors are Python files with some specific boilerplate templates. You
 All processors are structured the same basic way:
 
 * A custom processor class that inherits from `Processor` or `URLGetter`
-* The class defines `input_variables` and `output_variables`, which determines what input is expected/required and what output is provided
+* The class defines `input_variables` and `output_variables`, which determine what input is expected/required and what output is provided
 * The class must have a `main()` function
 * If you want to be able to execute a processor standalone (and not just within the context of running a recipe), you need to run `execute_shell()` at the bottom of the file
 
@@ -56,11 +56,11 @@ All processors must be within AutoPkg's search paths to be found.
 Generally speaking, any custom processor needs to be in one of two places:
 
 * Within the same folder as the recipes that use it (**most common**)
-* In a shared folder with a stub recipe so it can located by identifier (see [Shared Processors](https://github.com/autopkg/autopkg/wiki/Processor-Locations#shared-recipe-processors))
+* In a shared folder with a stub recipe so it can be located by identifier (see [Shared Processors](https://github.com/autopkg/autopkg/wiki/Processor-Locations#shared-recipe-processors))
 
 ## How Do I Use It In a Recipe?
 
-If the custom processor is in the same folder as the recipe, you can just use class name directly in your recipe. Note that the `.py` source file name must match the class name exactly.
+If the custom processor is in the same folder as the recipe, you can just use the class name directly in your recipe. Note that the `.py` source file name must match the class name exactly.
 
 Example: recipes/Mozilla
 [Firefox.download](https://github.com/autopkg/recipes/blob/master/Mozilla/Firefox.download.recipe) uses a custom processor [MozillaURLProvider](https://github.com/autopkg/recipes/blob/master/Mozilla/MozillaURLProvider.py). The processor invocation within the recipe [looks like this](https://github.com/autopkg/recipes/blob/master/Mozilla/Firefox.download.recipe#L29-L41):

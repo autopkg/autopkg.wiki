@@ -46,7 +46,7 @@ As an author/maintainer of a repository of recipes in the AutoPkg org, your reci
 
 - **Try to repair broken recipes**
 
-    Over time, it's common for recipes to require tweaking and adjustments to continue functioning as expected. For example, software developers may change the download format of their software, or newer versions of the software may be hosted from a different download URL. The community is very understanding of these challenges, while also appreciating recipe authors' best-effort to keep recipes running smoothly.
+    Over time, it's common for recipes to require tweaking and adjustments to continue functioning as expected. For example, software developers may change the download format of their software, or newer versions of the software may be hosted from a different download URL. The community is very understanding of these challenges, while also appreciating recipe authors' best efforts to keep recipes running smoothly.
 
 - **Be open to pull requests**
 

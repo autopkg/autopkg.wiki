@@ -138,7 +138,7 @@ Let's examine its contents:
 
 ### Input keys and merging
 
-The `Input` key is a complete copy of that of the source recipe's, which you may modify to suit your needs. When a recipe is run, each key in the override's `Input` dict will be merged on top of the recipe's (hence the name "override").
+The `Input` key is a complete copy of the source recipe's, which you may modify to suit your needs. When a recipe is run, each key in the override's `Input` dict will be merged on top of the recipe's (hence the name "override").
 
 You may _also_ wish to remove the override's `Input` keys altogether, and instead let AutoPkg use the values that are defined in the original recipe. For example, for recipes with a stable, known download URL, this URL may be present as an Input variable so that it is easily customizable. All URLs will eventually break and need to be fixed, however, and you may wish to leave it out of your override file entirely if you expect it to be fixed quickly by the recipe maintainer. In other words, if you wish, you may reduce your override's `Input` items to include _only the items you wish to change from the defaults_ set by the recipe.
 
@@ -193,14 +193,14 @@ Recipe overrides are saved to the recipe override directory.
 1. You may set the RECIPE_OVERRIDE_DIRS [[preference|Preferences]] to an array of directories instead. All directories defined here will be searched when running recipes, but new overrides will be saved only to the first directory in the list.
 1. You may also specify an alternate recipe override directory using the `--override-dir` option to `autopkg`
 
-## Suggestions for Managing Munki Override Recipes with Non-Universal (arm64 and x-86_64) Architectures
+## Suggestions for Managing Munki Override Recipes with Non-Universal (arm64 and x86_64) Architectures
 
 Apps which are not compiled to be Universal (working on both Apple Silicon and Intel Macs) will need multiple overrides (typically one per architecture). The following should be considered when creating an override for a Non-Universal app:
 
 - The resulting `pkginfo` file will need to contain the `supported_architectures` array indicating which architecture types this recipe supports.
     - The `name` value in the Munki pkginfo should be the same for both architectures. Munki will handle which `pkginfo` to use based on the `supported_architectures` array. This way, you will only need to add one `name` to your manifests.
 - The URL for the download recipe will need to be different for each architecture. Check the download.recipe to see if the author has provided helpful hints and a default in the munki.recipe.
-    - Some vendors may us `arm64` and `x86_64` in their download URLs and some may not. Be aware that you may need to change one override key or multiple depending on how the URLs and recipes are constructed.
+    - Some vendors may use `arm64` and `x86_64` in their download URLs and some may not. Be aware that you may need to change one override key or multiple depending on how the URLs and recipes are constructed.
 - Changing the `identifier` for each override file will allow AutoPkg to properly cache downloads.
     - E.g. `local.munki.AppName.arm64` and `local.munki.AppName.x86_64`
 - You may want to make the `MUNKI_REPO_SUBDIR` different for each override.

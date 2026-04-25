@@ -2,7 +2,7 @@ The following guidelines apply when you write your own recipes, especially if yo
 
 ### Finding Examples
 
-There is quite a variety of tasks done to handle many common applications in the AutoPkg's own [recipes repo](https://github.com/autopkg/recipes). You can use existing, core AutoPkg processors to do things like:
+There is quite a variety of tasks done to handle many common applications in AutoPkg's own [recipes repo](https://github.com/autopkg/recipes). You can use existing, core AutoPkg processors to do things like:
 
 - download and cache from a URL
 - dynamically retrieve a URL from a Sparkle feed
@@ -22,7 +22,7 @@ Custom processors are written in Python. See [Developing Custom Processors](Deve
 
 A number of the recipes in the AutoPkg [recipes repo](https://github.com/autopkg/recipes) have both `.munki` and `.pkg` variants. Because both recipes need to first download the software that's going to be later processed, it's possible to define the download steps in one place as a "parent recipe", by setting the identifier of the parent recipe in the `ParentRecipe` top-level key in the recipe. The parent recipe's steps will run before the child recipe's.
 
-A recipe may have a ParentRecipe, and that parent recipe may have a ParentRecipe of its own. For example, you could have one recipe (`Foo.download.recipe`) that downloads an item, a child recipe (`Foo.pkg.recipe`) that repackages the item, and child of that recipe (`Foo.munki.recipe`) that imports the pkg into your Munki repo.
+A recipe may have a ParentRecipe, and that parent recipe may have a ParentRecipe of its own. For example, you could have one recipe (`Foo.download.recipe`) that downloads an item, a child recipe (`Foo.pkg.recipe`) that repackages the item, and a child of that recipe (`Foo.munki.recipe`) that imports the pkg into your Munki repo.
 
 There's no rule that your recipe(s) must be broken down into parent/child recipes if you only plan to ever use them with Munki, but by separating the tasks up front you make it easier should you or anyone else wish to add another variant to a recipe (for example, importing into some other software management system).
 
@@ -44,7 +44,7 @@ When a recipe override is created by an AutoPkg user, it will use the recipe's i
 
 ### Input Variables
 
-Your recipe may support additional parameters for pulling alternate versions, branches, languages, etc, and can do so via input variables. At other points in the recipe these values can be substituted in via enclosing `%` characters. For example, the `Firefox.download` [recipe](https://github.com/autopkg/recipes/blob/master/Mozilla/Firefox.download.recipe) supports `LOCALE` and `RELEASE` input variables. You'll notice these are simply passed as arguments to the `MozillaURLProvider` processor.
+Your recipe may support additional parameters for pulling alternate versions, branches, languages, etc., and can do so via input variables. At other points in the recipe these values can be substituted in via enclosing `%` characters. For example, the `Firefox.download` [recipe](https://github.com/autopkg/recipes/blob/master/Mozilla/Firefox.download.recipe) supports `LOCALE` and `RELEASE` input variables. You'll notice these are simply passed as arguments to the `MozillaURLProvider` processor.
 
 Document any custom input variables your recipe supports clearly in the `Description` key.
 

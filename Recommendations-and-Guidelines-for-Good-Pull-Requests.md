@@ -4,7 +4,7 @@ These are not prescriptive, but are offered as guidelines on how to make good de
 Add enough context that anyone could look at that Pull Request in isolation and understand both what it is doing as well as how it fits into the broader work it is part of.
 
 ### 2. Test plan
-- Include screenshots or output from the tool(AutoPkg) showing how it actually solves the problem/addresses the issue identified in the summary.
+- Include screenshots or output from the tool (AutoPkg) showing how it actually solves the problem/addresses the issue identified in the summary.
 - Test every edge case you can think of (try listing them all out before testing)
 - Ensure all tests, new and old, are passing
 - Run tests locally first
@@ -17,7 +17,7 @@ Try using `git pick`/`edit` and `git rebase` to break down large commits into sm
 Alternatively, try making local commits throughout the development process to make this step easier. It's generally better to submit more PRs with fewer commits at once than to try to stuff many changes all at once.
 
 If the title of your PR (or summary) uses the word “and”, you can likely split it into multiple PRs.
-E.g. “Fix X and add Y”, instead “Fix X” as one PR and “Add Y” as a second PR.
+E.g., a PR titled “Fix X and add Y” could be split into “Fix X” as one PR and “Add Y” as a second PR.
 
 ### 4. Push safety.
 
@@ -29,11 +29,11 @@ In addition, keep related test code in the same PR.
 
 ### 5. Refactoring
 
-The code quality without constant refactoring degrades over time. Therefore refactoring is vital part of development process. However, mixing significant refactoring with new development may cause problems during troubleshooting or while exploring git history.
+The code quality without constant refactoring degrades over time. Therefore refactoring is a vital part of the development process. However, mixing significant refactoring with new development may cause problems during troubleshooting or while exploring git history.
 
 Therefore, significant refactoring should go into a separate PR. 
 
-However, minor (few lines worth, let's say roughly 1-7 lines of code worth) may be piggy backed into a PR devoted to the new development.
+However, minor refactoring (few lines worth, let's say roughly 1-7 lines of code worth) may be piggy-backed into a PR devoted to the new development.
 
 ### 6. Don’t introduce unused code.
 
