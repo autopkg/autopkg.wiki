@@ -14,12 +14,12 @@ You can also define your own variables in the Input section of a recipe or overr
 2. When a processor in your recipe supports variable substitution from an external file (notably, the user-defined XML templates that some of the Jamf Uploader processors use).
 
 Finally, you can add documentation to your code via a custom variable (conventionally labelled as `Comment`).
-​
+
 
 ## Defining a Custom Variable In a Processor Call
 
-​Defining a custom variable attached in the context of a particular processor call dict is as simple as supplying it as a key in the Arguments dictionary and setting its value to the previously collected output variable.
-​
+Defining a custom variable attached in the context of a particular processor call dict is as simple as supplying it as a key in the Arguments dictionary and setting its value to the previously collected output variable.
+
 
 ```xml
 <dict>
@@ -33,16 +33,16 @@ Finally, you can add documentation to your code via a custom variable (conventio
 </dict>
 ```
 
-​
+
 
 ### Process Dict Example
 
-​In the excerpt below (extracted from a `Process` dict), the `FileFinder` processor is used twice to collect the paths of two different files.
+In the excerpt below (extracted from a `Process` dict), the `FileFinder` processor is used twice to collect the paths of two different files.
 
 The first time `FileFinder` is run ([per the processor’s info](https://github.com/autopkg/autopkg/wiki/Processor-FileFinder)), the found file path is assigned to the `found_filename` output variable. The second run of `FileFinder` sets the previously collected `found_filename` to a custom `previous_file` variable and overwrites `found_filename` with the collected second file path.
 
 Subsequent processors (not listed below) can then use `%previous_file%` and `%found_filename%` in their Arguments dictionary.
-​
+
 
 ```xml
 <dict>
