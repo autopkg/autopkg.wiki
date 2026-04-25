@@ -8,18 +8,17 @@ defaults write com.github.autopkg CACHE_DIR /path/to/cache/dir
 
 ## Supported Preferences
 
-<table>
-  <tr><th>Preference key</th><th>Type</th><th>Default</th><th>Description</th></tr>
-  <tr><td>CACHE_DIR</td><td>String</td><td>~/Library/AutoPkg/Cache</td><td>Location for cached data such as downloads and unarchiving/packaging operations. Must be a volume that supports setting ownerships and permissions.</td></tr>
-  <tr><td>MUNKI_REPO</td><td>String</td><td>(none)</td><td>Location where a Munki repository is mounted. `autopkg` does not handle mounting/unmounting this location for you.</td></tr>
-  <tr><td>RECIPE_SEARCH_DIRS</td><td>String or array of strings</td><td>`[ '.', '~/Library/AutoPkg/Recipes', '/Library/AutoPkg/Recipes' ]`</td><td>Location(s) that are searched for recipes. If an array, they will be searched in order and the first recipe found will be used.</td></tr>
-  <tr><td>RECIPE_OVERRIDE_DIRS</td><td>String or array of strings</td><td>`[ '~/Library/AutoPkg/RecipeOverrides' ]`</td><td>Same as `RECIPE_SEARCH_DIRS` but for override files.</td></tr>
-<tr><td>RECIPE_REPO_DIR</td><td>String</td><td>~/Library/AutoPkg/RecipeRepos</td><td>Parent directory in which to store recipe repos added with `autopkg repo-add`.</td></tr>
-<tr><td>GIT_PATH</td><td>String</td><td>(None)</td><td>Absolute path to a git binary to use for the various 'repo' subcommands using Git. This overrides the default behavior of using the first 'git' executable found in the PATH environment variable, falling back to `/usr/bin/git`.</td></tr>
-<tr><td>GITHUB_TOKEN</td><td>String</td><td>(None)</td><td>GitHub personal access token (actual token, not a path to a file) for making GitHub requests without the usual rate limitation. <a href="https://github.com/autopkg/autopkg/wiki/FAQ#how-do-i-provide-a-github-personal-access-token-to-autopkg">Learn more</a>.</td></tr>
-<tr><td>GITHUB_TOKEN_PATH</td><td>String</td><td>~/.autopkg_gh_token</td><td>Path to a file containing a GitHub personal access token for making GitHub requests without the usual rate limitation. <a href="https://github.com/autopkg/autopkg/wiki/FAQ#how-do-i-provide-a-github-personal-access-token-to-autopkg">Learn more</a>.</td></tr>
-<tr><td>FAIL_RECIPES_WITHOUT_TRUST_INFO</td><td>Boolean</td><td>(None)</td><td>Determines whether recipes without trust information are prevented from running (<cite>true</cite>) or whether the recipe runs with a warning (<cite>false</cite> or not set). <a href="https://github.com/autopkg/autopkg/wiki/AutoPkg-and-recipe-parent-trust-info">Learn more</a>.</td></tr>
-</table>
+| Preference key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `CACHE_DIR` | String | `~/Library/AutoPkg/Cache` | Location for cached data such as downloads and unarchiving/packaging operations. Must be a volume that supports setting ownerships and permissions. |
+| `MUNKI_REPO` | String | (none) | Location where a Munki repository is mounted. `autopkg` does not handle mounting/unmounting this location for you. |
+| `RECIPE_SEARCH_DIRS` | String or array of strings | `[ '.', '~/Library/AutoPkg/Recipes', '/Library/AutoPkg/Recipes' ]` | Location(s) that are searched for recipes. If an array, they will be searched in order and the first recipe found will be used. |
+| `RECIPE_OVERRIDE_DIRS` | String or array of strings | `[ '~/Library/AutoPkg/RecipeOverrides' ]` | Same as `RECIPE_SEARCH_DIRS` but for override files. |
+| `RECIPE_REPO_DIR` | String | `~/Library/AutoPkg/RecipeRepos` | Parent directory in which to store recipe repos added with `autopkg repo-add`. |
+| `GIT_PATH` | String | (None) | Absolute path to a git binary to use for the various 'repo' subcommands using Git. This overrides the default behavior of using the first 'git' executable found in the PATH environment variable, falling back to `/usr/bin/git`. |
+| `GITHUB_TOKEN` | String | (None) | GitHub personal access token (actual token, not a path to a file) for making GitHub requests without the usual rate limitation. [Learn more](https://github.com/autopkg/autopkg/wiki/FAQ#how-do-i-provide-a-github-personal-access-token-to-autopkg). |
+| `GITHUB_TOKEN_PATH` | String | `~/.autopkg_gh_token` | Path to a file containing a GitHub personal access token for making GitHub requests without the usual rate limitation. [Learn more](https://github.com/autopkg/autopkg/wiki/FAQ#how-do-i-provide-a-github-personal-access-token-to-autopkg). |
+| `FAIL_RECIPES_WITHOUT_TRUST_INFO` | Boolean | (None) | Determines whether recipes without trust information are prevented from running (`true`) or whether the recipe runs with a warning (`false` or not set). [Learn more](https://github.com/autopkg/autopkg/wiki/AutoPkg-and-recipe-parent-trust-info). |
 
 This is not a complete list. Processor input variables can be set as preferences this way. However keep in mind that if recipes or recipe overrides also set the same variable that those values will be what autopkg respects. You might want to read up on [recipe overrides](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides) and [input variables](https://github.com/autopkg/autopkg/wiki/Input-Variables) to gain context about the interaction of variables, recipes and overrides.
 

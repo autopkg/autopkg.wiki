@@ -4,12 +4,11 @@ This is a list of keys and values given in the `Input` section of a recipe, whic
 
 Here are some commonly-used Input variables:
 
-<table>
-  <tr><th>Key name</th><th>Applicable to kinds of recipe?</th><th>Description</th></tr>
-  <tr><td>NAME</td><td>Any</td><td>A short name for the recipe. For Munki recipes, this should correspond to the 'name' key of the template pkginfo, or for Pkg recipes comprise part of the identifier.</td></tr>
-  <tr><td>MUNKI_REPO_SUBDIR</td><td>Munki</td><td>corresponds to the subdirectory where the item should be imported. This will usually be overridden as Munki repos are organized according to the tastes of the admin/organization using Munki.</td></tr>
-  <tr><td>pkginfo</td><td>Munki</td><td>This is a dict containing any "template" pkginfo data that should be used by Munki-related processors. This is the place to make any site-specific customizations to the pkginfo (catalogs, postinstall_scripts, unattended_install, etc.). The most sophisticated processors for certain recipes may still later merge in additional keys specific to the update.</td></tr>
-</table>
+| Key name | Applicable to kinds of recipe? | Description |
+| --- | --- | --- |
+| `NAME` | Any | A short name for the recipe. For Munki recipes, this should correspond to the 'name' key of the template pkginfo, or for Pkg recipes comprise part of the identifier. |
+| `MUNKI_REPO_SUBDIR` | Munki | corresponds to the subdirectory where the item should be imported. This will usually be overridden as Munki repos are organized according to the tastes of the admin/organization using Munki. |
+| `pkginfo` | Munki | This is a dict containing any "template" pkginfo data that should be used by Munki-related processors. This is the place to make any site-specific customizations to the pkginfo (catalogs, postinstall_scripts, unattended_install, etc.). The most sophisticated processors for certain recipes may still later merge in additional keys specific to the update. |
 
 #### Input Variables From Environment Variables
 

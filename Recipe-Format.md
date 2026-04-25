@@ -11,15 +11,14 @@ An AutoPkg recipe is a file that contains several sections describing a sequence
 
 ### Top-level keys
 
-<table>
-  <tr><th>Key</th><th>Type</th><th>Description</th></tr>
-  <tr><td>Description</td><td>String</td><td>(Optional, but highly encouraged) A helpful description of what the recipe does, and any application-specific values the admin may wish to override.</td></tr>
-  <tr><td>Identifier</td><td>String</td><td>A unique string identifying this recipe. A suggested format for the identifier is a reverse-domain string followed by the recipe type and product name. For example, com.github.autopkg.munki.AdobeAIR is an identifier for the AdobeAir.munki recipe in the repo maintained at github.com/autopkg/recipes.</td></tr>
-<tr><td>Input</td><td>Dict</td><td>A set of variables that the admin can override without needing to directly modify any parameters or logic of the recipe itself.</td></tr>
-<tr><td>MinimumVersion</td><td>String</td><td>(Optional) Minimum version of autopkg required to run this recipe. For .recipe.yaml files, this should be 2.3.</td></tr>
-<tr><td>ParentRecipe</td><td>String</td><td>(Optional) If this recipe inherits Input and Process from another recipe, this exists and is the Identifier of the parent recipe.</td></tr>
-<tr><td>Process</td><td>Array of dicts</td><td>A sequence of processors used to perform the recipe, along with their parameters.</td></tr>
-</table>
+| Key | Type | Description |
+| --- | --- | --- |
+| `Description` | String | (Optional, but highly encouraged) A helpful description of what the recipe does, and any application-specific values the admin may wish to override. |
+| `Identifier` | String | A unique string identifying this recipe. A suggested format for the identifier is a reverse-domain string followed by the recipe type and product name. For example, `com.github.autopkg.munki.AdobeAIR` is an identifier for the AdobeAir.munki recipe in the repo maintained at github.com/autopkg/recipes. |
+| `Input` | Dict | A set of variables that the admin can override without needing to directly modify any parameters or logic of the recipe itself. |
+| `MinimumVersion` | String | (Optional) Minimum version of autopkg required to run this recipe. For .recipe.yaml files, this should be 2.3. |
+| `ParentRecipe` | String | (Optional) If this recipe inherits Input and Process from another recipe, this exists and is the Identifier of the parent recipe. |
+| `Process` | Array of dicts | A sequence of processors used to perform the recipe, along with their parameters. |
 
 ### Variables
 
