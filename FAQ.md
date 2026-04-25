@@ -17,7 +17,7 @@ If it detects that any new items were imported into the Munki repo during this r
 
 ### Everyone says a new version of Application X was released, but AutoPkg doesn't pick it up. Why?
 
-Many recipes rely on the same auto-update mechanism that's available within the application itself to detect new versions. Sometimes a release is made generally available via a web page before it is via the in-application update mechanism. This is very common with the Flash Player recipe - it is often available for download hours before it's published on Adobe's auto-update feed.
+Many recipes rely on the same auto-update mechanism that's available within the application itself to detect new versions. Sometimes a release is made generally available via a web page before it is via the in-application update mechanism, so the recipe doesn't see the new version yet.
 
 So, wait a short while. To confirm for yourself, you may also check by running the application in question and seeing whether it thinks a new version is available. If it considers the version you're running to be the latest, then AutoPkg likely will as well.
 

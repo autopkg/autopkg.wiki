@@ -16,7 +16,7 @@ Sometimes vendors make a stable URL available that always points to the latest v
 
 A number of processors instead scrape HTML using a RegEx match for a predictable URL pattern. See [Mozilla](https://github.com/autopkg/recipes/blob/master/Mozilla/MozillaURLProvider.py), [Adium](https://github.com/autopkg/recipes/blob/5db796bcc0da46f2406a125e73e2b045472b0d66/Adium/Adium.download.recipe#L20-L30), and [Puppet Labs](https://github.com/autopkg/recipes/blob/master/Puppetlabs/PuppetlabsProductsURLProvider.py) for examples.
 
-Custom processors are written in Python. There is not yet documentation for writing your own, but hopefully these examples can get you started.
+Custom processors are written in Python. See [Developing Custom Processors](Developing-Custom-Processors) for guidance, and the examples above to get started.
 
 ### Separating Recipe Tasks
 
@@ -31,7 +31,7 @@ There's no rule that your recipe(s) must be broken down into parent/child recipe
 It's very important to decide on a unique identifier for the recipe that will remain fixed. The reverse-domain naming style should contain:
 
 - home of the repo (probably usually `com.github.`)
-- maintainer/org name (ie. a GitHub user name, Google Code project, etc.)
+- maintainer/org name (ie. a GitHub user name or org)
 - what the recipe does (ie. `.download`, `.pkg`, `.munki`)
 - the actual name of the software
 

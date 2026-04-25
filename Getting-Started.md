@@ -26,7 +26,7 @@ If successful, macOS asks you to confirm you want to open the pkg by clicking th
 
 ### Install Git
 
-Git is used by AutoPkg to add new community recipe repos, and to keep them up to date. One way to install Git is to install the Xcode Command Line tools. On Mavericks or higher, you can prompt the system to install them simply by typing the `git` command, or `xcode-select --install`. If you have installed Xcode, you already have Git. Git is also available via the [official Git installer package](https://git-scm.com/download/mac).
+Git is used by AutoPkg to add new community recipe repos, and to keep them up to date. One way to install Git is to install the Xcode Command Line tools. You can prompt the system to install them simply by typing the `git` command, or `xcode-select --install`. If you have installed Xcode, you already have Git. Git is also available via the [official Git installer package](https://git-scm.com/download/mac).
 
 ### Optional: configure for use with Munki
 
