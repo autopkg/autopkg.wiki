@@ -22,7 +22,7 @@ If you cannot find a recipe that suits your needs, you may write your own.
 
 ## Add recipe repo(s)
 
-In order to run your recipes, AutoPkg needs a local copy of the repository (repo) that contains the recipes used. Since recipes can reference other recipes (though a [parent-child relationship](https://github.com/autopkg/autopkg/wiki/Parent%E2%80%90Child-Relationships)), the recipe you wish to use may require more than one repo.
+In order to run your recipes, AutoPkg needs a local copy of the repository (repo) that contains the recipes used. Since recipes can reference other recipes (though a [parent-child relationship](https://github.com/autopkg/autopkg/wiki/Parent-Child-Relationships)), the recipe you wish to use may require more than one repo.
 
 The most common way to add a repo is using the `repo-add` verb (e.g., `autopkg repo-add recipes` adds the core recipes repo). You may also add all necessary recipes when creating your override (see the next step). If you run a recipe and it states that a recipe is not found, pay attention to the error message to determine which repo you need to add.
 
