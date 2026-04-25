@@ -1,6 +1,6 @@
 # Introduction
 
-AutoPkg is an automation framework for macOS software packaging and distribution, oriented towards the tasks one would normally perform manually to prepare third-party software for mass deployment.
+AutoPkg is an automation framework for macOS software packaging and distribution, oriented around the tasks you'd otherwise do by hand to prepare third-party software for mass deployment.
 
 These tasks typically involve at least several of the following steps:
 
@@ -13,6 +13,6 @@ These tasks typically involve at least several of the following steps:
 * importing these into a software distribution system like Munki, Jamf Pro, FileWave, etc.
 * customizing the associated metadata for such a system with site-specific data, post-installation scripts, version info or other metadata
 
-Often these tasks follow similar patterns for each individual application, and when managing many applications this becomes a daily task full of sub-tasks that one must remember (and/or maintain documentation for) about exactly what had to be done for a successful deployment of every update for every managed piece of software.
+Often these tasks follow similar patterns for each individual application, and when you manage many applications this becomes a daily job full of sub-tasks you must remember (and/or document) about exactly what each application's successful deployment requires for every update.
 
 A goal of AutoPkg is to be able to define these steps in a "Recipe", which can be defined in an understood (plist or yaml) format, run automatically instead of by hand, and shared with others.
