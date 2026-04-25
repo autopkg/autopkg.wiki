@@ -46,14 +46,14 @@ You'll see something like:
 
 ```console
 Attempting git clone...
-Cloning into '/Users/gneagle/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes'...
+Cloning into '/Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes'...
 
-Adding /Users/gneagle/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes to RECIPE_SEARCH_DIRS...
+Adding /Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes to RECIPE_SEARCH_DIRS...
 Recipe search path is: (
     ".",
     "~/Library/AutoPkg/Recipes",
     "/Library/AutoPkg/Recipes",
-    "/Users/gneagle/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes"
+    "/Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes"
 )
 ```
 
@@ -89,7 +89,7 @@ Description:         Downloads latest Google Chrome disk image and builds a pack
 Munki import recipe: False
 Has check phase:     True
 Builds package:      True
-Recipe file path:    /Users/gneagle/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe
+Recipe file path:    /Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe
 Input values:
 
     "DOWNLOAD_URL" = "https://dl.google.com/chrome/mac/stable/GGRO/googlechrome.dmg";
@@ -106,15 +106,15 @@ autopkg run -v ~/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleCh
 ```
 
 ```console
-Processing /Users/gneagle/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe...
-WARNING: /Users/gneagle/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
+Processing /Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe...
+WARNING: /Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
 URLDownloader
 URLDownloader: Storing new Last-Modified header: Sat, 20 Feb 2021 06:12:11 GMT
 URLDownloader: Storing new ETag header: "870ab9"
-URLDownloader: Downloaded /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/downloads/GoogleChrome.dmg
+URLDownloader: Downloaded /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/downloads/GoogleChrome.dmg
 EndOfCheckPhase
 CodeSignatureVerifier
-CodeSignatureVerifier: Mounted disk image /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/downloads/GoogleChrome.dmg
+CodeSignatureVerifier: Mounted disk image /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/downloads/GoogleChrome.dmg
 CodeSignatureVerifier: Verifying code signature...
 CodeSignatureVerifier: Deep verification enabled...
 CodeSignatureVerifier: Strict verification disabled...
@@ -123,30 +123,30 @@ CodeSignatureVerifier: /private/tmp/dmg.a65dzP/Google Chrome.app: satisfies its 
 CodeSignatureVerifier: /private/tmp/dmg.a65dzP/Google Chrome.app: explicit requirement satisfied
 CodeSignatureVerifier: Signature is valid
 AppDmgVersioner
-AppDmgVersioner: Mounted disk image /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/downloads/GoogleChrome.dmg
+AppDmgVersioner: Mounted disk image /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/downloads/GoogleChrome.dmg
 AppDmgVersioner: BundleID: com.google.Chrome
 AppDmgVersioner: Version: 88.0.4324.192
 PkgRootCreator
-PkgRootCreator: Created /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/GoogleChrome
-PkgRootCreator: Created /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/GoogleChrome/Applications
+PkgRootCreator: Created /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/GoogleChrome
+PkgRootCreator: Created /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/GoogleChrome/Applications
 Copier
-Copier: Mounted disk image /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/downloads/GoogleChrome.dmg
-Copier: Copied /private/tmp/dmg.rrS4hS/Google Chrome.app to /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/GoogleChrome/Applications/Google Chrome.app
+Copier: Mounted disk image /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/downloads/GoogleChrome.dmg
+Copier: Copied /private/tmp/dmg.rrS4hS/Google Chrome.app to /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/GoogleChrome/Applications/Google Chrome.app
 PkgCreator
 PkgCreator: Connecting
 PkgCreator: Sending packaging request
 PkgCreator: Disconnecting
-Receipt written to /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/receipts/GoogleChrome.pkg-receipt-20210228-125144.plist
+Receipt written to /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/receipts/GoogleChrome.pkg-receipt-20210228-125144.plist
 
 The following new items were downloaded:
     Download Path
     -------------
-    /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/downloads/GoogleChrome.dmg
+    /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/downloads/GoogleChrome.dmg
 
 The following packages were built:
     Identifier         Version        Pkg Path
     ----------         -------        --------
-    com.google.Chrome  88.0.4324.192  /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/GoogleChrome-88.0.4324.192.pkg
+    com.google.Chrome  88.0.4324.192  /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/GoogleChrome-88.0.4324.192.pkg
 ```
 
 Each line of status above is prefixed with a "processor", which are a list of tasks to perform in the recipe. The GoogleChrome.pkg recipe is fairly simple:
@@ -165,7 +165,7 @@ The verbosity level can be increased to expose more internal data.
 You may also notice warnings about missing trust info. Here's one from the example run above:
 
 ```console
-WARNING: /Users/gneagle/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
+WARNING: /Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
 ```
 
 Those warnings are only warnings and won't stop the AutoPkg recipe from running. That said, it is more secure to make a recipe override and update trust info for recipes. More details at [AutoPkg and recipe parent trust info](https://github.com/autopkg/autopkg/wiki/AutoPkg-and-recipe-parent-trust-info)  
@@ -185,10 +185,10 @@ WARNING: GoogleChrome.munki is missing trust info and FAIL_RECIPES_WITHOUT_TRUST
 URLDownloader
 URLDownloader: Storing new Last-Modified header: Sat, 20 Feb 2021 06:12:11 GMT
 URLDownloader: Storing new ETag header: "870ab9"
-URLDownloader: Downloaded /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.google-chrome/downloads/GoogleChrome.dmg
+URLDownloader: Downloaded /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.google-chrome/downloads/GoogleChrome.dmg
 EndOfCheckPhase
 CodeSignatureVerifier
-CodeSignatureVerifier: Mounted disk image /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.google-chrome/downloads/GoogleChrome.dmg
+CodeSignatureVerifier: Mounted disk image /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.google-chrome/downloads/GoogleChrome.dmg
 CodeSignatureVerifier: Verifying code signature...
 CodeSignatureVerifier: Deep verification enabled...
 CodeSignatureVerifier: Strict verification disabled...
@@ -202,12 +202,12 @@ MunkiImporter:         plugin: FileRepo
 MunkiImporter:           repo: /Users/Shared/munki_repo
 MunkiImporter: Copied pkginfo to: /Users/Shared/munki_repo/pkgsinfo/apps/GoogleChrome-88.0.4324.192.plist
 MunkiImporter:            pkg to: /Users/Shared/munki_repo/pkgs/apps/GoogleChrome-88.0.4324.192.dmg
-Receipt written to /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.google-chrome/receipts/GoogleChrome-receipt-20210228-125436.plist
+Receipt written to /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.google-chrome/receipts/GoogleChrome-receipt-20210228-125436.plist
 
 The following new items were downloaded:
         Download Path
         -------------
-        /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.google-chrome/downloads/GoogleChrome.dmg
+        /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.google-chrome/downloads/GoogleChrome.dmg
 
     The following new items were imported into Munki:
         Name          Version        Catalogs  Pkginfo Path                           Pkg Repo Path                        Icon Repo Path
@@ -237,10 +237,10 @@ Processing GoogleChrome.munki...
 WARNING: GoogleChrome.munki is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
 URLDownloader
 URLDownloader: Item at URL is unchanged.
-URLDownloader: Using existing /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.google-chrome/downloads/GoogleChrome.dmg
+URLDownloader: Using existing /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.google-chrome/downloads/GoogleChrome.dmg
 EndOfCheckPhase
 CodeSignatureVerifier
-CodeSignatureVerifier: Mounted disk image /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.google-chrome/downloads/GoogleChrome.dmg
+CodeSignatureVerifier: Mounted disk image /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.google-chrome/downloads/GoogleChrome.dmg
 CodeSignatureVerifier: Verifying code signature...
 CodeSignatureVerifier: Deep verification enabled...
 CodeSignatureVerifier: Strict verification disabled...
@@ -253,7 +253,7 @@ MunkiImporter: Using repo lib: AutoPkgLib
 MunkiImporter:         plugin: FileRepo
 MunkiImporter:           repo: /Users/Shared/munki_repo
 MunkiImporter: Item GoogleChrome.dmg already exists in the munki repo as pkgs/apps/GoogleChrome-88.0.4324.192.dmg.
-Receipt written to /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.google-chrome/receipts/GoogleChrome-receipt-20210228-125856.plist
+Receipt written to /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.google-chrome/receipts/GoogleChrome-receipt-20210228-125856.plist
 
 Nothing downloaded, packaged or imported.
 ```
@@ -285,7 +285,7 @@ Processing MakeCatalogs.munki...
 WARNING: MakeCatalogs.munki is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
 MakeCatalogsProcessor
 MakeCatalogsProcessor: No need to rebuild catalogs.
-Receipt written to /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.makecatalogs/receipts/MakeCatalogs-receipt-20210228-130125.plist
+Receipt written to /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.makecatalogs/receipts/MakeCatalogs-receipt-20210228-130125.plist
 
 Nothing downloaded, packaged or imported.
 ```
@@ -302,10 +302,10 @@ MozillaURLProvider
 MozillaURLProvider: Found URL https://download.mozilla.org/?product=firefox-latest-ssl&os=osx&lang=en-US
 URLDownloader
 URLDownloader: Item at URL is unchanged.
-URLDownloader: Using existing /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/downloads/Firefox.dmg
+URLDownloader: Using existing /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/downloads/Firefox.dmg
 EndOfCheckPhase
 CodeSignatureVerifier
-CodeSignatureVerifier: Mounted disk image /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/downloads/Firefox.dmg
+CodeSignatureVerifier: Mounted disk image /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/downloads/Firefox.dmg
 CodeSignatureVerifier: Using path '/private/tmp/dmg.DVKWrS/Firefox.app' matched from globbed '/private/tmp/dmg.DVKWrS/Firefox*.app'.
 CodeSignatureVerifier: Verifying code signature...
 CodeSignatureVerifier: Deep verification enabled...
@@ -320,17 +320,17 @@ MunkiImporter:         plugin: FileRepo
 MunkiImporter:           repo: /Users/Shared/munki_repo
 MunkiImporter: Copied pkginfo to: /Users/Shared/munki_repo/pkgsinfo/apps/firefox/Firefox-86.0.plist
 MunkiImporter:            pkg to: /Users/Shared/munki_repo/pkgs/apps/firefox/Firefox-86.0.dmg
-Receipt written to /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/receipts/Firefox-receipt-20210228-130439.plist
+Receipt written to /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/receipts/Firefox-receipt-20210228-130439.plist
 Processing Thunderbird.munki...
 WARNING: Thunderbird.munki is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
 MozillaURLProvider
 MozillaURLProvider: Found URL https://download.mozilla.org/?product=thunderbird-latest-ssl&os=osx&lang=en-US
 URLDownloader
 URLDownloader: Item at URL is unchanged.
-URLDownloader: Using existing /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/downloads/Thunderbird.dmg
+URLDownloader: Using existing /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/downloads/Thunderbird.dmg
 EndOfCheckPhase
 CodeSignatureVerifier
-CodeSignatureVerifier: Mounted disk image /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/downloads/Thunderbird.dmg
+CodeSignatureVerifier: Mounted disk image /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/downloads/Thunderbird.dmg
 CodeSignatureVerifier: Verifying code signature...
 CodeSignatureVerifier: Deep verification enabled...
 CodeSignatureVerifier: Strict verification not defined. Using codesign defaults...
@@ -344,12 +344,12 @@ MunkiImporter:         plugin: FileRepo
 MunkiImporter:           repo: /Users/Shared/munki_repo
 MunkiImporter: Copied pkginfo to: /Users/Shared/munki_repo/pkgsinfo/apps/thunderbird/Thunderbird-78.8.0.plist
 MunkiImporter:            pkg to: /Users/Shared/munki_repo/pkgs/apps/thunderbird/Thunderbird-78.8.0.dmg
-Receipt written to /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/receipts/Thunderbird-receipt-20210228-130457.plist
+Receipt written to /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/receipts/Thunderbird-receipt-20210228-130457.plist
 Processing MakeCatalogs.munki...
 WARNING: MakeCatalogs.munki is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
 MakeCatalogsProcessor
 MakeCatalogsProcessor: Munki catalogs rebuilt!
-Receipt written to /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.makecatalogs/receipts/MakeCatalogs-receipt-20210228-130500.plist
+Receipt written to /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.makecatalogs/receipts/MakeCatalogs-receipt-20210228-130500.plist
 
 The following new items were imported into Munki:
     Name         Version  Catalogs  Pkginfo Path                               Pkg Repo Path                            Icon Repo Path
@@ -371,10 +371,10 @@ MozillaURLProvider
 MozillaURLProvider: Found URL https://download.mozilla.org/?product=firefox-latest-ssl&os=osx&lang=en-US
 URLDownloader
 URLDownloader: Item at URL is unchanged.
-URLDownloader: Using existing /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/downloads/Firefox.dmg
+URLDownloader: Using existing /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/downloads/Firefox.dmg
 EndOfCheckPhase
 CodeSignatureVerifier
-CodeSignatureVerifier: Mounted disk image /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/downloads/Firefox.dmg
+CodeSignatureVerifier: Mounted disk image /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/downloads/Firefox.dmg
 CodeSignatureVerifier: Using path '/private/tmp/dmg.3hJzxP/Firefox.app' matched from globbed '/private/tmp/dmg.3hJzxP/Firefox*.app'.
 CodeSignatureVerifier: Verifying code signature...
 CodeSignatureVerifier: Deep verification enabled...
@@ -388,17 +388,17 @@ MunkiImporter: Using repo lib: AutoPkgLib
 MunkiImporter:         plugin: FileRepo
 MunkiImporter:           repo: /Users/Shared/munki_repo
 MunkiImporter: Item Firefox.dmg already exists in the munki repo as pkgs/apps/firefox/Firefox-86.0.dmg.
-Receipt written to /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/receipts/Firefox-receipt-20210228-130655.plist
+Receipt written to /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.firefox-rc-en_US/receipts/Firefox-receipt-20210228-130655.plist
 Processing Thunderbird.munki...
 WARNING: Thunderbird.munki is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
 MozillaURLProvider
 MozillaURLProvider: Found URL https://download.mozilla.org/?product=thunderbird-latest-ssl&os=osx&lang=en-US
 URLDownloader
 URLDownloader: Item at URL is unchanged.
-URLDownloader: Using existing /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/downloads/Thunderbird.dmg
+URLDownloader: Using existing /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/downloads/Thunderbird.dmg
 EndOfCheckPhase
 CodeSignatureVerifier
-CodeSignatureVerifier: Mounted disk image /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/downloads/Thunderbird.dmg
+CodeSignatureVerifier: Mounted disk image /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/downloads/Thunderbird.dmg
 CodeSignatureVerifier: Verifying code signature...
 CodeSignatureVerifier: Deep verification enabled...
 CodeSignatureVerifier: Strict verification not defined. Using codesign defaults...
@@ -411,12 +411,12 @@ MunkiImporter: Using repo lib: AutoPkgLib
 MunkiImporter:         plugin: FileRepo
 MunkiImporter:           repo: /Users/Shared/munki_repo
 MunkiImporter: Item Thunderbird.dmg already exists in the munki repo as pkgs/apps/thunderbird/Thunderbird-78.8.0.dmg.
-Receipt written to /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/receipts/Thunderbird-receipt-20210228-130713.plist
+Receipt written to /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.thunderbird/receipts/Thunderbird-receipt-20210228-130713.plist
 Processing MakeCatalogs.munki...
 WARNING: MakeCatalogs.munki is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
 MakeCatalogsProcessor
 MakeCatalogsProcessor: No need to rebuild catalogs.
-Receipt written to /Users/gneagle/Library/AutoPkg/Cache/com.github.autopkg.munki.makecatalogs/receipts/MakeCatalogs-receipt-20210228-130715.plist
+Receipt written to /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.munki.makecatalogs/receipts/MakeCatalogs-receipt-20210228-130715.plist
 
 Nothing downloaded, packaged or imported.
 ```

@@ -20,8 +20,8 @@ Identifier:          com.github.autopkg.munki.firefox-rc-en_US
 Munki import recipe: True
 Has check phase:     True
 Builds package:      False
-Recipe file path:    /Users/cadmin/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.munki.recipe
-Parent recipe(s):    /Users/cadmin/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.download.recipe
+Recipe file path:    /Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.munki.recipe
+Parent recipe(s):    /Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.download.recipe
 Input values:
 
     LOCALE = "en_US";
@@ -52,7 +52,7 @@ autopkg make-override Firefox.munki
 ```
 
 ```console
-Override file saved to /Users/cadmin/Library/AutoPkg/RecipeOverrides/Firefox.munki.recipe.
+Override file saved to /Users/yourusername/Library/AutoPkg/RecipeOverrides/Firefox.munki.recipe.
 ```
 
 Let's examine its contents:
@@ -152,9 +152,9 @@ Identifier:          local.munki.Firefox
 Munki import recipe: True
 Has check phase:     True
 Builds package:      False
-Recipe file path:    /Users/cadmin/Library/AutoPkg/RecipeOverrides/Firefox.munki.recipe
-Parent recipe(s):    /Users/cadmin/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.munki.recipe
-                     /Users/cadmin/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.download.recipe
+Recipe file path:    /Users/yourusername/Library/AutoPkg/RecipeOverrides/Firefox.munki.recipe
+Parent recipe(s):    /Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.munki.recipe
+                     /Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.download.recipe
 Input values:
 
     LOCALE = "en_US";
