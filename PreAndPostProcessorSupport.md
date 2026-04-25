@@ -12,7 +12,7 @@ There is no support to defining these pre/postprocessors in an override or speci
 
 For example, you can run a recipe with a preprocessor specially crafted to change a variable that would not be possible to set in an override. This what is done by an example new processor, [MunkiSetDefaultCatalog](https://github.com/autopkg/autopkg/blob/master/Code/autopkglib/MunkiSetDefaultCatalog.py). Adding it as a preprocessor will attempt to modify the `catalogs` array in your recipe's `pkginfo` input variable if you have defined an alternate default catalog using `munkiimport --configure`.
 
-```sh
+```bash
 autopkg run --pre MunkiSetDefaultCatalog AdobeFlashPlayer.munki
 ```
 

@@ -91,7 +91,7 @@ The Processor class comes with the convenience function `execute_shell()`. This 
 
 ### Sample Usage - Plist input
 
-```zsh
+```bash
 # Set processor required variables in the plist
 defaults write /tmp/processor.plist ARTICLE_NUMBER '1888'
 # Enable SSJ3 verbose
@@ -108,7 +108,7 @@ export PYTHONPATH=/Library/AutoPkg
 
 ### Sample Usage - Command line arguments/variables
 
-```zsh
+```bash
 # Ensure your PYTHONPATH includes the AutoPkg libraries
 export PYTHONPATH=/Library/AutoPkg
 

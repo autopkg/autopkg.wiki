@@ -37,7 +37,7 @@ Note that this search is case- and punctuation-insensitive, and does not include
 
 As with most shell commands, you can pipe the results into `grep` to further refine them. For example:
 
-```sh
+```bash
 % autopkg search TeamViewerQS | grep munki
 TeamViewerQuickSupport.munki.recipe           hjuutilainen-recipes    TeamViewer/TeamViewerQuickSupport.munki.recipe           
 TeamViewerQSCustomMultiple.munki.recipe       jannheider-recipes      TeamViewer/TeamViewerQSCustomMultiple.munki.recipe

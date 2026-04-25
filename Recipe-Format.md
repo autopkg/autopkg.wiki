@@ -266,7 +266,7 @@ All of the steps of the parent recipe are performed first: **MozillaURLProvider*
 
 The Firefox.munki recipe defines one new step, which uses the **MunkiImporter** processor. Let's look at the information for this processor:
 
-```sh
+```bash
 autopkg processor-info MunkiImporter
 Description: Imports a pkg or dmg to the Munki repo.
 Input variables:
