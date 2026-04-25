@@ -2,7 +2,7 @@
 
 With the release of AutoPkg 2, AutoPkg migrated to Python 3.
 
-As such, custom processors in recipe repos will also need to be compatible with Python 3. This document will attempt to explain some of the tasks you might need to do.
+As such, custom processors in recipe repos also need to be compatible with Python 3. This document explains some of the tasks you might need to do.
 
 # Considerations
 
@@ -60,7 +60,7 @@ RefactoringTool: Skipping optional fixer: ws_comma
 RefactoringTool: Refactored AamporterProcessor.py
 ```
 
-If you call `python-modernize` with the `--diff` option, it will show you proposed changes to the file in standard unified diff format:
+If you call `python-modernize` with the `--diff` option, it shows you proposed changes to the file in standard unified diff format:
 
 ```diff
 --- AamporterProcessor.py	(original)

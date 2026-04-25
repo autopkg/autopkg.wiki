@@ -10,7 +10,7 @@ Run AutoPkg on the most recent version of macOS when you can. Basic features sti
 
 ### Install AutoPkg
 
-Install the [latest pkg release](https://github.com/autopkg/autopkg/releases/latest). This will also install and load a LaunchDaemon used by AutoPkg's packaging component. This allows AutoPkg to build packages without requiring root privileges. Note that the pkg installer is unsigned, so if you install via double-clicking the pkg in the Finder, you will get a message stating that it cannot be opened. Here is the message as seen in macOS Sonoma and macOS Sequoia respectively:
+Install the [latest pkg release](https://github.com/autopkg/autopkg/releases/latest). This also installs and loads a LaunchDaemon that AutoPkg's packaging component uses. The LaunchDaemon lets AutoPkg build packages without requiring root privileges. Note that the pkg installer is unsigned, so if you double-click the pkg in the Finder, you see a message that it can't be opened. Here is the message as it appears in macOS Sonoma and macOS Sequoia respectively:
 
 <img width="260" alt="AutoPkg Gatekeeper message in Sonoma" src="https://github.com/autopkg/autopkg/assets/4193278/ba05da45-8563-45c8-9540-a32a19f16575"> <img width="260" alt="AutoPkg Gatekeeper message in Sequoia" src="https://github.com/user-attachments/assets/b6ee2984-7ff1-4fe8-91bd-8c4d8f156247">
 
@@ -20,7 +20,7 @@ As well, in macOS Sonoma and earlier, you may install AutoPkg from the Finder. O
 
 <img width="317" alt="Contextual menu with Open selected" src="https://github.com/autopkg/autopkg/assets/4193278/db29ea85-77ac-4403-bbaf-b1723d0bac8e">
 
-If successful, you will be asked to confirm you want to open the pkg by clicking the Open button. This will allow the installation of AutoPkg to proceed.
+If successful, macOS asks you to confirm you want to open the pkg by clicking the Open button. This lets the installation of AutoPkg proceed.
 
 <img width="260" alt="Message when installing AutoPkg using the contextual Open menu" src="https://github.com/autopkg/autopkg/assets/4193278/6ac5d821-8681-486e-a62e-ee148add197e">
 
@@ -264,7 +264,7 @@ Both the `URLDownloader` and `MunkiImporter` processors contain internal logic t
 
 1. Delete the newly-imported GoogleChrome pkginfo plist (and if you'd like, the dmg), run `makecatalogs`, and re-run `autopkg run -v GoogleChrome.munki`. It should verify that cached item is unchanged, but that it is missing from the Munki repo, and import it.
 1. Delete the cached item found in the `~/Library/AutoPkg/Cache` directory, and re-run `autopkg run -v GoogleChrome.munki`. It should re-cache the file, and as long as the version in the Munki repo matches, it should not re-import.
-1. Repeat 2., but give the `--check` option to `autopkg`. This will cause it to re-cache the file and report the download, but not proceed past the `EndOfCheckPhase` processor.
+1. Repeat 2., but give the `--check` option to `autopkg`. This causes it to re-cache the file and report the download, but not proceed past the `EndOfCheckPhase` processor.
 
 **Note:** The `MunkiImporter` processor also supports an input variable called `force_munkiimport`, that forces an import if it's set (to anything). This might be useful in testing modifications to recipes. This can be set temporarily using the `-k/--key` option, as in the example below. For info on this override method [see the Recipe Overrides documentation](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides#command-line-the--k--key-option).
 
