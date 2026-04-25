@@ -14,7 +14,7 @@ Install the [latest pkg release](https://github.com/autopkg/autopkg/releases/lat
 
 <img width="260" alt="AutoPkg Gatekeeper message in Sonoma" src="https://github.com/autopkg/autopkg/assets/4193278/ba05da45-8563-45c8-9540-a32a19f16575"> <img width="260" alt="AutoPkg Gatekeeper message in Sequoia" src="https://github.com/user-attachments/assets/b6ee2984-7ff1-4fe8-91bd-8c4d8f156247">
 
-The most reliable way to avoid this is to run the Installer app via its command line interface (admin privileges are required): `sudo /usr/sbin/installer -pkg /path/to/Autopkg-#.#.#.pkg -target /`.
+The most reliable way to avoid this is to run the Installer app via its command line interface (admin privileges are required): `sudo /usr/sbin/installer -pkg /path/to/autopkg-#.#.#.pkg -target /`.
 
 As well, in macOS Sonoma and earlier, you may install AutoPkg from the Finder. Open the pkg from the contextual menu (i.e., control-click or right-click on the AutoPkg pkg installer and select Open from the menu that appears).
 
@@ -421,7 +421,7 @@ Receipt written to /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.
 Nothing downloaded, packaged or imported.
 ```
 
-This behavior keeps autopkg from re-importing the same items over and over into the Munki repo and from running `makecatalogs` unnecessarily.
+This behavior keeps AutoPkg from re-importing the same items over and over into the Munki repo and from running `makecatalogs` unnecessarily.
 
 You can also run a list of recipes at once by using the `--recipe-list` parameter, and giving the path to a text file which contains a single recipe on each line:
 

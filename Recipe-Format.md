@@ -16,7 +16,7 @@ An AutoPkg recipe is a file that contains several sections describing a sequence
 | `Description` | String | (Optional, but highly encouraged) A helpful description of what the recipe does, and any application-specific values the admin may wish to override. |
 | `Identifier` | String | A unique string identifying this recipe. A suggested format for the identifier is a reverse-domain string followed by the recipe type and product name. For example, `com.github.autopkg.munki.AdobeAIR` is an identifier for the AdobeAir.munki recipe in the repo maintained at github.com/autopkg/recipes. |
 | `Input` | Dict | A set of variables that the admin can override without needing to directly modify any parameters or logic of the recipe itself. |
-| `MinimumVersion` | String | (Optional) Minimum version of autopkg required to run this recipe. For .recipe.yaml files, this should be 2.3. |
+| `MinimumVersion` | String | (Optional) Minimum version of AutoPkg required to run this recipe. For .recipe.yaml files, this should be 2.3. |
 | `ParentRecipe` | String | (Optional) If this recipe inherits Input and Process from another recipe, this exists and is the Identifier of the parent recipe. |
 | `Process` | Array of dicts | A sequence of processors used to perform the recipe, along with their parameters. |
 

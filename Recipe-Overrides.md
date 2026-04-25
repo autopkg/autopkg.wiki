@@ -198,7 +198,7 @@ Recipe overrides are saved to the recipe override directory.
 Apps which are not compiled to be Universal (working on both Apple Silicon and Intel Macs) will need multiple overrides (typically one per architecture). The following should be considered when creating an override for a Non-Universal app:
 
 - The resulting `pkginfo` file will need to contain the `supported_architectures` array indicating which architecture types this recipe supports.
-    - The `name` value in the munki pkginfo should be the same for both architectures. Munki will handle which `pkginfo` to use based on the `supported_architectures` array. This way, you will only need to add one `name` to your manifests.
+    - The `name` value in the Munki pkginfo should be the same for both architectures. Munki will handle which `pkginfo` to use based on the `supported_architectures` array. This way, you will only need to add one `name` to your manifests.
 - The URL for the download recipe will need to be different for each architecture. Check the download.recipe to see if the author has provided helpful hints and a default in the munki.recipe.
     - Some vendors may us `arm64` and `x86_64` in their download URLs and some may not. Be aware that you may need to change one override key or multiple depending on how the URLs and recipes are constructed.
 - Changing the `identifier` for each override file will allow AutoPkg to properly cache downloads.

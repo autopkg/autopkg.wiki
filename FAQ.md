@@ -64,7 +64,7 @@ Yes. This is actually a variation of the question above. Assuming the recipe you
 
 ### I'm getting a warning message "com.github.autopkg.recipe.foo is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set". Do I need to do something?
 
-It's optional, please see [this wiki page](https://github.com/autopkg/autopkg/wiki/Autopkg-and-recipe-parent-trust-info) for more info on how to operate AutoPkg in a safer way. This is just a warning message, it won't block you from operating AutoPkg as you had in the past (if you were using it previously).
+It's optional, please see [this wiki page](https://github.com/autopkg/autopkg/wiki/AutoPkg-and-recipe-parent-trust-info) for more info on how to operate AutoPkg in a safer way. This is just a warning message, it won't block you from operating AutoPkg as you had in the past (if you were using it previously).
 
 ### I'm getting a failure message "Code signature verification failed..." What should I do?
 

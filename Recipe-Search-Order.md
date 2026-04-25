@@ -1,4 +1,4 @@
-### How autopkg's recipe search order works
+### How AutoPkg's recipe search order works
 
 `autopkg` supports a search order system for recipes, so that full paths to recipe files don't need to be entered with every command.
 

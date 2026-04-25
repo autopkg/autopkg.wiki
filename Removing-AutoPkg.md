@@ -1,4 +1,4 @@
-1. Unload and remove the autopkg Launch Daemons:
+1. Unload and remove the AutoPkg Launch Daemons:
 
     ```bash
     sudo launchctl unload /Library/LaunchDaemons/com.github.autopkg.autopkginstalld.plist
@@ -19,7 +19,7 @@
     sudo rm -r /Library/AutoPkg
     ```
 
-4. Forget the autopkg installation receipt:
+4. Forget the AutoPkg installation receipt:
 
     ```bash
     sudo pkgutil --forget com.github.autopkg.autopkg
