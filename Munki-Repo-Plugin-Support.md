@@ -29,7 +29,7 @@ autopkg run -v GoogleChrome.munki -k MUNKI_REPO="https://example.org/api" \
 1. **autopkglib**: By default, when the repo type is `FileRepo`, `MunkiImporter` will utilize the (this) built-in library. While this library only supports `FileRepo` repositories, it has the benefit of being available in all AutoPkg installs.
 2. **munkilibadapter**: This library is used whenever the repo plugin is not `FileRepo`, or when `force_munki_lib=True` is specified.
 
-Worth noting is that the logic in these two libraries (when looking for existing pkgs/dmgs, for instance) does vary and should be tested if you plan on switching your workflow from using one library to the other (likely `autopkglib` to `munkilibadapter`).
+The logic in these two libraries (when looking for existing pkgs/dmgs, for instance) does vary. Test your workflow before switching from one library to the other (likely `autopkglib` to `munkilibadapter`).
 
 ### Icon Extraction
 

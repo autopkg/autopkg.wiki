@@ -37,6 +37,6 @@ However, minor (few lines worth, let's say roughly 1-7 lines of code worth) may 
 
 ### 6. Don’t introduce unused code.
 
-If new function/method/component is introduced in the PR, it’s recommended to include the code which uses this new functionality. 
+If your PR introduces a new function, method, or component, include the code that uses it. 
 
 If a diff gets too large (see the "Size" section), it's okay to introduce new code in one PR of a stack and use in another, as long as it's not going to sit unused indefinitely.

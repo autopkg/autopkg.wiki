@@ -1,6 +1,6 @@
 AutoPkg is packaged using an [AutoPkg recipe](https://github.com/autopkg/recipes/blob/master/AutoPkg/AutoPkgGitMaster.pkg.recipe), which uses as its source a zipball downloaded from the tip of GitHub master branch.
 
-Much of the process below is automated with a [script](https://github.com/autopkg/autopkg/blob/master/Scripts/make_new_release.py). Releases should be normally be done using this release script as opposed to manually.
+Much of the process below is automated with a [script](https://github.com/autopkg/autopkg/blob/master/Scripts/make_new_release.py). Use this script for releases rather than running the steps manually.
 
 ## Running Unit Tests Before a New Release
 
@@ -8,11 +8,11 @@ Verify [[unit tests|Running Unit Tests]] all pass before releases. Additionally,
 
 ## Updating the Wiki Before a New Release
 
-The wiki documentation should be updated for every release, and there is a [script](https://github.com/autopkg/autopkg/blob/master/Scripts/generate_processor_docs.py) that will do this. It pulls the version from the same AutoPkg checkout and puts this in the commit note, so it is best to update the wiki immediately _before_ running the release build script steps below.
+Update the wiki documentation for every release. A [script](https://github.com/autopkg/autopkg/blob/master/Scripts/generate_processor_docs.py) does this for you. It pulls the version from the same AutoPkg checkout and puts this in the commit note, so update the wiki immediately _before_ running the release build script steps below.
 
 ## Releasing a New Package With the Script
 
-These are the steps to make a new release. The Github token must be generated from <https://github.com/settings/tokens>. It's recommended you save it somewhere.
+Follow these steps to make a new release. Generate a GitHub token from <https://github.com/settings/tokens> and save it somewhere.
 
 You'll also need to have Xcode installed (not just the Command Line Tools) as well as have `git` user and email configured.
 
@@ -25,7 +25,7 @@ Always use a dry-run to test out the entire process first, because if it fails p
 
 ## Manual Release Steps
 
-For reference, a package release should be done by taking the following steps (assuming we're releasing version `1.2.3`):
+For reference, follow these steps to release a package manually (assuming you're releasing version `1.2.3`):
 
 1. Ensure all commits for the final release have been pushed to GitHub.
 1. Ensure your working directory is completely clean.

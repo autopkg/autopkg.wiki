@@ -25,7 +25,7 @@ As well, some processors have optional input arguments that match common output 
 
 ## Preferences
 
-[AutoPkg’s preferences](https://github.com/autopkg/autopkg/wiki/Preferences) are used to establish many key operational functions, including the location of the recipe repos, overrides, and cache, as well as the repo search order and trust verification status. It is also possible to establish arbitrary variables and corresponding values (e.g., `defaults write com.github.autopkg VARIABLE value`). This is often done when multiple recipes need the same information, such as a server address (e.g., `MUNKI_REPO` for Munki, `JSS_URL` for JamfUploader). Any variable established this way will be loaded from the preferences on each run. Your recipe may choose to change the value during the run (e.g., using an Input variable with the same name), but it will reload the value stored in AutoPkg’s preferences for subsequent runs.
+[AutoPkg’s preferences](https://github.com/autopkg/autopkg/wiki/Preferences) drive many key operational functions, including the location of the recipe repos, overrides, and cache, as well as the repo search order and trust verification status. You can also set arbitrary variables and corresponding values (e.g., `defaults write com.github.autopkg VARIABLE value`). Authors often do this when multiple recipes need the same information, such as a server address (e.g., `MUNKI_REPO` for Munki, `JSS_URL` for JamfUploader). AutoPkg loads any variable set this way from the preferences on each run. Your recipe may change the value during the run (e.g., using an Input variable with the same name), but AutoPkg reloads the value stored in preferences for subsequent runs.
 
 ## Other Information on Variables
 

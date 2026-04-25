@@ -48,7 +48,7 @@ Don't despair! The repo containing the recipe may have been updated to fix the i
 
 ### I'm behind a proxy and recipes seem to be not working
 
-You should set `http_proxy` and/or `https_proxy` environment variables so that AutoPkg code that makes requests to servers (Python's `urllib` module and possibly the `curl` binary) will use them. You can either set them at the same time as the command invocation:
+Set the `http_proxy` and/or `https_proxy` environment variables so that AutoPkg's HTTP code (Python's `urllib` module and possibly the `curl` binary) picks them up. You can either set them at the same time as the command invocation:
 
 `http_proxy=my.proxy:port autopkg run <recipe>`
 

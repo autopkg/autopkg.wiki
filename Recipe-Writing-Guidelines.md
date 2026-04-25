@@ -1,4 +1,4 @@
-The following is a set of guidelines that should be followed when writing your own recipes, especially if you wish to share them with others via a Git repository. The AutoPkg `repo-` commands make it easy to add and update recipes from others' repos.
+The following guidelines apply when you write your own recipes, especially if you plan to share them with others via a Git repository. The AutoPkg `repo-` commands make it easy to add and update recipes from others' repos.
 
 ### Finding Examples
 
@@ -38,13 +38,13 @@ For example:
 
 **Be careful not to end your identifier in common Apple file extensions, like `.dmg` or `.download`, as they can lead to undefined and undesirable behavior.** AutoPkg will generally create folders named after your identifier, so if your identifier is "com.github.myorg.myapp.download", you'll create a folder in your Cache directory called "xxxx.download", which the Finder will treat like a partial Safari download. Other processors may also behave in strange ways.
 
-When a recipe override is created by an AutoPkg user, it will use the recipe's identifier to identify your recipe as the `ParentRecipe` (as overrides are actually child recipes). This means that if you should change your identifier, the override will no longer be able to locate your recipe. So, unless your recipe is very new and you are resolving a conflict or confusion about the recipe's identifier, it's strongly recommended to never change your recipe identifier once it has been made publicly available.
+When a recipe override is created by an AutoPkg user, it will use the recipe's identifier to identify your recipe as the `ParentRecipe` (as overrides are actually child recipes). This means that if you should change your identifier, the override will no longer be able to locate your recipe. So, unless your recipe is very new and you are resolving a conflict or confusion about the recipe's identifier, never change your recipe identifier once you've published it.
 
 ### Input Variables
 
 Your recipe may support additional parameters for pulling alternate versions, branches, languages, etc, and can do so via input variables. At other points in the recipe these values can be substituted in via enclosing `%` characters. For example, the `Firefox.download` [recipe](https://github.com/autopkg/recipes/blob/master/Mozilla/Firefox.download.recipe) supports `LOCALE` and `RELEASE` input variables. You'll notice these are simply passed as arguments to the `MozillaURLProvider` processor.
 
-Any custom input variables you support in the recipe should be clearly documented in the `Description` key.
+Document any custom input variables your recipe supports clearly in the `Description` key.
 
 Assuming you are sharing your recipe, consider these variable names to be your recipe's "API", because changing them will mean that the recipe will no longer be overridden as expected, for as long as a user is still overriding the old key name. The only time to change existing variable names might be for an entirely new recipe. Adding new variables to support new functionality in your recipe is ok, as long as existing functionality remains unchanged.
 
