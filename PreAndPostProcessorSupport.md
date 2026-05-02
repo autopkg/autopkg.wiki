@@ -27,3 +27,4 @@ Some other possible use cases for pre/postprocessors:
 * performing automated analysis of output files
 * signing built packages from `.pkg` recipes
 * copying recipe results to other customized locations
+* sending recipe result summaries to online services using webhooks (e.g. Slack, Jira, Teams, Email)
