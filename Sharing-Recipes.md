@@ -37,8 +37,8 @@ As an author/maintainer of a repository of recipes in the AutoPkg org, your reci
 
     For more advanced linting, consider using [pre-commit](https://pre-commit.com/) hooks that validate AutoPkg recipes here: <https://github.com/homebysix/pre-commit-macadmin>.
 
-    > [!NOTE]
-    > All repositories in the AutoPkg org have [pre-commit.ci](https://pre-commit.ci) enabled. If your repo includes a `.pre-commit-config.yaml` file, pre-commit.ci will automatically run those hooks on pull requests, commit any autofixes, and periodically update hook versions.
+> [!NOTE]
+> All repositories in the AutoPkg org have [pre-commit.ci](https://pre-commit.ci) enabled. If your repo includes a `.pre-commit-config.yaml` file, pre-commit.ci will automatically run those hooks on pull requests, commit any autofixes, and periodically update hook versions.
 
 - **Avoid duplicating existing recipes**
 
