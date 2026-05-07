@@ -70,7 +70,8 @@ Occasionally, recipe authors decide not to continue maintaining recipes for a sp
 
 4. After a reasonable period of time, delete the app's recipes from your repository. You decide what is reasonable, but allow a minimum of 1 month for recipe users to see the deprecation message.
 
-**Note**: Please think twice before simply deleting a recipe from your repo that you no longer use, because others may still be depending on it. The deprecation and ownership transfer processes above will make the transition as smooth as possible for everybody.
+> [!TIP]
+> Please think twice before simply deleting a recipe from your repo that you no longer use, because others may still be depending on it. The deprecation and ownership transfer processes above will make the transition as smooth as possible for everybody.
 
 ## Executive decisions
 
