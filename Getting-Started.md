@@ -16,7 +16,7 @@ Install the [latest pkg release](https://github.com/autopkg/autopkg/releases/lat
 
 The most reliable way to avoid this is to run the Installer app via its command line interface (admin privileges are required): `sudo /usr/sbin/installer -pkg /path/to/autopkg-#.#.#.pkg -target /`.
 
-To be able to install as regular user, extended quarantine attributes must be stripped with:
+To be able to install as regular user, extended quarantine attributes must be stripped with, e.g.:
 
 ```sh
 /usr/bin/xattr -cr /path/to/autopkg-3.0.0.pkg
