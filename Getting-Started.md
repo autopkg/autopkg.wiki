@@ -16,7 +16,13 @@ Install the [latest pkg release](https://github.com/autopkg/autopkg/releases/lat
 
 The most reliable way to avoid this is to run the Installer app via its command line interface (admin privileges are required): `sudo /usr/sbin/installer -pkg /path/to/autopkg-#.#.#.pkg -target /`.
 
-As well, in macOS Sonoma and earlier, you may install AutoPkg from the Finder. Open the pkg from the contextual menu (i.e., control-click or right-click on the AutoPkg pkg installer and select Open from the menu that appears).
+To be able to install as regular user, extended quarantine attributes must be stripped with, e.g.:
+
+```sh
+/usr/bin/xattr -cr /path/to/autopkg-3.0.0.pkg
+```
+
+If the operation above succeeded, in macOS Sonoma and earlier, you may install AutoPkg from the Finder by opening the installer from the context menu (i.e., control-click or right-click on the AutoPkg pkg installer and select <kbd>**Open**</kbd> from the menu that appears).
 
 <img width="317" alt="Contextual menu with Open selected" src="https://github.com/autopkg/autopkg/assets/4193278/db29ea85-77ac-4403-bbaf-b1723d0bac8e">
 
