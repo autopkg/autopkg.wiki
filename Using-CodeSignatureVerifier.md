@@ -2,7 +2,7 @@
 
 The [CodeSignatureVerifier](https://github.com/autopkg/autopkg/wiki/Processor-CodeSignatureVerifier) processor was added to allow signature verification for both:
 
-1. Installer packages (.pkg or .mpkg).
+1. Installer packages (.pkg or .mpkg; .xip archives are checked the same way).
 
 2. Application bundles (.app). This option is necessary since not all software is supplied as packages. Instead, software is commonly released for download 'bare' at the root of a zip archive. CodeSignatureVerifier can look inside a DMG mount, but zips must use the [Unarchiver](https://github.com/autopkg/autopkg/wiki/Processor-Unarchiver) processor first.
 
@@ -104,7 +104,7 @@ You can use `codesign` to evaluate self-signed signatures given a proper require
 
 2. Checks the `expected_authority_names` array to make sure that the specific issuers we expect were used.
 
-Installer package verification uses the `pkgutil` tool, which verifies that the item hasn't been tampered with and that it is trusted by the system as correctly signed with Apple at the root of trust. This check is done first and it must pass. Only if the package is valid and trusted with Apple as the root is the expected_authority_names array used and matched against the strings we'd get back after running pkgutil.
+Installer package verification uses the `pkgutil` tool, which verifies that the item hasn't been tampered with and that it is trusted by the system as correctly signed with Apple at the root of trust. This check is done first and it must pass. Only if the package is valid and trusted with Apple as the root is the `expected_authority_names` array used and matched against the strings we'd get back after running `pkgutil`.
 
 ### Disabling CodeSignatureVerification In an Existing Recipe
 

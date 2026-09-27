@@ -20,19 +20,47 @@ The following new items were downloaded:
     /Users/tim/Library/AutoPkg/Cache/com.github.autopkg.pkg.OracleJava8/downloads/OracleJava8.dmg  
 ```
 
-The first summary section ("The following packages were built") was printed using data made available in the PkgCreator processor. This is possible because PkgCreator defines a dictionary output variable that ends in `_summary_result`, with a specific structure. An example of this format can be found [here](https://github.com/autopkg/autopkg/blob/3534794cf28e2274fd221852fd7b1f8da923e62f/Code/autopkglib/PkgCreator.py#L193-L201). There are three keys within this dict:
+The first summary section ("The following packages were built") was printed using data made available in the PkgCreator processor. This is possible because PkgCreator sets a dictionary output variable whose name ends in `_summary_result`, with a specific structure:
+
+```python
+self.env["pkg_creator_summary_result"] = {
+    "summary_text": "The following packages were built:",
+    "report_fields": ["identifier", "version", "pkg_path"],
+    "data": {
+        "identifier": request["id"],
+        "version": request["version"],
+        "pkg_path": pkg_path,
+    },
+}
+```
+
+There are three keys within this dict:
 
 * `summary_text`: String with the header text.
-* `report_fields`: A list of the fields in the order that they should appear as columns.
-* `data`: A dictionary containing each of the fields (from `report_fields`) as keys, with strings as their values.
+* `report_fields`: A list of the fields in the order that they should appear as columns. Optional: if omitted, the keys of `data` are used as the columns.
+* `data`: A dictionary containing each of the fields (from `report_fields`) as keys, with strings as their values. This key is required; without it, AutoPkg prints a warning instead of the summary.
 
-Alternatively, it's possible to define a simpler structure if you have only a single field to report. See [URLDownloader](https://github.com/autopkg/autopkg/blob/3534794cf28e2274fd221852fd7b1f8da923e62f/Code/autopkglib/URLDownloader.py#L212-L215) as an example.
+AutoPkg adds one row per processor run, grouping rows from all recipes in the run under the same `_summary_result` name. Column headers are derived from the field names, so `pkg_path` becomes "Pkg Path". The summary data is also saved in the report written by `autopkg run --report-plist`.
 
-It's also recommended for a processor to first clear an already-existing `_summary_result` key (that which is used by _this_ processor) from `env` that might exist already from another instance of this processor that may have run earlier in a recipe. An [example](https://github.com/autopkg/autopkg/blob/3534794cf28e2274fd221852fd7b1f8da923e62f/Code/autopkglib/PkgCreator.py#L112-L114), again from PkgCreator.
+If you have only a single field to report, you can omit `report_fields`, as URLDownloader does:
+
+```python
+self.env["url_downloader_summary_result"] = {
+    "summary_text": "The following new items were downloaded:",
+    "data": {"download_path": self.env["pathname"]},
+}
+```
+
+It's also recommended for a processor to first clear an already-existing `_summary_result` key (that which is used by _this_ processor) from `env` that might exist already from another instance of this processor that may have run earlier in a recipe. Again from PkgCreator:
+
+```python
+if "pkg_creator_summary_result" in self.env:
+    del self.env["pkg_creator_summary_result"]
+```
 
 In order for this summary result to show up, you will need to declare it as an output variable in your processor:
 
-```
+```python
     output_variables = {
         "example_summary_result": {
             "description": "Summary of useful results."

@@ -1,11 +1,13 @@
-A recipe can be a simple plist or yaml file, but it can also be a folder, similar to bundles in macOS, a logical unit that can contain multiple variants of the recipe, custom processors, or additional required resources.
+A recipe is a plist or yaml file. Recipe files can sit at the top of a recipe directory or be grouped in a folder with related recipes, custom processors, or other required resources.
 
-Going through each search directory in order, `autopkg` will look for files ending in ".recipe", ".recipe.plist", or ".recipe.yaml", starting from the root of the directory, and return the first one it finds.
+Going through each [search directory](Recipe-Search-Order) in order, `autopkg` will look for files ending in ".recipe", ".recipe.plist", or ".recipe.yaml", and use the first one it finds, checking in this order:
 
 1. `NAME.recipe`
-1. `**/NAME.recipe` (where `**` is equivalent to basic shell globbing, returning any directory at this level in the tree). AutoPkg does not recurse any deeper than one directory "below" a given search directory.
+1. `NAME.recipe.plist`
 1. `NAME.recipe.yaml`
-1. `**/NAME.recipe.yaml` (again, only one directory below)
+1. `*/NAME.recipe` (where `*` matches any folder directly inside the search directory). AutoPkg does not recurse any deeper than one directory "below" a given search directory.
+1. `*/NAME.recipe.plist` (again, only one directory below)
+1. `*/NAME.recipe.yaml` (again, only one directory below)
 
 The recipes in the [autopkg/recipes](https://github.com/autopkg/recipes) repo follow an additional naming convention, and you are encouraged to follow it as well for your own recipes, especially if you will be sharing them with others:
 

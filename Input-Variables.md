@@ -18,6 +18,8 @@ For example, if you wanted to override `MUNKI_REPO_SUBDIR` via an environment va
 
 You can then subsequently use the variable within variable substitution as normal: `%MUNKI_REPO_SUBDIR%`. Note: you shouldn't include the prefix during substitution.
 
+An environment variable overrides the value from the recipe or override, but a value from a recipe list or `-k`/`--key` overrides the environment variable. Running with `-vv` or higher prints each `AUTOPKG_` environment variable and its value, so avoid high verbosity in logs when passing secrets this way.
+
 ## Casing Conventions
 
 Most Input variables should follow the all-upper-case naming convention. This is an indicator that the variable will be used in variable substitution, possibly in multiple places, later in the recipe.

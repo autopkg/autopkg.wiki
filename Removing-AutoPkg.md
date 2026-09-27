@@ -30,3 +30,10 @@
     ```bash
     rm -r ~/Library/AutoPkg
     ```
+
+6. (Optional) remove your AutoPkg preferences and GitHub token file (if any):
+
+    ```bash
+    defaults delete com.github.autopkg
+    rm -f ~/.autopkg_gh_token
+    ```

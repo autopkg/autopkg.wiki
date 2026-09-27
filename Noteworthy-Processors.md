@@ -8,7 +8,6 @@ There are tasks that recipe writers have found helpful when handling management 
 | Jamf Title Editor | [UpdateTitleEditor](https://github.com/lazymacadmin/UpdateTitleEditor), [TitleEditorHandoff](https://github.com/univ-of-utah-marriott-library-apple/Title-Editor---API-Automation-Associated-Scripts) |
 | JumpCloud     | [JumpCloudImporter](https://github.com/TheJumpCloud/JC-AutoPkg-Importer) |
 | FileWave      | [FileWaveImporter](https://github.com/autopkg/filewave/blob/master/FWTool/FileWaveImporter.py) |
-| LANRev        | [LANRevImporter](https://github.com/jbaker10/LANrevImporter/blob/master/LANrevImporter.py) |
 | BigFix        | [AutoPkgBESEngine](https://github.com/CLCMacTeam/AutoPkgBESEngine)|
 | SCCM          | [CmmacCreator](https://github.com/autopkg/cgerke-recipes/blob/214cfd3ec5f8b3b30cab55538cc3dfc6fa67af54/SharedProcessors/CmmacCreator.py) |
 | Intune        | [IntuneUploader](https://github.com/almenscorner/intune-uploader/tree/main) |
@@ -61,7 +60,3 @@ There are tasks that recipe writers have found helpful when handling management 
 |[VersionSplitter](https://github.com/autopkg/homebysix-recipes/blob/master/VersionSplitter/VersionSplitter.py)|Splits version numbers and returns the specified index.|[@homebysix](https://github.com/homebysix)|
 |[VirusTotalAnalyzer](https://github.com/hjuutilainen/autopkg-virustotalanalyzer)|Query downloaded files from the VirusTotal database.|[@hjuutilainen](https://github.com/hjuutilainen)|
 |[YAML](https://github.com/autopkg/n8felton-recipes/blob/master/SharedProcessors/YAML.py)|Parse YAML into usable AutoPkg variables|[@n8felton](https://github.com/n8felton)|
-
-## Older Commit
-
-While these were part of an early PR from [@paulsuh](https://github.com/paulsuh) that has not seen activity in some time, there are many interesting processors [in this GitHub comparison](https://github.com/autopkg/autopkg/compare/master...paulsuh:master) like the PkgSigner and (Munki-specific) PkgInfoTemplateCreator processors.

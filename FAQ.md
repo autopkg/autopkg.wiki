@@ -2,8 +2,10 @@
 
 AutoPkg's download processor makes use of a couple of standard HTTP headers ("last-modified" and "etag") to determine if the file has changed before requesting a download. If the vendor's web server does not send those headers, or the file is hosted on one of several replicas, AutoPkg cannot tell if the file on the server is different from the one it has.
 
-For example:  
+For example:
 VLC is hosted on multiple mirrors, and the different mirrors have different "last-modified" time stamps. If AutoPkg gets a mirror with a "last-modified" date that's different from what AutoPkg previously saw for VLC, AutoPkg will download the "newer" VLC. Of course, once it's downloaded, AutoPkg will discover it's a VLC version it already has.
+
+For servers like this, a recipe or override can set URLDownloader's `CHECK_FILESIZE_ONLY` input variable to compare only the file size. See [[URLDownloader|Processor-URLDownloader]] for this and related options.
 
 ### Every time I run a .munki recipe it keeps importing the item into my repo. Why?
 
@@ -68,7 +70,7 @@ It's optional, please see [this wiki page](https://github.com/autopkg/autopkg/wi
 
 ### I'm getting a failure message "Code signature verification failed..." What should I do?
 
-This is commonly due to a botched download (due to proxy failures or other network conditions) that leaves you with what would be non-functional software - in that case it's doing you a favor by alerting you! In the rare case that the codesigning actually changed, you may just need to update the recipe repo and trust info (if applicable). If you have a good reason and still want to ignore this warning, please review the last section on this page: [Using CodeSignatureVerification](https://github.com/autopkg/autopkg/wiki/Using-CodeSignatureVerification#disabling-codesignatureverification-in-an-existing-recipe)
+This is commonly due to a botched download (due to proxy failures or other network conditions) that leaves you with what would be non-functional software - in that case it's doing you a favor by alerting you! In the rare case that the codesigning actually changed, you may just need to update the recipe repo and trust info (if applicable). If you have a good reason and still want to ignore this warning, please review the last section on this page: [[Using CodeSignatureVerifier|Using-CodeSignatureVerifier#disabling-codesignatureverification-in-an-existing-recipe]]
 
 ### If There Is More Than One Recipe Available With the Same Name, How Can I Make Certain That AutoPkg Is Referencing the Particular One I Want?
 

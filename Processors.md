@@ -8,7 +8,7 @@ There are also a lot of third-party processors which can be called upon for use 
 
 **See also:**
 
-* [Recipe Format ≫ process](Recipe-Format#process)
+* [Recipe Format ≫ Process](Recipe-Format#process-firefoxdownload)
 * [Processor Locations](Processor-Locations)
 * [Noteworthy Third Party Processors](Noteworthy-Processors)
 * [Developing Custom Processors](Developing-Custom-Processors)

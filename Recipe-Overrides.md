@@ -25,20 +25,17 @@ Builds package:      False
 Recipe file path:    /Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.munki.recipe
 Parent recipe(s):    /Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.download.recipe
 Input values:
-
-    LOCALE = "en_US";
-    "MUNKI_REPO_SUBDIR" = "apps/firefox";
-    NAME = Firefox;
-    RELEASE = latest;
-    pkginfo =     {
-        catalogs =         (
-            testing
-        );
-        description = "Mozilla Firefox is a free and open source web browser.";
-        "display_name" = "Mozilla Firefox";
-        name = "%NAME%";
-        "unattended_install" = 1;
-    };
+    'DISABLE_CODE_SIGNATURE_VERIFICATION': False,
+    'LOCALE': 'en-US',
+    'MUNKI_REPO_SUBDIR': 'apps/firefox',
+    'NAME': 'Firefox',
+    'RELEASE': 'latest',
+    'pkginfo': {   'catalogs': ['testing'],
+                   'description': 'Mozilla Firefox is a free and open source '
+                                  'web browser.',
+                   'display_name': 'Mozilla Firefox',
+                   'name': '%NAME%',
+                   'unattended_install': True}
 ```
 
 ## Override file
@@ -54,7 +51,7 @@ autopkg make-override Firefox.munki
 ```
 
 ```console
-Override file saved to /Users/yourusername/Library/AutoPkg/RecipeOverrides/Firefox.munki.recipe.
+Override file saved to /Users/yourusername/Library/AutoPkg/RecipeOverrides/Firefox.munki.recipe
 ```
 
 Let's examine its contents:
@@ -146,7 +143,7 @@ The `ParentRecipe` key points AutoPkg to the identifier of the recipe for which 
 
 ### Testing the override
 
-To test the override, open the new override file that was saved to `Library/AutoPkg/RecipeOverrides/Firefox.munki.recipe` with a text editor, and change something. For example, we can change `RELEASE` to `latest-esr`. Save the changes. Now run `autopkg info Firefox.munki` again and look at what's changed (we're cutting out some redundant parts in this sample output below):
+To test the override, open the new override file that was saved to `~/Library/AutoPkg/RecipeOverrides/Firefox.munki.recipe` with a text editor, and change something. For example, we can change `RELEASE` to `latest-esr`. Save the changes. Now run `autopkg info Firefox.munki` again and look at what's changed (we're cutting out some redundant parts in this sample output below):
 
 ```console
 ---
@@ -158,11 +155,11 @@ Recipe file path:    /Users/yourusername/Library/AutoPkg/RecipeOverrides/Firefox
 Parent recipe(s):    /Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.munki.recipe
                      /Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/Mozilla/Firefox.download.recipe
 Input values:
-
-    LOCALE = "en_US";
-    "MUNKI_REPO_SUBDIR" = "apps/firefox";
-    NAME = Firefox;
-    RELEASE = "latest-esr";
+    'DISABLE_CODE_SIGNATURE_VERIFICATION': False,
+    'LOCALE': 'en-US',
+    'MUNKI_REPO_SUBDIR': 'apps/firefox',
+    'NAME': 'Firefox',
+    'RELEASE': 'latest-esr',
 ---
 ```
 
@@ -191,7 +188,9 @@ Recipe overrides are saved to the recipe override directory.
 
 1. The default recipe override directory is `~/Library/AutoPkg/RecipeOverrides`
 1. You may set the RECIPE_OVERRIDE_DIRS [[preference|Preferences]] to an array of directories instead. All directories defined here will be searched when running recipes, but new overrides will be saved only to the first directory in the list.
-1. You may also specify an alternate recipe override directory using the `--override-dir` option to `autopkg`
+1. You may also specify an alternate recipe override directory using the `--override-dir` option (for example, with `run`, `info`, or `make-override`). It replaces `RECIPE_OVERRIDE_DIRS` for that command.
+
+See [[Recipe Search Order|Recipe-Search-Order]] for how overrides and recipes are found.
 
 ## Suggestions for Managing Munki Override Recipes with Non-Universal (arm64 and x86_64) Architectures
 

@@ -4,8 +4,8 @@
 
 There are a few prerequisites required to run AutoPkg on Windows
 
-- [Python3 and Pip](https://www.python.org/downloads/windows/)
-- [GIT for Windows](https://gitforwindows.org/index.html)
+- [Python 3.10 or later and pip](https://www.python.org/downloads/windows/)
+- [Git for Windows](https://gitforwindows.org/index.html)
 - [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)
     - depends on which version of Python you are using and if wheels are available for all dependencies
 
@@ -17,14 +17,13 @@ Recommended:
 
 ## AutoPkg Prefs
 
-AutoPkg loads Preferences from a file on windows (and linux) but does not currently automatically create the file if it does not exist, and it won't add preferences to it if it is missing.
-
-At the moment you must create one.
+AutoPkg loads Preferences from a file on Windows (and Linux) but does not create the file if it does not exist. Until you create one, preference changes (such as those `repo-add` makes) are not saved.
 
 For Windows, Generally:
 
 - `C:\Users\_YOUR_USER_NAME_\AppData\Local\Autopkg\config.json`
 - Directory Given by `appdirs.user_config_dir("Autopkg", appauthor=False)`
+- AutoPkg looks for `config.plist` first, then `config.json`.
 
 ## References
 

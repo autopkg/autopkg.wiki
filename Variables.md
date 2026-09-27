@@ -1,15 +1,20 @@
-There are four ways that variables are established and their values set in AutoPkg:
+There are five ways that variables are established and their values set in AutoPkg:
 
 1. Via the Input section of the recipe;
 2. Via the Arguments section of a Processor call;
-3. Via output from a processor; and
-4. Via [AutoPkg Preferences](https://github.com/autopkg/autopkg/wiki/Preferences).
+3. Via output from a processor;
+4. Via [AutoPkg Preferences](https://github.com/autopkg/autopkg/wiki/Preferences); and
+5. At run time, via `-k`/`--key`, a recipe list, or `AUTOPKG_`-prefixed environment variables (see [[Input Variables]]).
+
+AutoPkg also sets a few variables itself, such as `RECIPE_CACHE_DIR`; see [[Important Variable Names]].
+
+When the same variable is set in more than one place at the start of a run, the later source in this order wins: preferences, then the recipe's `Input` (including parents and overrides), then environment variables, then the recipe list, then `-k`/`--key`.
 
 Once a variable is set, it is in the environment for that run and can be used by any processor until the end of the run. By convention, variables in `UPPER_CASE` have string values (e.g., Input variables) and variables in `lower_case` are related to a processor or represent a non-string structure like boolean or dict. (For more details and specific exceptions, [see the Input Variables page in this wiki](https://github.com/autopkg/autopkg/wiki/Input-Variables).)
 
 ## Input Variables
 
-Input variables are established when the recipe is loaded to run and their values will persist throughout the run of the recipe (assuming conventions are being followed)—in this way, they are variables because you can change their value via an override but they are constants once the recipe is loaded because they are not expected to change. If the recipes in a recipe chain define an Input variable in more than one place (e.g., the `NAME` variable is set in both the `.download` and `.munki` recipe for a certain app), the value in the last child recipe in which it appears (usually an override) shall be the value used. You can use variable substitution to set Input variable values, but only from the variables established in the Input section (e.g., setting an input variable to `%NAME% Latest` would work if `NAME` was an Input variable, but `%NAME%-%version%` would not work if `version` is not set until a particular processor like `Versioner` is run).
+Input variables are established when the recipe is loaded to run and their values will persist throughout the run of the recipe (assuming conventions are being followed)—in this way, they are variables because you can change their value via an override but they are constants once the recipe is loaded because they are not expected to change. If the recipes in a recipe chain define an Input variable in more than one place (e.g., the `NAME` variable is set in both the `.download` and `.munki` recipe for a certain app), the value in the last child recipe in which it appears (usually an override) shall be the value used. This replacement is not a merge: if a child recipe defines a dict such as `pkginfo`, it replaces the parent's whole `pkginfo` dict. You can use variable substitution to set Input variable values, but only from variables that exist when the recipe starts: other Input variables, preferences, run-time values, and `RECIPE_DIR`/`RECIPE_PATH`. For example, setting an input variable to `%NAME% Latest` would work if `NAME` was an Input variable, but `%NAME%-%version%` would not work if `version` is not set until a particular processor like `Versioner` is run. `%RECIPE_CACHE_DIR%` also doesn't work in Input, because AutoPkg sets it after Input is processed; use it in processor Arguments instead.
 
 ## Processor Variables
 

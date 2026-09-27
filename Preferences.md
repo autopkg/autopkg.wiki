@@ -17,7 +17,7 @@ defaults write com.github.autopkg CACHE_DIR /path/to/cache/dir
 | `RECIPE_REPO_DIR` | String | `~/Library/AutoPkg/RecipeRepos` | Parent directory in which to store recipe repos added with `autopkg repo-add`. |
 | `GIT_PATH` | String | (None) | Absolute path to a git binary to use for the various 'repo' subcommands using Git. This overrides the default behavior of using the first 'git' executable found in the PATH environment variable, falling back to `/usr/bin/git`. |
 | `GITHUB_TOKEN` | String | (None) | GitHub personal access token (actual token, not a path to a file) for making GitHub requests without the usual rate limitation. [Learn more](https://github.com/autopkg/autopkg/wiki/FAQ#how-do-i-provide-a-github-personal-access-token-to-autopkg). |
-| `GITHUB_TOKEN_PATH` | String | `~/.autopkg_gh_token` | Path to a file containing a GitHub personal access token for making GitHub requests without the usual rate limitation. [Learn more](https://github.com/autopkg/autopkg/wiki/FAQ#how-do-i-provide-a-github-personal-access-token-to-autopkg). |
+| `GITHUB_TOKEN_PATH` | String | `~/.autopkg_gh_token` | Path to a file containing a GitHub personal access token, used by the [[GitHubReleasesInfoProvider|Processor-GitHubReleasesInfoProvider]] processor. `GITHUB_TOKEN` takes precedence if set. Other GitHub requests, such as `autopkg search`, always read `~/.autopkg_gh_token`. [Learn more](https://github.com/autopkg/autopkg/wiki/FAQ#how-do-i-provide-a-github-personal-access-token-to-autopkg). |
 | `FAIL_RECIPES_WITHOUT_TRUST_INFO` | Boolean | (None) | Determines whether recipes without trust information are prevented from running (`true`) or whether the recipe runs with a warning (`false` or not set). [Learn more](https://github.com/autopkg/autopkg/wiki/AutoPkg-and-recipe-parent-trust-info). |
 
 This is not a complete list. Processor input variables can be set as preferences this way. However, keep in mind that if recipes or recipe overrides also set the same variable, those values will be what AutoPkg respects. You might want to read up on [recipe overrides](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides) and [input variables](https://github.com/autopkg/autopkg/wiki/Input-Variables) to gain context about the interaction of variables, recipes and overrides.
@@ -27,6 +27,8 @@ This is not a complete list. Processor input variables can be set as preferences
 As of [AutoPkg 1.2](https://github.com/autopkg/autopkg/releases/tag/v1.2), it's possible to use an external Plist or JSON file for passing in preferences to AutoPkg, using the `--prefs` argument to each verb.
 
 The external file must be a simple plist or JSON dictionary containing key/value pairs. They are treated identically to the macOS preference keys. AutoPkg will treat malformed preferences the same way it already does, which is to say that you may experience very unexpected results. AutoPkg expects this file to be writable, just like the macOS preferences. Operations that change the preferences, such as `autopkg repo-add` or `autopkg repo-delete` will attempt to write changes to this file, and failing to do so may result in unexpected behavior.
+
+On macOS, keys in the file are layered on top of any existing `com.github.autopkg` preferences rather than replacing them, and when AutoPkg writes the file it writes the combined set. To use only the file, remove the macOS preferences first, as shown below.
 
 You may also pass in arbitrary keys just as if you had used `defaults write`, but they'll be ignored unless you have something that consumes them.
 

@@ -15,10 +15,10 @@ An AutoPkg recipe is a file that contains several sections describing a sequence
 | --- | --- | --- |
 | `Description` | String | (Optional, but highly encouraged) A helpful description of what the recipe does, and any application-specific values the admin may wish to override. |
 | `Identifier` | String | A unique string identifying this recipe. A suggested format for the identifier is a reverse-domain string followed by the recipe type and product name. For example, `com.github.autopkg.munki.AdobeAIR` is an identifier for the AdobeAir.munki recipe in the repo maintained at github.com/autopkg/recipes. |
-| `Input` | Dict | A set of variables that the admin can override without needing to directly modify any parameters or logic of the recipe itself. |
-| `MinimumVersion` | String | (Optional) Minimum version of AutoPkg required to run this recipe. For .recipe.yaml files, this should be 2.3. |
+| `Input` | Dict | A set of variables that the admin can override without needing to directly modify any parameters or logic of the recipe itself. Required, but may be empty. |
+| `MinimumVersion` | String | (Optional) Minimum version of AutoPkg required to run this recipe. For .recipe.yaml files, this should be 2.3. When parent and child recipes both set it, the highest value applies. |
 | `ParentRecipe` | String | (Optional) If this recipe inherits Input and Process from another recipe, this exists and is the Identifier of the parent recipe. |
-| `Process` | Array of dicts | A sequence of processors used to perform the recipe, along with their parameters. |
+| `Process` | Array of dicts | A sequence of processors used to perform the recipe, along with their parameters. Required unless `ParentRecipe` is set. |
 
 ### Variables
 
@@ -28,10 +28,16 @@ Each processor has read/write access to the entire environment, and may require 
 
 ### String substitution
 
-Any text enclosed in percent-signs (i.e., `%RELEASE%`) will be substituted with the data present for that key name in the `Input` section. This is how processor-specific variables can be controlled, for example:
+Any text enclosed in percent-signs (i.e., `%RELEASE%`) will be substituted with the current value of that variable in the environment, whether it came from the `Input` section, preferences, or an earlier processor. Processor arguments are substituted just before each processor runs; `Input` values are substituted once, when the recipe starts (see [[Variables]] for what is available at that point). This is how processor-specific variables can be controlled, for example:
 
 - a specific version number to fetch for an application's own "update feed info" provider
 - certain values substituted directly into URLs (for example, an application with multiple sparkle feeds for beta and normal releases: `https://some.app/sparkle/%RELEASE%/feed.xml`)
+
+A few rules to keep in mind:
+
+- Variable names may contain only letters, digits, and underscores, and can't start with a digit.
+- Substitution works inside dicts and arrays, such as the strings in a `pkginfo` dict.
+- If any variable in a string is undefined, AutoPkg logs `Use of undefined key in variable substitution` and leaves the whole string unchanged.
 
 ## Example 1: Firefox.download
 
@@ -120,7 +126,7 @@ Under `Input`, there are certain conventional variables present in all recipes, 
 
 ### Process (Firefox.download)
 
-Let's examine the `Process` section. Each item in the array should contain two keys: `Processor`, the name of a processor, and `Arguments`, values for any arguments supported by the processor.
+Let's examine the `Process` section. Each item in the array contains `Processor`, the name of a processor, and usually `Arguments`, values for any arguments supported by the processor. A processor shared from another recipe's folder can be referenced as `RECIPE_IDENTIFIER/ProcessorName`; see [Processor Locations](https://github.com/autopkg/autopkg/wiki/Processor-Locations).
 
 The list of processors available can be found in `/Library/AutoPkg/autopkglib`, each a separate file ending in `.py`, or via:
 
@@ -148,18 +154,18 @@ Provides URL to the latest Firefox release.
 
 ##### Input variables
 
-- **release**:
-    - **required**: False
-    - **description**: Which release to download. Examples: 'latest', 'esr-latest', 'beta-latest'. Defaults to 'latest'
-- **locale**:
-    - **required**: False
-    - **description**: Which localization to download, default is 'en_US'.
 - **product\_name**:
     - **required**: True
-    - **description**: Product to fetch URL for. One of 'firefox', 'thunderbird'.
-- **base_url**:
+    - **description**: Product to fetch URL for. One of: 'firefox', 'firefox-esr', 'firefox-beta', 'firefox-nightly', 'thunderbird', 'thunderbird-beta'.
+- **release**:
     - **required**: False
-    - **description**: Default is  '<https://download.mozilla.org/?product=%s-%s&os=osx&lang=%s>.
+    - **description**: Which release to download. Examples: 'latest', 79.0. Defaults to 'latest'.
+- **locale**:
+    - **required**: False
+    - **description**: Which localization to download, default is 'en-US'.
+- **platform**, **base_url**, **versions_base_url**:
+    - **required**: False
+    - **description**: Advanced options; see `autopkg processor-info MozillaURLProvider --recipe Firefox.download`.
 
 ##### Output variables
 
@@ -178,7 +184,7 @@ This is a dummy processor that is used only by `autopkg` for the purposes of sto
 
 ### CodeSignatureVerifier
 
-As a part of ensuring that the product we have downloaded is what we expect and has not been altered, a `CodeSignatureVerifier` processor is added to almost every modern download recipe. The [Using CodeSignatureVerification page in this wiki](https://github.com/autopkg/autopkg/wiki/Using-CodeSignatureVerification) goes into detail on how to properly implement this in your own download recipes.
+As a part of ensuring that the product we have downloaded is what we expect and has not been altered, a `CodeSignatureVerifier` processor is added to almost every modern download recipe. The [Using CodeSignatureVerifier page in this wiki](https://github.com/autopkg/autopkg/wiki/Using-CodeSignatureVerifier) goes into detail on how to properly implement this in your own download recipes.
 
 ## Example 2: Firefox.munki
 
@@ -271,70 +277,23 @@ autopkg processor-info MunkiImporter
 Description: Imports a pkg or dmg to the Munki repo.
 Input variables:
    MUNKI_REPO:
-     description: Path to a mounted Munki repo.
      required: True
-   MUNKI_REPO_PLUGIN:
-     description: Munki repo plugin. Defaults to FileRepo. Munki must be installed and available  at MUNKILIB_DIR if a plugin other than FileRepo is specified.
-     required: False
-     default: FileRepo
-   MUNKILIB_DIR:
-     description: Directory path that contains munkilib. Defaults to /usr/local/munki
-     required: False
-     default: /usr/local/munki
-   force_munki_repo_lib:
-     description: When True, munki code libraries will be utilized when the FileRepo plugin is used. Munki must be installed and available at MUNKILIB_DIR
-     required: False
-     default: False
+     description: Path to a mounted Munki repo.
    pkg_path:
      required: True
      description: Path to a pkg or dmg to import.
-   munkiimport_pkgname:
-     required: False
-     description: Corresponds to --pkgname option to munkiimport.
-   munkiimport_appname:
-     required: False
-     description: Corresponds to --appname option to munkiimport.
    repo_subdirectory:
      required: False
      description: The subdirectory under pkgs to which the item will be copied, and under pkgsinfo where the pkginfo will be created.
    pkginfo:
      required: False
      description: Dictionary of pkginfo keys to copy to generated pkginfo.
-   extract_icon:
-     required: False
-     description: If not empty, attempt to extract and import an icon from the installer item. Munki must be installed and available at MUNKILIB_DIR.
-   force_munkiimport:
-     required: False
-     description: If not False or Null, causes the pkg/dmg to be imported even if there is a matching pkg already in the repo.
-   additional_makepkginfo_options:
-     required: False
-     description: Array of additional command-line options that will be inserted when calling 'makepkginfo'.
-   version_comparison_key:
-     required: False
-     description: String to set 'version_comparison_key' for any generated installs items.
-   uninstaller_pkg_path:
-     required: False
-     description: Path to an uninstaller pkg, supported for Adobe installer_type items.
-   MUNKI_PKGINFO_FILE_EXTENSION:
-     description: Extension for output pkginfo files. Default is 'plist'.
-     required: False
-   metadata_additions:
-     description: A dictionary that will be merged with the pkginfo _metadata.  Unique keys will be added, but overlapping keys will replace existing values.
-     required: False
-Output variables:
-   pkginfo_repo_path:
-     description: The repo path where the pkginfo was written. Empty if item not imported.
-   pkg_repo_path:
-     description: The repo path where the pkg was written. Empty if item not imported.
-   munki_info:
-     description: The pkginfo property list. Empty if item not imported.
-   munki_repo_changed:
-     description: True if item was imported.
-   munki_importer_summary_result:
-     description: Description of interesting results.
+   ...
 ```
 
-The `pkg_path` and `repo_subdirectory` input variables are in the step's Arguments array, both defined via variable [string substitution](#string-substitution). There's one more input variable that is used; it was defined in the **Input** dictionary: `pkginfo`. **MunkiImporter** then will import our download of Firefox.dmg to apps/firefox in the Munki repo. The following changes/additions will be made to the generated pkginfo:
+(Output trimmed; see [MunkiImporter](https://github.com/autopkg/autopkg/wiki/Processor-MunkiImporter) for the full list of arguments.)
+
+The `pkg_path` and `repo_subdirectory` input variables are in the step's Arguments dictionary, both defined via variable [string substitution](#string-substitution). `MUNKI_REPO` isn't in the recipe at all; it normally comes from AutoPkg's preferences. There's one more input variable that is used; it was defined in the **Input** dictionary: `pkginfo`. **MunkiImporter** then will import our download of Firefox.dmg to apps/firefox in the Munki repo. The following changes/additions will be made to the generated pkginfo:
 
 ```xml
 <dict>

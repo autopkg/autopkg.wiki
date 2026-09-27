@@ -21,7 +21,7 @@ In discussion, people commonly refer to these as the "core processors."
 
 ## Recipe Processors
 
-Anyone may write their own processor code and place it in a `ProcessorName.py` file, where `ProcessorName` is the name of the processor, in a directory alongside one or more recipes. Recipes can refer to this processor in a Process step's `Processor` key just as they do with core processors. Any processors loaded here will take precedence over core processors.
+Anyone may write their own processor code and place it in a `ProcessorName.py` file, where `ProcessorName` is the name of the processor class, in a directory alongside one or more recipes. Recipes can refer to this processor in a Process step's `Processor` key just as they do with core processors. AutoPkg looks for `ProcessorName.py` in the directory of the recipe being run and in the directories of its parent recipes, so a child recipe in another repo can use its parent's processor by name. Any processors loaded here will take precedence over core processors.
 
 Both core and recipe processors are defined in a recipe's Process item simply by name:
 
@@ -51,7 +51,7 @@ As of AutoPkg 0.4.0, it is possible to refer to a recipe processor from any othe
 </array>
 ```
 
-As long as a recipe with the identifier `com.github.user.SpecialMunkiImporter` exists in the search path for an `autopkg run`, the `SpecialMunkiImporter` processor will be found and loaded.
+As long as a recipe with the identifier `com.github.user.SpecialMunkiImporter` exists in the search path for an `autopkg run`, the `SpecialMunkiImporter` processor will be found and loaded from that recipe's directory.
 
 This functionality makes it possible for an author to write a general-purpose processor that can be used by other recipe authors, without them needing to maintain their own copy of the processor along with all their recipes.
 

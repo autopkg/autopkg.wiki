@@ -5,7 +5,7 @@
 * Trust information is stored in the override upon creation, establishing that you trust that version of the recipe.
 * When a recipe (or custom processor used by the recipe) changes, you need to re-establish trust by auditing the changes.
 * Once you have confirmed that you trust the updated recipe, run `autopkg update-trust-info override_name` to update the trust info in the override.
-* Best practice is to enable strict trust verification (e.g., `defaults write com.github.autopkg FAIL_RECIPES_WITHOUT_TRUST_INFO -bool YES`) so that changed recipes fail, allowing you a chance to audit the changes first. Otherwise, the recipe will run with a warning.
+* Best practice is to enable strict trust verification (e.g., `defaults write com.github.autopkg FAIL_RECIPES_WITHOUT_TRUST_INFO -bool YES`) so that recipes without trust info also fail, rather than running with a warning.
 
 ### Introduction
 
@@ -47,7 +47,7 @@ Processing MakeCatalogs.munki...
 WARNING: MakeCatalogs.munki is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
 ```
 
-You can make AutoPkg refuse to run shared recipes that do not have any trust info by setting FAIL_RECIPES_WITHOUT_TRUST_INFO. You can do that in AutoPkg's preferences:
+You can make AutoPkg refuse to run recipes that do not have any trust info by setting FAIL_RECIPES_WITHOUT_TRUST_INFO. You can do that in AutoPkg's preferences:
 
 ```bash
 defaults write com.github.autopkg FAIL_RECIPES_WITHOUT_TRUST_INFO -bool YES
@@ -61,7 +61,7 @@ autopkg run OracleJava10.munki -k FAIL_RECIPES_WITHOUT_TRUST_INFO=yes
 
 Enabling this setting will also cause any recipe that has changed since trust was established to fail. This is considered best practice.
 
-Note: If you have enabled FAIL_RECIPES_WITHOUT_TRUST_INFO using AutoPkg's preferences, you cannot override that setting when running a recipe from the command line using `-k FAIL_RECIPES_WITHOUT_TRUST_INFO=no`. If you wish to turn off strict trust verification for a short while (e.g., while testing new or changed recipes), you may either disable the appropriate AutoPkg preference for the duration required:
+Note: Values passed with `-k` are strings, and any non-empty value (including `no`) turns this setting on, so you cannot turn it off with `-k FAIL_RECIPES_WITHOUT_TRUST_INFO=no`. If you wish to turn off strict trust verification for a short while (e.g., while testing new or changed recipes), you may either disable the appropriate AutoPkg preference for the duration required:
 
 ```bash
 defaults write com.github.autopkg FAIL_RECIPES_WITHOUT_TRUST_INFO -bool NO

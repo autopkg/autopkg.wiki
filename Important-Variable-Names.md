@@ -13,7 +13,18 @@ The processors used to perform some of these tasks use several common variable n
 | Name | Description |
 | --- | --- |
 | `url` | The URLDownloader processor will use this for the URL to download. Any custom processor that provides a download URL should use this. |
-| `download_changed` | URLDownloader sets this boolean to True if it determines that we do not have a previously-cached file of this download. `automunkiimport` uses this to report any new downloads for a run. |
-| `pathname` | URLDownloader uses this for the location of the downloaded file. You can refer to this for any post-processing steps in the recipe. You can set this as an input variable, otherwise it will be set automatically based on the tail of the URL. |
-| `pkginfo` | This is a "base" pkginfo dict that is used by MunkiImport and MunkiPkginfoMerger. MunkiImport will use it to copy any keys after running makepkginfo, and MunkiPkginfoMerger will use it as a base to merge to merge two pkginfo dicts. |
-| `additional_pkginfo` | This is what will be merged on top of the contents of `pkginfo` by MunkiPkginfoMerger. MunkiInstallsItemsCreator will set this, for example, as will some other application-specific processors to provide additional pkginfo keys such as `requires`, `minimum_os_version`, etc. Note that MunkiPkginfoMerger is the only recipe that performs something useful with this as input. |
+| `download_changed` | URLDownloader sets this boolean to True if it determines that we do not have a previously-cached file of this download. The Installer and InstallFromDMG processors use it to skip installing when nothing new was downloaded. |
+| `pathname` | URLDownloader sets this to the location of the downloaded file. You can refer to this for any post-processing steps in the recipe. The file name comes from the tail of the URL unless you set URLDownloader's `filename` argument, and the file is saved in `%RECIPE_CACHE_DIR%/downloads` unless you set `download_dir`. |
+| `pkginfo` | This is a "base" pkginfo dict that is used by MunkiImporter and MunkiPkginfoMerger. MunkiImporter will use it to copy any keys after running makepkginfo, and MunkiPkginfoMerger will use it as a base to merge two pkginfo dicts. |
+| `additional_pkginfo` | This is what will be merged on top of the contents of `pkginfo` by MunkiPkginfoMerger. MunkiInstallsItemsCreator and SparkleUpdateInfoProvider will set this, for example, as will some other application-specific processors to provide additional pkginfo keys such as `installs`, `minimum_os_version`, etc. Note that MunkiPkginfoMerger is the only core processor that performs something useful with this as input. |
+
+#### Variables Set by AutoPkg
+
+AutoPkg sets these for every recipe run, so you can use them in processor arguments:
+
+| Name | Description |
+| --- | --- |
+| `RECIPE_CACHE_DIR` | The recipe's own cache folder, named after its `Identifier` inside `CACHE_DIR`. Not available in the `Input` section (see [[Variables]]). |
+| `RECIPE_DIR`, `RECIPE_PATH` | The folder containing the recipe being run, and the path to the recipe file itself. |
+| `PARENT_RECIPES` | Paths of the recipe's parent recipes. |
+| `AUTOPKG_VERSION` | The running AutoPkg version. |

@@ -10,7 +10,7 @@ Run AutoPkg on the most recent version of macOS when you can. Basic features sti
 
 ### Install AutoPkg
 
-Install the [latest pkg release](https://github.com/autopkg/autopkg/releases/latest). This also installs and loads a LaunchDaemon that AutoPkg's packaging component uses. The LaunchDaemon lets AutoPkg build packages without requiring root privileges. Note that the pkg installer is unsigned, so if you double-click the pkg in the Finder, you see a message that it can't be opened. Here is the message as it appears in macOS Sonoma and macOS Sequoia respectively:
+Install the [latest pkg release](https://github.com/autopkg/autopkg/releases/latest). This also installs and loads two LaunchDaemons, `autopkgserver` and `autopkginstalld`, which let AutoPkg build and install packages without requiring root privileges. Note that the pkg installer is unsigned, so if you double-click the pkg in the Finder, you see a message that it can't be opened. Here is the message as it appears in macOS Sonoma and macOS Sequoia respectively:
 
 <img width="260" alt="AutoPkg Gatekeeper message in Sonoma" src="https://github.com/autopkg/autopkg/assets/4193278/ba05da45-8563-45c8-9540-a32a19f16575"> <img width="260" alt="AutoPkg Gatekeeper message in Sequoia" src="https://github.com/user-attachments/assets/b6ee2984-7ff1-4fe8-91bd-8c4d8f156247">
 
@@ -49,16 +49,14 @@ autopkg repo-add recipes
 You'll see something like:
 
 ```console
-Attempting git clone...
-Cloning into '/Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes'...
+Attempting git clone for https://github.com/autopkg/recipes...
 
 Adding /Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes to RECIPE_SEARCH_DIRS...
-Recipe search path is: (
-    ".",
-    "~/Library/AutoPkg/Recipes",
-    "/Library/AutoPkg/Recipes",
-    "/Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes"
-)
+Updated search path:
+  '.'
+  '~/Library/AutoPkg/Recipes'
+  '/Library/AutoPkg/Recipes'
+  '/Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes'
 ```
 
 Now look at what recipes are available:
@@ -90,15 +88,15 @@ autopkg info GoogleChrome.pkg
 
 ```console
 Description:         Downloads latest Google Chrome disk image and builds a package.
+Identifier:          com.github.autopkg.pkg.googlechrome
 Munki import recipe: False
 Has check phase:     True
 Builds package:      True
 Recipe file path:    /Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe
+Parent recipe(s):    /Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.download.recipe
 Input values:
-
-    "DOWNLOAD_URL" = "https://dl.google.com/chrome/mac/stable/GGRO/googlechrome.dmg";
-    IDENTIFIER = "com.github.autopkg.pkg.googlechrome";
-    NAME = GoogleChrome;
+    'DOWNLOAD_URL': 'https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg',
+    'NAME': 'GoogleChrome'
 ```
 
 ## Running a recipe
@@ -157,6 +155,7 @@ Each line of status above is prefixed with a "processor", which is a list of tas
 
 1. `URLDownloader` downloads a file at a given URL, and also records available header information given by the web server.
 1. `EndOfCheckPhase` is used only to mark the place in the recipe that constitutes a "check" without doing any further processing. This is used when the `--check` option is given to `autopkg`.
+1. `CodeSignatureVerifier` confirms the app is validly signed by the expected developer. See [[Using CodeSignatureVerifier]].
 1. `AppDmgVersioner` peeks inside the disk image and extracts the BundleID and version from the application.
 1. `PkgRootCreator` creates a root directory in which to stage our new package's contents.
 1. `Copier` copies files from the disk image to the pkg root directory.
@@ -172,7 +171,7 @@ You may also notice warnings about missing trust info. Here's one from the examp
 WARNING: /Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes/GoogleChrome/GoogleChrome.pkg.recipe is missing trust info and FAIL_RECIPES_WITHOUT_TRUST_INFO is not set. Proceeding...
 ```
 
-Those warnings are only warnings and won't stop the AutoPkg recipe from running. That said, it is more secure to make a recipe override and update trust info for recipes. More details at [AutoPkg and recipe parent trust info](https://github.com/autopkg/autopkg/wiki/AutoPkg-and-recipe-parent-trust-info)  
+Those warnings are only warnings and won't stop the AutoPkg recipe from running. That said, it is more secure to make a recipe override and update trust info for recipes. More details at [AutoPkg and recipe parent trust info](https://github.com/autopkg/autopkg/wiki/AutoPkg-and-recipe-parent-trust-info)
 If you want to silence those warnings now, you can record trust info for the GoogleChrome.pkg recipe by running `autopkg make-override GoogleChrome.pkg` -- but please read more about overrides and parent trust info later.
 
 ### Running a Recipe By Name
@@ -270,7 +269,8 @@ Both the `URLDownloader` and `MunkiImporter` processors contain internal logic t
 1. Delete the cached item found in the `~/Library/AutoPkg/Cache` directory, and re-run `autopkg run -v GoogleChrome.munki`. It should re-cache the file, and as long as the version in the Munki repo matches, it should not re-import.
 1. Repeat 2., but give the `--check` option to `autopkg`. This causes it to re-cache the file and report the download, but not proceed past the `EndOfCheckPhase` processor.
 
-**Note:** The `MunkiImporter` processor also supports an input variable called `force_munkiimport` that forces an import if it's set (to anything). This might be useful in testing modifications to recipes. This can be set temporarily using the `-k/--key` option, as in the example below. For info on this override method [see the Recipe Overrides documentation](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides#command-line-the--k--key-option).
+> [!NOTE]
+> The `MunkiImporter` processor also supports an input variable called `force_munkiimport` that forces an import if it's set (to anything). This might be useful in testing modifications to recipes. This can be set temporarily using the `-k/--key` option, as in the example below. For info on this override method [see the Recipe Overrides documentation](https://github.com/autopkg/autopkg/wiki/Recipe-Overrides#command-line-the--k--key-option).
 
 `autopkg run -k force_munkiimport=yes Recipe`
 

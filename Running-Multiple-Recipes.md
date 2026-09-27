@@ -8,7 +8,7 @@
 
 ### Recipe lists
 
-It can also take a `--recipe-list` option (or simply `-l`) pointing to a plain text file, with one recipe name per line. Lines in the text file beginning with a `#` will be treated as comments and ignored.
+It can also take a `--recipe-list` option (or simply `-l`) pointing to a plain text file, with one recipe name per line. Blank lines and lines beginning with a `#` are ignored.
 
 `autopkg run --recipe-list /path/to/recipe_list.txt`
 
@@ -41,7 +41,7 @@ You can also use the `list-recipes` verb to output a list of all recipes that we
 AutoPkg can also accept a recipe list in a property list format when using the same `-l/--recipe-list` option, in which additional options limited to only this `autopkg run` may be stored for convenient re-use:
 
 - [[pre/post-processors|PreAndPostProcessorSupport]]
-- additional input variables that would normally be run using either the CLI `-k/--key` option (see [[Recipe-Overrides]]) or using a "global" preference value saved in the `com.github.autopkg` preference domain.
+- additional input variables that would normally be run using either the CLI `-k/--key` option (see [[Recipe-Overrides]]) or using a "global" preference value saved in the `com.github.autopkg` preference domain. Values passed with `-k`, and processors passed with `--pre`/`--post`, take precedence over those in the recipe list.
 
 Here's an example of such a recipe list in property list format:
 

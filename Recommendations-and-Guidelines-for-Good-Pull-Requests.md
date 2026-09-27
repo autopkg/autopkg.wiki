@@ -7,13 +7,14 @@ Add enough context that anyone could look at that Pull Request in isolation and 
 - Include screenshots or output from the tool (AutoPkg) showing how it actually solves the problem/addresses the issue identified in the summary.
 - Test every edge case you can think of (try listing them all out before testing)
 - Ensure all tests, new and old, are passing
-- Run tests locally first
+- Run tests locally first (see [[Running Unit Tests]])
+- For AutoPkg itself, open pull requests against the `dev` branch. CI runs the unit tests on pull requests that target `dev` branches.
 
 ### 3. Size
 Keep your PRs small (< 150 lines is a good benchmark). Maximum recommended size is < 300 lines. The smaller the PR, the easier it is to review which means the faster it can be merged.
 
 PRs don’t have to be entire features. They can be small, incremental changes.
-Try using `git pick`/`edit` and `git rebase` to break down large commits into smaller ones.
+Try using interactive rebase (`git rebase -i`, with its `edit` and `pick` actions) to break down large commits into smaller ones.
 Alternatively, try making local commits throughout the development process to make this step easier. It's generally better to submit more PRs with fewer commits at once than to try to stuff many changes all at once.
 
 If the title of your PR (or summary) uses the word “and”, you can likely split it into multiple PRs.
