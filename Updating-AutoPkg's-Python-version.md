@@ -1,111 +1,62 @@
-# Automatic build (if the `requirements.txt` file works correctly)
+The AutoPkg installer includes its own Python framework, built by the [AutoPkgGitMaster.pkg recipe](https://github.com/autopkg/recipes/blob/master/AutoPkg/AutoPkgGitMaster.pkg.recipe) using [relocatable-python](https://github.com/gregneagle/relocatable-python). The bundled version is the `PYTHON_VERSION` that `Scripts/make_new_release.py` passes to that recipe. In the commands below, replace `X.Y` and `X.Y.Z` with the target Python version.
+
+# Where the Python version is set
+
+Change these together when moving to a new Python version:
+
+- The `PYTHON_VERSION` input of `AutoPkg/AutoPkgGitMaster.pkg.recipe` in the [recipes](https://github.com/autopkg/recipes) repo.
+- The `PYTHON_VERSION=` value that `Scripts/make_new_release.py` passes to that recipe, which overrides the recipe's own value.
+- The `--python-version` passed to `uv pip compile` in `Scripts/make_new_release.py` and `.github/workflows/update_requirements.yml`.
+- The default version in `Scripts/python_universal_tester.sh`.
+- The `python-version` matrix in `.github/workflows/tests.yaml`.
+- The relocatable-python example in `CONTRIBUTING.md`.
+
+# Updating requirements
+
+`requirements.in` is the hand-maintained list of AutoPkg's direct dependencies, with comments explaining why each PyObjC framework is included. `requirements.txt` is a lockfile compiled from it; don't edit it by hand. After changing `requirements.in`, regenerate the lockfile from the repo root with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv pip compile requirements.in --universal --python-version X.Y --output-file requirements.txt
+echo "--no-binary :all:" >> requirements.txt
+```
+
+The `--no-binary :all:` line makes pip build every package from source, so the bundled framework is universal (arm64 and x86_64).
+
+Commit both files in the same pull request. The "Update requirements.txt" workflow fails a pull request whose `requirements.txt` doesn't match its `requirements.in`, and regenerates and commits the lockfile on pushes to `master`. `make_new_release.py` also recompiles the lockfile and prints a note if the result differs from the committed file.
+
+# Building and testing a new framework
 
 1. Clone <https://github.com/gregneagle/relocatable-python>
-2. You will need some version of Python 3 already installed to use this. Either use the one from CLI Tools, or use Munki's Python. This example will use Munki's python.
-3. Call `make_relocatable_python.py` using Python 3, passing in AutoPkg's `requirements.txt` file:
+2. You will need some version of Python 3 already installed to use this. Either use the one from CLI Tools, or use Munki's Python. This example will use Munki's Python.
+3. Call `make_relocatable_python_framework.py`, passing in AutoPkg's `requirements.txt` file:
 
     ```bash
-    /usr/local/munki/munki-python make_relocatable_python_framework.py --pip-requirements=autopkg/requirements.txt --upgrade-pip --os-version=11 --python-version=3.10.4
+    /usr/local/munki/munki-python make_relocatable_python_framework.py --pip-requirements=autopkg/requirements.txt --upgrade-pip --os-version=11 --python-version=X.Y.Z
     ```
 
-# Manual build
-
-1. Clone <https://github.com/gregneagle/relocatable-python>
-2. You will need some version of Python 3 already installed to use this. Either use the one from CLI Tools, or use Munki's Python. This example will use Munki's python.
-3. Call `make_relocatable_python.py` using Python 3 with no requirements file file:
+4. Confirm that every library and executable in the framework is universal:
 
     ```bash
-    /usr/local/munki/munki-python make_relocatable_python_framework.py --upgrade-pip --os-version=11 --python-version=3.10.4 --cache
+    autopkg/Scripts/python_universal_tester.sh X.Y Python.framework
     ```
 
-4. Open up the local Python framework:
+5. Replace AutoPkg's framework with the new one:
 
     ```bash
-    cd Python.framework/Versions/current/bin
+    sudo rm -rf /Library/AutoPkg/Python3/Python.framework
+    sudo cp -R Python.framework /Library/AutoPkg/Python3/
     ```
 
-5. Install the listed requirements in the `requirements.txt` file with pip:
+6. Run the [[unit tests|Running Unit Tests]].
 
-    ```bash
-    ./pip3 install pyobjc xattrs X Y Z...
-    ```
-
-6. Freeze the pip requirements into a new file:
-
-    ```bash
-    ./pip3 freeze > new_requirements.txt
-    ```
-
-7. Manually edit the new requirements file to reflect system requirements:
-
-    ```text
-    #
-    # *nix Requirements
-    #
-    xattr==0.9.6; sys_platform == 'darwin' or sys_platform == 'linux'
-    #
-    # MacOS Requirements
-    #
-    pyobjc==8.2; sys_platform == 'darwin'
-    ...
-    #
-    # Windows Requirements
-    #
-    generateDS==2.35.24; sys_platform == 'win32'
-    ```
-
-8. To make it Universal, we have to add this to the new `requirements.txt`:
-
-    ```text
-    --no-binary :all:
-    ```
-
-9. Copy the framework into AutoPkg:
-
-    ```bash
-    sudo cp Python.framework /Library/AutoPkg/Python3/
-    ```
-
-10. Run the tests using the script in the Scripts folder:
-
-    ```bash
-    ./run_tests.py 
-    ```
-
-    ```console
-    ................sss.........................WARNING: Did not load any default preferences.
-    ..WARNING: Did not load any default preferences.
-    WARNING: Did not load any default preferences.
-    WARNING: Did not load any default preferences.
-    .WARNING: Did not load any default preferences.
-    ....WARNING: Did not load any default preferences.
-    WARNING: Did not load any default preferences.
-    .WARNING: Did not load any default preferences.
-    ..WARNING: Did not load any default preferences.
-    WARNING: Preference change TEST_KEY=''fake_value'' was not saved.
-    .Nothing found.
-    .
-    To add a new recipe repo, use 'autopkg repo-add <repo name>'
-    .No search query specified!
-    .
-    To add a new recipe repo, use 'autopkg repo-add <repo name>'
-
-    Warning: Search yielded more than 100 results. Please try a more specific search term.
-    .ss......................
-    ----------------------------------------------------------------------
-    Ran 83 tests in 2.375s
-
-    OK (skipped=5)
-    ```
-
-11. Test some other AutoPkg functions
+7. Test some other AutoPkg functions:
 
     ```bash
     autopkg run Firefox.download
     ```
 
-12. Test a build using `AutoPkgGitMaster.pkg`:
+8. Test a package build using `AutoPkgGitMaster.pkg`. The recipe downloads AutoPkg from GitHub, so your changes must be pushed to a branch of the autopkg/autopkg repo:
 
     ```bash
-    autopkg run AutoPkgGitMaster.pkg -vvvv -k PYTHON_VERSION=3.10.4 -k REQUIREMENTS_FILENAME=new_requirements.txt
+    autopkg run AutoPkgGitMaster.pkg -vvvv -k BRANCH=your-branch -k PYTHON_VERSION=X.Y.Z
     ```

@@ -6,9 +6,9 @@ As such, custom processors in recipe repos also need to be compatible with Pytho
 
 # Considerations
 
-AutoPkg 1.x is Python 2, AutoPkg 2.x is Python 3.
+AutoPkg 1.x is Python 2; AutoPkg 2.x and later (including 3.x) is Python 3.
 
-A custom processor which is written in Python 2 will only run in AutoPkg 1.x, and a custom processor which is written in Python 3 will only run in AutoPkg 2.x.
+A custom processor which is written in Python 2 will only run in AutoPkg 1.x, and a custom processor which is written in Python 3 will only run in AutoPkg 2.x and later.
 
 The best approach is to update your processors to work in Python 3.
 
@@ -206,6 +206,9 @@ from autopkglib import APLooseVersion as LooseVersion
 ```
 
 `APLooseVersion` is a supported, public part of `autopkglib` with stable comparison semantics, so processor authors can rely on it across releases. (It is also a drop-in replacement for `distutils.version.LooseVersion`, which was removed from Python's standard library in 3.12.)
+
+> [!WARNING]
+> AutoPkg 3.1.0 plans to include Python 3.12, which removes `distutils` from the standard library. A processor that still imports from `distutils` will then fail to load entirely with an `ImportError`, not a warning. If your processor imports anything from `distutils`, switch to `APLooseVersion` before AutoPkg 3.1.0.
 
 ### Error: 'dict' object has no attribute 'iteritems'
 

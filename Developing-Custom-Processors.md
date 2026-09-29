@@ -6,9 +6,11 @@ Custom processors are Python files with some specific boilerplate templates. You
 
 All processors are structured the same basic way:
 
-* A custom processor class that inherits from `Processor` or `URLGetter`
-* The class defines `input_variables` and `output_variables`, which determine what input is expected/required and what output is provided
-* The class must have a `main()` function
+* A custom processor class that inherits from `Processor` or `URLGetter`, with the same name as the `.py` file it lives in
+* The class defines `description` (commonly `description = __doc__`), plus `input_variables` and `output_variables`, which determine what input is expected/required and what output is provided
+* Every entry in `input_variables` must include a `required` key (`True` or `False`), and may include a `default`
+* Only variables declared in `output_variables` are recorded in the run's results and receipts
+* The class must have a `main()` method, which reads its inputs from and writes its outputs to `self.env`
 * If you want to be able to execute a processor standalone (and not just within the context of running a recipe), you need to run `execute_shell()` at the bottom of the file
 
 Look at the [Sample Custom Processor](https://github.com/autopkg/recipes/blob/master/SampleSharedProcessor/SampleSharedProcessor.py), which is a good example of the boilerplate:
@@ -55,8 +57,8 @@ If your custom processor needs to [download anything from the internet](https://
 All processors must be within AutoPkg's search paths to be found.
 Generally speaking, any custom processor needs to be in one of two places:
 
-* Within the same folder as the recipes that use it (**most common**)
-* In a shared folder with a stub recipe so it can be located by identifier (see [Shared Processors](https://github.com/autopkg/autopkg/wiki/Processor-Locations#shared-recipe-processors))
+* Within the same folder as the recipes that use it, or one of their parent recipes (**most common**)
+* In a shared folder with a stub recipe so it can be located by identifier (see [Shared Processors](https://github.com/autopkg/autopkg/wiki/Processor-Locations#shared-recipe-processors)). As of AutoPkg 3.0, a `RECIPE_ID/Processor` reference only loads from the named recipe's folder and fails with "Unknown processor" if it isn't found.
 
 ## How Do I Use It In a Recipe?
 
@@ -85,61 +87,96 @@ The `Processor` key simply calls `MozillaURLProvider`, which is also the [name o
 
 See [Processor Locations](https://github.com/autopkg/autopkg/wiki/Processor-Locations) for more details.
 
+## Compatibility Notes
+
+### distutils removal (Python 3.12 / AutoPkg 3.1.0)
+
+AutoPkg 3.1.0 plans to include Python 3.12, in which `distutils` has been removed from the standard library. A processor that imports anything from `distutils` (most commonly `distutils.version.LooseVersion`) will then fail to load with an `ImportError`.
+
+For most version comparisons, use `APLooseVersion`. See [Migrating Custom Processors to Python 3](https://github.com/autopkg/autopkg/wiki/Migrating-Custom-Processors-to-Python-3#comparing-versions-use-aplooseversion) for the drop-in replacement.
+
 ## Running a Custom Processor Standalone
 
-The Processor class comes with the convenience function `execute_shell()`. This function allows you to run a processor as a standalone script via the command line, which is helpful when developing, testing, or debugging a custom processor.
+The Processor class comes with the convenience function `execute_shell()`. This function allows you to run a processor as a standalone script via the command line, which is helpful when developing, testing, or debugging a custom processor. (This is an advanced technique.)
 
-### Sample Usage - Plist input
+The examples below use the core FindAndReplace processor from a clone of the AutoPkg source. To run your own processor against an installed copy of AutoPkg instead, point `PYTHONPATH` at `/Library/AutoPkg`:
 
 ```bash
-# Set processor required variables in the plist
-defaults write /tmp/processor.plist ARTICLE_NUMBER '1888'
-# Enable SSJ3 verbose
-defaults write /tmp/processor.plist verbose -int 3
-# Ensure the plist is in XML format (as of writing this, the code only expects XML format, not binary [or json])
-plutil -convert xml1 /tmp/processor.plist
+PYTHONPATH=/Library/AutoPkg /usr/local/autopkg/python /path/to/MyProcessor.py --help
+```
 
-# Ensure your PYTHONPATH includes the AutoPkg libraries
-export PYTHONPATH=/Library/AutoPkg
+When run standalone, `self.env` contains only the variables you pass in. Variables that a recipe run would normally provide, such as `RECIPE_CACHE_DIR`, aren't set, so pass any your processor needs. Add `verbose=1` (or higher, for more detail) to see messages from `self.output()`.
 
-# Run your custom processor
-/Library/AutoPkg/Python3/Python.framework/Versions/Current/bin/python3 ${HOME}/src/autopkg/n8felton-recipes/SharedProcessors/AppleSupportDownloadInfoProvider.py < /tmp/processor.plist
+### Getting help from a processor
+
+The simplest way is to use the `processor-info` verb. Core processors can be given by name: `autopkg processor-info FindAndReplace`. For a custom processor, also name a recipe that uses it, so AutoPkg knows where to find it: `autopkg processor-info MozillaURLProvider --recipe Firefox.download`
+
+As of AutoPkg 3.0, running a processor standalone with `-h` or `--help` (or with no arguments in an interactive terminal) prints its description and input and output variables.
+
+```bash
+# From within the AutoPkg repo root
+PYTHONPATH=./Code /usr/local/autopkg/python Code/autopkglib/FindAndReplace.py --help
 ```
 
 ### Sample Usage - Command line arguments/variables
 
 ```bash
-# Ensure your PYTHONPATH includes the AutoPkg libraries
-export PYTHONPATH=/Library/AutoPkg
-
-# Run your custom processor
-/Library/AutoPkg/Python3/Python.framework/Versions/Current/bin/python3 ${HOME}/src/autopkg/n8felton-recipes/SharedProcessors/AppleSupportDownloadInfoProvider.py ARTICLE_NUMBER=1888 verbose=3
-
-# Press CTRL-D to send EOF to Python waiting for stdin input. (Improvement for later).
+# From within the AutoPkg repo root
+PYTHONPATH=./Code /usr/local/autopkg/python Code/autopkglib/FindAndReplace.py \
+    input_string="Hello World" find="World" replace="AutoPkg"
 ```
 
-### Sample Output
+### Sample Usage - Plist (Text)
 
-```xml
-AppleSupportDownloadInfoProvider: Article URL: https://support.apple.com/kb/DL1888
-AppleSupportDownloadInfoProvider: Download URL: https://support.apple.com/downloads/DL1888/en_US/&
-AppleSupportDownloadInfoProvider: Full URL: https://updates.cdn-apple.com/2019/cert/041-88763-20191011-6e70f498-9d39-420c-b11b-b252b17233e2/HewlettPackardPrinterDrivers.dmg
-AppleSupportDownloadInfoProvider: Article title: HP Printer Drivers v5.1 for OS X
-AppleSupportDownloadInfoProvider: Version: 5.1
+The plist must be redirected or piped into the processor — running with no arguments in an interactive terminal prints help instead (see [Getting help from a processor](#getting-help-from-a-processor) above).
+
+```bash
+# From within the AutoPkg repo root
+PYTHONPATH=./Code /usr/local/autopkg/python Code/autopkglib/FindAndReplace.py << 'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>ARTICLE_NUMBER</key>
-	<string>1888</string>
-	<key>article_url</key>
-	<string>https://support.apple.com/kb/DL1888</string>
-	<key>url</key>
-	<string>https://updates.cdn-apple.com/2019/cert/041-88763-20191011-6e70f498-9d39-420c-b11b-b252b17233e2/HewlettPackardPrinterDrivers.dmg</string>
-	<key>verbose</key>
-	<integer>3</integer>
-	<key>version</key>
-	<string>5.1</string>
+    <key>input_string</key>
+    <string>Hello World</string>
+    <key>find</key>
+    <string>World</string>
+    <key>replace</key>
+    <string>AutoPkg</string>
+</dict>
+</plist>
+EOF
+```
+
+### Sample Usage - Plist (Generated)
+
+```bash
+# From within the AutoPkg repo root
+PYTHONPATH=./Code /usr/local/autopkg/python -c "
+import plistlib, sys
+plistlib.dump({ 'input_string': 'Hello World', 'find': 'World', 'replace': 'AutoPkg', },
+sys.stdout.buffer)" | PYTHONPATH=./Code /usr/local/autopkg/python Code/autopkglib/FindAndReplace.py
+```
+
+### Sample Output
+
+Same for all three input methods above.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>find</key>
+	<string>World</string>
+	<key>input_string</key>
+	<string>Hello World</string>
+	<key>output_string</key>
+	<string>Hello AutoPkg</string>
+	<key>replace</key>
+	<string>AutoPkg</string>
+	<key>result_output_var_name</key>
+	<string>output_string</string>
 </dict>
 </plist>
 ```

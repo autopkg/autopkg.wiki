@@ -1,6 +1,6 @@
 Unit testing helps us ensure that newly added features and major changes to the AutoPkg codebase do not introduce errors or unwanted behavior.
 
-If you're contributing relatively minor changes to AutoPkg, you probably do not need to run unit tests. The steps below are for major contributions and/or future use in continuous integration pipelines.
+GitHub Actions runs the unit tests (the "Test AutoPkg" workflow in __.github/workflows/tests.yaml__) on macOS, Windows, and Linux with each Python version in its matrix, for pushes to `master` and `dev` and for pull requests targeting `dev` branches. Running them locally first catches failures before you open a pull request.
 
 ## Setup
 
@@ -29,37 +29,31 @@ If you're contributing relatively minor changes to AutoPkg, you probably do not 
     You should see output that displays the result of each test:
 
     ```text
-    test_get_identifier_from_recipe_file_returns_identifier (tests.test_autopkglib.TestAutoPkg)
-    get_identifier_from_recipe-file should return identifier. ... ok
-    test_get_identifier_from_recipe_file_returns_none (tests.test_autopkglib.TestAutoPkg)
-    get_identifier_from_recipe-file should return None if no identifier. ... ok
+    test_example (test_module.TestClass.test_example)
+    Description of the test. ... ok
     ...etc...
     ```
 
 ## Code coverage
 
-An alternate method to run unit tests while capturing test coverage information is as follows:
-
-1. `cd` to the root level of the repo.
-
-1. Run unit tests:
-
-    ```bash
-    /usr/local/autopkg/python -m coverage run -m unittest discover -vs Code
-    ```
-
-1. Generate code coverage reports:
-
-    ```bash
-    /usr/local/autopkg/python -m coverage report
-    /usr/local/autopkg/python -m coverage html
-    /usr/local/autopkg/python -m coverage xml
-    ```
-
-This requires the `coverage` module to be installed in your AutoPkg Python environment, which you can do with:
+If the `coverage` module is installed in your AutoPkg Python environment, `run_tests.py` also records test coverage and writes `.coverage`, `htmlcov/`, and `coverage.xml` to the current directory. Install it with:
 
 ```bash
 /usr/local/autopkg/python -m pip install -U coverage
+```
+
+To print a coverage summary after a test run, from the same directory:
+
+```bash
+/usr/local/autopkg/python -m coverage report
+```
+
+## Release script tests
+
+`run_tests.py` only discovers tests in __Code/tests__. Tests for the release script's packaging checks live in __Scripts/test_release_packaging.py__; run them from the repo root after changing `make_new_release.py`:
+
+```bash
+/usr/local/autopkg/python Scripts/test_release_packaging.py
 ```
 
 ## End-to-end tests

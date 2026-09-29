@@ -2,7 +2,7 @@
 
 ## Overview
 
-AutoPkg input and output variables that are strings can be used as a substitute for another string value using the `%variable_name%` syntax. By convention, all variable names in `ALL_CAPS` are strings. (For more information on naming conventions, see the [Input Variables page](https://github.com/autopkg/autopkg/wiki/Input-Variables).)
+AutoPkg input and output variables can be substituted into another string value using the `%variable_name%` syntax (see [string substitution](https://github.com/autopkg/autopkg/wiki/Recipe-Format#string-substitution) for the rules). By convention, all variable names in `ALL_CAPS` are strings. (For more information on naming conventions, see the [Input Variables page](https://github.com/autopkg/autopkg/wiki/Input-Variables).)
 
 While processors define a set of required and optional variables that can be used within their arguments, you can define your own custom variables within this structure. This is valuable when you need to use a particular processor multiple times within a recipe but need to persist the collected values, as on each subsequent processor run the previous output variable values get overwritten.
 

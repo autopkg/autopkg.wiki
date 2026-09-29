@@ -44,7 +44,7 @@ Most of the time you will want to store your local changes in a file so that you
 
 ### Making an override
 
-Use the `make-override` verb to generate a template override file (plist format by default), which will be saved to the currently-configured override search location:
+Use the `make-override` verb to generate a template override file, which will be saved to the first [recipe override directory](#recipe-override-directories). Overrides are plist format by default; to make YAML overrides, pass `--format yaml` or set the `RECIPE_OVERRIDE_FORMAT` [[preference|Preferences]] to `yaml`.
 
 ```bash
 autopkg make-override Firefox.munki
@@ -128,6 +128,8 @@ Let's examine its contents:
                 <string>59a32356ec309af8e562c5062f379adb95fb97e2a64c681f341521a7846c63d9</string>
             </dict>
         </dict>
+        <key>scripts</key>
+        <dict/>
     </dict>
 </dict>
 </plist>
@@ -202,6 +204,7 @@ Apps which are not compiled to be Universal (working on both Apple Silicon and I
     - Some vendors may use `arm64` and `x86_64` in their download URLs and some may not. Be aware that you may need to change one override key or multiple depending on how the URLs and recipes are constructed.
 - Changing the `identifier` for each override file will allow AutoPkg to properly cache downloads.
     - E.g. `local.munki.AppName.arm64` and `local.munki.AppName.x86_64`
+    - After changing an existing override's `Identifier`, run `autopkg generate-recipe-map` so the [[recipe map|Recipe-Search-Order#recipe-map-cache]] picks up the new identifier.
 - You may want to make the `MUNKI_REPO_SUBDIR` different for each override.
 
 Below is an example of an `arm64` override. To make this work as an `x86_64` override, we would want to change:

@@ -22,3 +22,26 @@ The recipe search directories are set in four possible ways:
 ### Finding the actual recipe
 
 See the [[Recipe naming conventions]] details page.
+
+### Recipe map cache
+
+AutoPkg 3.0.0 introduced a recipe map: an on-disk JSON cache (`~/Library/AutoPkg/recipe_map.json` by default) of every recipe and override on the local setup, indexed by identifier and shortname. Recipe resolution reads this cache instead of scanning the filesystem on every run, which makes `run`, `info`, and trust-info operations meaningfully faster on systems with many recipe repos.
+
+AutoPkg builds the map automatically the first time it's needed, or whenever the file is missing or invalid, and keeps it in sync through `repo-add`, `repo-delete`, `repo-update`, `make-override`, and `new-recipe`. The map reflects your preferences: directories passed with `-d/--search-dir` or `--override-dir` bypass it and are scanned on disk, and the current directory (`.`) is checked on disk rather than stored in the map. If a recipe isn't in the map, AutoPkg falls back to scanning the directories on disk.
+
+If you change the `Identifier` of an existing override (common when copying an override for [[multiple architectures|Recipe-Overrides#suggestions-for-managing-munki-override-recipes-with-non-universal-arm64-and-x86_64-architectures]]), running it by its old identifier fails with an error saying the map is stale. To force a clean rebuild at any time:
+
+```bash
+autopkg generate-recipe-map
+```
+
+This is also useful in CI pipelines that want to pay the scan cost up front rather than on the first recipe run. `generate-recipe-map` doesn't accept `-d` or `--override-dir`; it always uses your preferences.
+
+**Redirecting or disabling the map:**
+
+| Mechanism | Effect |
+| --- | --- |
+| `RECIPE_MAP_PATH` preference | Redirects the cache file to a custom path |
+| `AUTOPKG_RECIPE_MAP_PATH` env var | Same, and takes precedence over the preference, but ignored when running as root |
+| `DISABLE_RECIPE_MAP` preference | Bypasses the cache; falls back to legacy on-disk scanning |
+| `AUTOPKG_DISABLE_RECIPE_MAP=1` env var | Same as `DISABLE_RECIPE_MAP` |

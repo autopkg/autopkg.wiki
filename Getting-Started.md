@@ -4,7 +4,7 @@ Some parts of this short tutorial assume you have a working Munki repo configure
 
 ## Installation and Configuration On macOS
 
-AutoPkg ships as an installer package. Also install Git so you can install and update community recipes.
+AutoPkg ships as an installer package. Also install Git so you can install and update community recipes. (For Linux or Windows, see [[Platform Compatibility]].)
 
 Run AutoPkg on the most recent version of macOS when you can. Basic features still work on macOS 10.11 and newer.
 
@@ -58,6 +58,8 @@ Updated search path:
   '/Library/AutoPkg/Recipes'
   '/Users/yourusername/Library/AutoPkg/RecipeRepos/com.github.autopkg.recipes'
 ```
+
+`repo-add` also refreshes AutoPkg's recipe map, a cache that makes finding recipes by name fast. See [[Recipe map cache|Recipe-Search-Order#recipe-map-cache]] if you ever need to rebuild it.
 
 Now look at what recipes are available:
 
@@ -150,6 +152,9 @@ The following packages were built:
     ----------         -------        --------
     com.google.Chrome  88.0.4324.192  /Users/yourusername/Library/AutoPkg/Cache/com.github.autopkg.pkg.googlechrome/GoogleChrome-88.0.4324.192.pkg
 ```
+
+> [!NOTE]
+> The sample output on this page was generated with an earlier AutoPkg version. As of AutoPkg 3.0.0, CodeSignatureVerifier's `strict_verification` defaults to `True`, so recipes that don't set it log `Strict verification enabled...` where the later samples show `Strict verification not defined. Using codesign defaults...`. Recipes that set it to `False` still log `Strict verification disabled...`.
 
 Each line of status above is prefixed with a "processor", which is a list of tasks to perform in the recipe. The GoogleChrome.pkg recipe is fairly simple:
 
@@ -266,7 +271,7 @@ Nothing downloaded, packaged or imported.
 Both the `URLDownloader` and `MunkiImporter` processors contain internal logic to be able to determine whether their task has already been completed, and that they don't need to re-download or re-import the items. To verify that this is the case, try the following:
 
 1. Delete the newly-imported GoogleChrome pkginfo plist (and if you'd like, the dmg), run `makecatalogs`, and re-run `autopkg run -v GoogleChrome.munki`. It should verify that the cached item is unchanged, but that it is missing from the Munki repo, and import it.
-1. Delete the cached item found in the `~/Library/AutoPkg/Cache` directory, and re-run `autopkg run -v GoogleChrome.munki`. It should re-cache the file, and as long as the version in the Munki repo matches, it should not re-import.
+1. Delete the cached item found in the `~/Library/AutoPkg/Cache` directory (or run `autopkg clear-cache GoogleChrome.munki` to remove that recipe's whole cache folder), and re-run `autopkg run -v GoogleChrome.munki`. It should re-cache the file, and as long as the version in the Munki repo matches, it should not re-import.
 1. Repeat 2., but give the `--check` option to `autopkg`. This causes it to re-cache the file and report the download, but not proceed past the `EndOfCheckPhase` processor.
 
 > [!NOTE]

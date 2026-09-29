@@ -1,4 +1,5 @@
-**NOTE:** AutoPkg Windows is NOT officially supported today and is a work in progress. Not all functionality will work.
+> [!WARNING]
+> AutoPkg on Windows is NOT officially supported. Not all functionality will work. See [[Platform Compatibility]] for what works where.
 
 ## Prerequisites
 

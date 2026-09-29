@@ -4,9 +4,12 @@ Munki [repo plugins](https://github.com/munki/munki/wiki/Repo-Plugins) allow Mun
 
 Some AutoPkg recipes utilize the `MunkiImporter` processor step, instructing AutoPkg to deliver recipe output to a Munki repository. By default, `MunkiImporter` expects this to be a `FileRepo` type repository; however, `MunkiImporter` may be customized to use other repository types, too.
 
+As of AutoPkg 3.0, `MunkiOptionalReceiptEditor` also writes its pkginfo changes through the repo plugin, and accepts the same `MUNKI_REPO`, `MUNKI_REPO_PLUGIN`, `MUNKILIB_DIR`, `force_munki_repo_lib`, and `repo_subdirectory` input variables as `MunkiImporter`. Previously it wrote directly to the file system, which silently lost changes on `GitFileRepo` and other non-filesystem repos.
+
 ## Requirements
 
-- If using a plugin other than `FileRepo` (or `force_munki_repo_lib` or `extract_icon`), Munki's Python library, `munkilib`, must be installed on the machine running AutoPkg. AutoPkg looks for it in `MUNKILIB_DIR` (default `/usr/local/munki`) and requires munkilib 3.2.0.3462 or later.
+- If using a plugin other than `FileRepo` (or `force_munki_repo_lib` or `extract_icon`), Munki's Python library, `munkilib`, must be installed on the machine running AutoPkg. AutoPkg looks for it in `MUNKILIB_DIR` (default `/usr/local/munki`) and requires munkilib 3.2.0.3462 or later (including the munkilib that Munki 7 still ships).
+- `munkilib` is installed by the `munkitools_pythonlibs` package. Munki 7's Swift tools don't need it, and a future Munki release may stop including it ([#1032](https://github.com/autopkg/autopkg/issues/1032)). If it's missing, `MunkiImporter` fails with an error saying munkilib wasn't found in `MUNKILIB_DIR`.
 
 ## Usage
 
@@ -24,7 +27,7 @@ autopkg run -v GoogleChrome.munki -k MUNKI_REPO="https://example.org/api" \
 
 ### Two Different Libraries
 
-`MunkiImporter` uses one of two different libraries when interacting with a Munki repository:
+`MunkiImporter` and `MunkiOptionalReceiptEditor` use one of two different libraries (in `autopkglib.munkirepolibs`) when interacting with a Munki repository:
 
 1. **AutoPkgLib**: By default, when the repo type is `FileRepo`, AutoPkg's built-in library is used. While this library only supports `FileRepo` repositories, it has the benefit of being available in all AutoPkg installs.
 2. **MunkiLib**: This library, which wraps Munki's own `munkilib`, is used whenever the repo plugin is not `FileRepo`, or when `force_munki_repo_lib` is set to true.

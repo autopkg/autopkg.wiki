@@ -72,6 +72,8 @@ It's optional, please see [this wiki page](https://github.com/autopkg/autopkg/wi
 
 This is commonly due to a botched download (due to proxy failures or other network conditions) that leaves you with what would be non-functional software - in that case it's doing you a favor by alerting you! In the rare case that the codesigning actually changed, you may just need to update the recipe repo and trust info (if applicable). If you have a good reason and still want to ignore this warning, please review the last section on this page: [[Using CodeSignatureVerifier|Using-CodeSignatureVerifier#disabling-codesignatureverification-in-an-existing-recipe]]
 
+If the failures started after upgrading to AutoPkg 3.0.0, the cause is likely stricter verification: `strict_verification` now defaults to `True`, and recipes must specify a `requirement` (for apps) or `expected_authority_names` (for packages). See [[Using CodeSignatureVerifier]] for what changed and how recipes handle it.
+
 ### If There Is More Than One Recipe Available With the Same Name, How Can I Make Certain That AutoPkg Is Referencing the Particular One I Want?
 
 If you specify a recipe by name (e.g., `autopkg run SomeProduct.download`), AutoPkg uses the first recipe that matches that name in the [[recipe search order|Recipe Search Order]]. If that doesn't reference the recipe you want, you can specify the recipe identifier instead of the recipe name (e.g., `autopkg make-override com.github.foo.download.someproduct`) — this works with all the recipe-related verbs and is case-sensitive. Alternatively, you may specify the full path to the recipe (e.g., `autopkg run /Users/someuser/Library/AutoPkg/Recipes/SomeProduct.download`) — this does not work with `make-override`, but can be used with other recipe-related verbs such as `run`.
@@ -84,3 +86,7 @@ If you're only planning to use the token for `autopkg search foo`, you can set t
 
 > [!NOTE]
 > As of AutoPkg 2.9.0, a GitHub token is not necessary for the `search` verb to work.
+
+### Can I run AutoPkg on Linux or Windows?
+
+Partly, and not officially. Tasks that don't depend on macOS tools (downloading, trust info, overrides, audits, repo management) work, which makes this useful in CI. Anything that mounts a disk image, verifies a code signature, or builds a `.pkg` requires macOS. See [[Platform Compatibility]] for details and setup links.

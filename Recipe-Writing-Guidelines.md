@@ -42,11 +42,15 @@ For example:
 
 When a recipe override is created by an AutoPkg user, it will use the recipe's identifier to identify your recipe as the `ParentRecipe` (as overrides are actually child recipes). This means that if you should change your identifier, the override will no longer be able to locate your recipe. So, unless your recipe is very new and you are resolving a conflict or confusion about the recipe's identifier, never change your recipe identifier once you've published it.
 
+Identifiers must not be file paths: see the `Identifier` row in [Recipe Format](Recipe-Format#top-level-keys).
+
 ### Input Variables
 
 Your recipe may support additional parameters for pulling alternate versions, branches, languages, etc., and can do so via input variables. At other points in the recipe these values can be substituted in via enclosing `%` characters. For example, the `Firefox.download` [recipe](https://github.com/autopkg/recipes/blob/master/Mozilla/Firefox.download.recipe) supports `LOCALE` and `RELEASE` input variables. You'll notice these are simply passed as arguments to the `MozillaURLProvider` processor.
 
 Document any custom input variables your recipe supports clearly in the `Description` key.
+
+Never put passwords, tokens, or other secrets in a shared recipe's `Input`. Leave the value empty or use a variable reference such as `%API_PASSWORD%`, and let users supply it through preferences or an [environment variable](Input-Variables#input-variables-from-environment-variables). As of AutoPkg 3.0.0, `autopkg audit` flags `Input` keys whose names look like credentials when they have a hard-coded value.
 
 Assuming you are sharing your recipe, consider these variable names to be your recipe's "API", because changing them will mean that the recipe will no longer be overridden as expected, for as long as a user is still overriding the old key name. The only time to change existing variable names might be for an entirely new recipe. Adding new variables to support new functionality in your recipe is ok, as long as existing functionality remains unchanged.
 

@@ -14,7 +14,7 @@ An AutoPkg recipe is a file that contains several sections describing a sequence
 | Key | Type | Description |
 | --- | --- | --- |
 | `Description` | String | (Optional, but highly encouraged) A helpful description of what the recipe does, and any application-specific values the admin may wish to override. |
-| `Identifier` | String | A unique string identifying this recipe. A suggested format for the identifier is a reverse-domain string followed by the recipe type and product name. For example, `com.github.autopkg.munki.AdobeAIR` is an identifier for the AdobeAir.munki recipe in the repo maintained at github.com/autopkg/recipes. |
+| `Identifier` | String | A unique string identifying this recipe. A suggested format for the identifier is a reverse-domain string followed by the recipe type and product name. For example, `com.github.autopkg.munki.AdobeAIR` is an identifier for the AdobeAir.munki recipe in the repo maintained at github.com/autopkg/recipes. AutoPkg names the recipe's cache folder after the identifier, so as of AutoPkg 3.0.0 an identifier that is an absolute path or uses `..` to point outside the cache folder is rejected. |
 | `Input` | Dict | A set of variables that the admin can override without needing to directly modify any parameters or logic of the recipe itself. Required, but may be empty. |
 | `MinimumVersion` | String | (Optional) Minimum version of AutoPkg required to run this recipe. For .recipe.yaml files, this should be 2.3. When parent and child recipes both set it, the highest value applies. |
 | `ParentRecipe` | String | (Optional) If this recipe inherits Input and Process from another recipe, this exists and is the Identifier of the parent recipe. |
@@ -36,6 +36,7 @@ Any text enclosed in percent-signs (i.e., `%RELEASE%`) will be substituted with 
 A few rules to keep in mind:
 
 - Variable names may contain only letters, digits, and underscores, and can't start with a digit.
+- Substitution always produces a string. Numbers and a boolean true become text (`3`, `True`), while false and empty values become an empty string. Dicts and arrays can't be usefully substituted into a string.
 - Substitution works inside dicts and arrays, such as the strings in a `pkginfo` dict.
 - If any variable in a string is undefined, AutoPkg logs `Use of undefined key in variable substitution` and leaves the whole string unchanged.
 
@@ -176,7 +177,7 @@ Here, **product_name** is the only input variable that's required, and the rest 
 
 ### URLDownloader
 
-This processor downloads a url to the recipe's cache folder and also saves some metadata given by the webserver's response header: `Content-Length` and `ETag`, if either are available. If the recipe is run a second time, these are used to compare our cached copy with what's currently available at the download URL. This means it's possible to run the recipe many times and know that it will not re-download the file every time, but it will check every time.
+This processor downloads a url to the recipe's cache folder and also saves some metadata given by the webserver's response headers (`ETag`, `Last-Modified`, and file size) in a `.info.json` file next to the download. If the recipe is run a second time, these are used to compare our cached copy with what's currently available at the download URL. This means it's possible to run the recipe many times and know that it will not re-download the file every time, but it will check every time.
 
 ### EndOfCheckPhase
 

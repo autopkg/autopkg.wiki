@@ -3,7 +3,7 @@
 * You are expected to verify and trust the recipes you run.
 * Make overrides for _every_ recipe you run.
 * Trust information is stored in the override upon creation, establishing that you trust that version of the recipe.
-* When a recipe (or custom processor used by the recipe) changes, you need to re-establish trust by auditing the changes.
+* When a recipe (or a custom processor or PkgCreator script used by the recipe) changes, the override fails trust verification and you need to re-establish trust by auditing the changes.
 * Once you have confirmed that you trust the updated recipe, run `autopkg update-trust-info override_name` to update the trust info in the override.
 * Best practice is to enable strict trust verification (e.g., `defaults write com.github.autopkg FAIL_RECIPES_WITHOUT_TRUST_INFO -bool YES`) so that recipes without trust info also fail, rather than running with a warning.
 
@@ -20,10 +20,23 @@ You should audit any third-party recipes you use, especially if you do not know 
 * Supply their own or leverage [shared](https://github.com/autopkg/autopkg/wiki/Processor-Locations#shared-recipe-processors) processors and therefore would run code not provided by AutoPkg itself
 * Use processors that may potentially be modifying the original software downloaded from the vendor
     * Processors which move, copy, modify/edit, delete, or symlink the contents fall under this definition, and their paths are included in the output
+* Contain path-sensitive values that deserve closer inspection
+* Have `Input` keys that look like hard-coded credentials (such as passwords, tokens, or API keys)
+* Use weak checksum algorithms (`md5` or `sha1`) for Chocolatey installers
 
 Vendors are known to make changes to their software format, its packaging, and download sites for distribution over time. Any of these can cause recipes to require updates to keep in sync. AutoPkg is designed to make it easy to "pull" updated shared recipes using the `autopkg repo-update` command. Some admins run `autopkg repo-update all` to easily update all of the recipes they may have added, which could be risky.
 
 A bad actor could initially share an innocuous recipe that behaves exactly as expected, and then later update the recipe to do something malicious, hoping you won't notice the changes. Ideally, AutoPkg admins should re-audit any changed recipes they use, but when doing `autopkg repo-update all` they may be overwhelmed by the huge number of potentially-irrelevant changes to sift through.
+
+### Auditing recipes
+
+Run `autopkg audit Foo.pkg` (or `autopkg audit -l recipe_list.txt`) to review a recipe before you create an override for it. Each finding has a check name and a severity (`error`, `warning`, or `info`); `autopkg audit --list-checks` lists them.
+
+In AutoPkg 3.0 and later, `audit` can gate a CI pipeline:
+
+* `--fail-on warning` exits with code 1 if any finding is at or above the given severity (`info`, `warning`, or `error`), and 0 otherwise. Without `--fail-on`, the exit code doesn't reflect findings.
+* `--only-check` and `--skip-check` take comma-separated check names to limit what's reported.
+* `--json` or `--plist` prints machine-readable results to standard output, with log messages sent to standard error.
 
 ### Parent Trust Info
 
@@ -59,7 +72,7 @@ or at the command-line using the `-k`flag:
 autopkg run OracleJava10.munki -k FAIL_RECIPES_WITHOUT_TRUST_INFO=yes
 ```
 
-Enabling this setting will also cause any recipe that has changed since trust was established to fail. This is considered best practice.
+This is considered best practice. Note that an override that _does_ have trust info always fails when its parent recipes, processors, or scripts have changed, whether or not this setting is enabled.
 
 Note: Values passed with `-k` are strings, and any non-empty value (including `no`) turns this setting on, so you cannot turn it off with `-k FAIL_RECIPES_WITHOUT_TRUST_INFO=no`. If you wish to turn off strict trust verification for a short while (e.g., while testing new or changed recipes), you may either disable the appropriate AutoPkg preference for the duration required:
 
@@ -85,6 +98,15 @@ Here's an example 'big picture' expected workflow:
 1. The admin can then use `autopkg verify-trust-info -vv Foo.pkg` to get additional detail. They are encouraged to use this information to inspect the changes, perhaps looking at the git commit message and asking for help with interpreting what the changes mean (if desired) in the [#autopkg channel](https://macadmins.slack.com/archives/C056155B4) in MacAdmins Slack
 1. The admin can then confirm that the new recipe still meets their needs, and would therefore update the stored trust information for the recipe with `autopkg update-trust-info Foo.pkg`
 
+### PkgCreator scripts directories (AutoPkg 3.0.0+)
+
+As of AutoPkg 3.0.0, files inside a PkgCreator `scripts` directory referenced by a recipe are hashed and included in recipe override trust information, under a `scripts` key in `ParentRecipeTrustInfo`. Changes to preinstall/postinstall scripts or any other files in that directory will now trigger trust verification failures, just like changes to the recipe itself.
+
+Only git-tracked files are hashed when the scripts directory is inside a git repo, so untracked files like `.DS_Store` do not cause spurious trust failures.
+
+> [!WARNING]
+> If you use overrides of recipes that reference a PkgCreator `scripts` directory, run `autopkg update-trust-info <override>` to add script trust info. In AutoPkg 3.0.0, missing script trust info produces a warning and the recipe still runs. Starting in AutoPkg 3.1.0, missing script trust info will be a trust verification error.
+
 ### Limitations
 
 The following items are not checked by this trust verification process:
@@ -96,4 +118,4 @@ The following items are not checked by this trust verification process:
 
 ### Summary
 
-Parent trust info provides a mechanism by which the AutoPkg admin can be alerted to changes in the shared recipes they use. AutoPkg will alert the admin upon any changes to the parent recipes and/or custom processors used by the recipe.
+Parent trust info provides a mechanism by which the AutoPkg admin can be alerted to changes in the shared recipes they use. AutoPkg will alert the admin upon any changes to the parent recipes, custom processors, and/or PkgCreator scripts used by the recipe.

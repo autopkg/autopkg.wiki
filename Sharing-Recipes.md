@@ -23,6 +23,9 @@ Once your recipes are ready, here's how to get your own repo in the AutoPkg org:
     autopkg repo-add autopkg/my-new-recipes-repo
     ```
 
+> [!NOTE]
+> If your repo's default branch is renamed from `master` to `main`, AutoPkg 3.0 and later automatically switch users' local clones to `main` during `autopkg repo-update`. With older versions of AutoPkg, the clone stops receiving updates until it is switched manually.
+
 ## Repo maintenance expectations
 
 As an author/maintainer of a repository of recipes in the AutoPkg org, your recipes will appear in `autopkg search` results, making them easy to find and use. Along with this increased visibility comes higher expectations for following code standards, fixing issues, and being receptive to pull requests. Here are a few guidelines we'd like recipe authors and maintainers to keep in mind.

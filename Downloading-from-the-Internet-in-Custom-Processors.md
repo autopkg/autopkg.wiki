@@ -26,28 +26,32 @@ class MyProcessor(URLGetter):
 
 In your custom processor, you can use URLGetter's convenience functions to get exactly what you need.
 
-[`self.download(url)`](https://github.com/autopkg/autopkg/blob/master/Code/autopkglib/URLGetter.py#L204-L210) provides a simple function that takes a URL and gives you the resulting output.
+[`self.download(url)`](https://github.com/autopkg/autopkg/blob/master/Code/autopkglib/URLGetter.py) provides a simple function that takes a URL and gives you the resulting output (as bytes, unless you pass `text=True`; see below).
 
 ```python
 def main(self):
   # Use curl to fetch a URL and store the result in a variable.
   # Ideal for fetching structured data (JSON or XML), not ideal for storing large downloads
   my_url = self.env["url"]
-  data = self.download(url)
+  data = self.download(my_url)
 ```
 
 ## Use self.download_to_file() to download a file to disk
 
-In some cases, you'll need to download a file directly to disk inside a custom processor. You can use [`self.download_to_file(url, filename)`](https://github.com/autopkg/autopkg/blob/master/Code/autopkglib/URLGetter.py#L212-L221), which downloads a file to the path you provide:
+In some cases, you'll need to download a file directly to disk inside a custom processor. You can use [`self.download_to_file(url, filename)`](https://github.com/autopkg/autopkg/blob/master/Code/autopkglib/URLGetter.py), which downloads a file to the path you provide and returns that path:
 
 ```python
+import os
+
+...
+
 def main(self):
   # Use curl to download a file to disk.
   # Ideal for zipped or archived files that contain information you need, 
   # such as versions or URLs of other downloads
   my_url = self.env["url"]
   filename = os.path.join(self.env["RECIPE_CACHE_DIR"], "downloads", "my_downloaded_filename")
-  self.download_to_file(url, filename)
+  self.download_to_file(my_url, filename)
   # Now we can do something with the file, such as read it, rename it, store it in an output variable, etc.
 ```
 
@@ -112,7 +116,9 @@ The string vs. bytes difference may make it easier to handle the resulting outpu
 
 ## Bring your own building blocks with self.download_with_curl(curl_cmd)
 
-If the two convenience functions above aren't sufficient, you can construct your own curl command from scratch and execute it directly using [`download_with_curl()`](https://github.com/autopkg/autopkg/blob/master/Code/autopkglib/URLGetter.py#L183-L190). It also takes in the `text` argument for giving you either string or byte results.
+If the two convenience functions above aren't sufficient, you can construct your own curl command from scratch and execute it directly using [`download_with_curl()`](https://github.com/autopkg/autopkg/blob/master/Code/autopkglib/URLGetter.py). It also takes in the `text` argument for giving you either string or byte results; note that for this function `text` defaults to `True`.
+
+If curl exits with an error, all three functions raise a `ProcessorError` containing curl's error output, so you don't need to check curl's exit code yourself.
 
 Both `download()` and `download_to_file()` call this function under the hood, but if you don't want to use any of the conveniences, you can roll your own, potentially using the other utility functions listed in the next section.
 
@@ -124,13 +130,17 @@ In order to make constructing requests easy, URLGetter also provides some nice c
 
 `curl_binary()` looks for what copy of curl to actually execute, in the following order:
 
-* defaults to the environment variable for `CURL_PATH`
-* a preference for CURL_PATH (either passed in with `--prefs` or from macOS preferences)
+* a `CURL_PATH` variable in the recipe environment (for example, set with `-k CURL_PATH=/path/to/curl`)
+* a `CURL_PATH` preference (either passed in with `--prefs` or from macOS preferences)
 * the first `curl` found in the PATH (similar to typing `which curl` in your Terminal)
 * `/usr/bin/curl`
 
 ### Adding Headers and Curl Options From Preferences
 
-Headers that are passed in through the environment variable `request_headers` are processed using `add_curl_headers()`.
+`download()` and `download_to_file()` don't read these for you. If you build your own curl command with `prepare_curl_cmd()`, you can call `add_curl_common_opts(curl_cmd)` to add headers from the `request_headers` variable (a dictionary, added using `add_curl_headers()`) and custom curl options from the `curl_opts` variable (a list, added directly to the curl command). This can be used to add proxy support, or any custom settings required for your environment.
 
-If you have custom options for curl in the environment variable `curl_opts` are also added directly to the curl command. This can be used to add proxy support, or any custom settings required for your environment.
+## Changes in AutoPkg 3.0
+
+* `produce_etag_headers()` moved from URLGetter to URLDownloader and no longer takes a `filename` argument. Calling it on a URLGetter subclass raises a `ProcessorError`; subclass URLDownloader instead if you need it.
+* URLDownloader now stores download metadata (ETag, Last-Modified, file size) in an `.info.json` file next to the download instead of in extended attributes. Its `getxattr()` method has been removed; use `get_metadata()` instead.
+* The long-deprecated CURLDownloader and CURLTextSearcher processors have been removed. Custom processors that subclass them should subclass URLDownloader or URLGetter instead.

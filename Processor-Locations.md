@@ -10,10 +10,10 @@ These ship with AutoPkg and are available to every recipe. They can be listed us
 ➜ autopkg list-processors
 
 AppDmgVersioner
-BrewCaskInfoProvider
+AppPkgCreator
+ChocolateyPackager
 CodeSignatureVerifier
 Copier
-DmgCreator
 ...
 ```
 
@@ -52,6 +52,8 @@ As of AutoPkg 0.4.0, it is possible to refer to a recipe processor from any othe
 ```
 
 As long as a recipe with the identifier `com.github.user.SpecialMunkiImporter` exists in the search path for an `autopkg run`, the `SpecialMunkiImporter` processor will be found and loaded from that recipe's directory.
+
+As of AutoPkg 3.0, a reference in this `RECIPE_ID/Processor` form always loads the processor from the recipe it names. If that recipe, or the `Processor.py` file next to it, can't be found in the [[recipe search directories|Recipe-Search-Order]], the recipe fails with an "Unknown processor" error; AutoPkg does not fall back to a core or previously loaded processor with the same name. Symlinks that point outside the search directories are ignored when locating the recipe. The usual fix for an "Unknown processor" error is to add the repo that contains the processor with `autopkg repo-add`. Recipe authors can help with this by adding a `SharedProcessorRepoURL` key (the URL of the repo that contains the processor) to the Process step alongside `Processor`; AutoPkg includes that URL in the error message.
 
 This functionality makes it possible for an author to write a general-purpose processor that can be used by other recipe authors, without them needing to maintain their own copy of the processor along with all their recipes.
 

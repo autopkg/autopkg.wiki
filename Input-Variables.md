@@ -1,6 +1,6 @@
 #### Input Variables and Conventions Used
 
-This is a list of keys and values given in the `Input` section of a recipe, which support being [overridden](Recipe-Overrides) by the admin. They are often strings, but aren't limited to any particular type. Note that only string types can be substituted using `%` signs (see [more on string substitution](Recipe-format#string-substitution)).
+This is a list of keys and values given in the `Input` section of a recipe, which support being [overridden](Recipe-Overrides) by the admin. They are often strings, but aren't limited to any particular type. Substituting a variable with `%` signs always produces a string, so dicts and arrays like `pkginfo` can't be usefully substituted (see [more on string substitution](Recipe-Format#string-substitution)).
 
 Here are some commonly-used Input variables:
 
@@ -19,6 +19,10 @@ For example, if you wanted to override `MUNKI_REPO_SUBDIR` via an environment va
 You can then subsequently use the variable within variable substitution as normal: `%MUNKI_REPO_SUBDIR%`. Note: you shouldn't include the prefix during substitution.
 
 An environment variable overrides the value from the recipe or override, but a value from a recipe list or `-k`/`--key` overrides the environment variable. Running with `-vv` or higher prints each `AUTOPKG_` environment variable and its value, so avoid high verbosity in logs when passing secrets this way.
+
+#### Boolean Values
+
+Values passed with `-k`/`--key`, a recipe list, or an environment variable arrive as strings. Some processors, including URLDownloader and URLDownloaderPython (AutoPkg 3.0 and later), accept only a true boolean or one of these strings, ignoring case and surrounding spaces: `true`/`false`, `yes`/`no`, `on`/`off`, or `1`/`0`. An empty string means false. Any other value, such as `-k CHECK_FILESIZE_ONLY=enabled`, stops the recipe with an error.
 
 ## Casing Conventions
 

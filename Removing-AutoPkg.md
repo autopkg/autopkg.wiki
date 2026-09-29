@@ -25,7 +25,7 @@
     sudo pkgutil --forget com.github.autopkg.autopkg
     ```
 
-5. (Optional) remove all recipes and overrides:
+5. (Optional) remove all recipe repos, overrides, the cache, and the recipe map:
 
     ```bash
     rm -r ~/Library/AutoPkg

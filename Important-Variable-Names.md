@@ -25,6 +25,8 @@ AutoPkg sets these for every recipe run, so you can use them in processor argume
 | Name | Description |
 | --- | --- |
 | `RECIPE_CACHE_DIR` | The recipe's own cache folder, named after its `Identifier` inside `CACHE_DIR`. Not available in the `Input` section (see [[Variables]]). |
+| `CACHE_DIR` | AutoPkg's cache folder (default `~/Library/AutoPkg/Cache`), always expanded to an absolute path. |
 | `RECIPE_DIR`, `RECIPE_PATH` | The folder containing the recipe being run, and the path to the recipe file itself. |
 | `PARENT_RECIPES` | Paths of the recipe's parent recipes. |
 | `AUTOPKG_VERSION` | The running AutoPkg version. |
+| `GITHUB_TOKEN` | Your GitHub token, if one is set in the `GITHUB_TOKEN` preference or `~/.autopkg_gh_token`. As of AutoPkg 3.0.0 this is available for substitution from either source, and it is left out of the recipe input saved to receipts and `autopkg_results.plist`. |

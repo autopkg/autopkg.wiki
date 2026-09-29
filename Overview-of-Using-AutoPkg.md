@@ -24,7 +24,7 @@ If you cannot find a recipe that suits your needs, you may write your own.
 
 In order to run your recipes, AutoPkg needs a local copy of the repository (repo) that contains the recipes used. Since recipes can reference other recipes (through a [parent-child relationship](https://github.com/autopkg/autopkg/wiki/Parent-Child-Relationships)), the recipe you wish to use may require more than one repo.
 
-The most common way to add a repo is using the `repo-add` verb (e.g., `autopkg repo-add recipes` adds the core recipes repo). You may also add all necessary recipes when creating your override (see the next step). If you run a recipe and it states that a recipe is not found, pay attention to the error message to determine which repo you need to add.
+The most common way to add a repo is using the `repo-add` verb (e.g., `autopkg repo-add recipes` adds the core recipes repo). You may also add all necessary recipes when creating your override (see the next step). If you run a recipe and it states that a parent recipe is not found, pay attention to the error message: when AutoPkg can identify the repo that contains the missing parent, it prints the `autopkg repo-add` command to add it.
 
 ## Create override(s)
 
@@ -40,7 +40,7 @@ To run a recipe, use the `autopkg run` command. You commonly use the name of the
 
 ## Maintain your override(s) for future runs
 
-When you created the recipe override, trust information was included, consisting of information about the recipes and non-core processors used. When a recipe changes (e.g., the author changes the recipe and you update the repo using `autopkg repo-update`), the trust information stored in the override no longer matches the recipe, so AutoPkg refuses to run the updated recipe because it is no longer trusted.
+When you created the recipe override, trust information was included, consisting of information about the recipes and non-core processors used, and (as of AutoPkg 3.0.0) the files in any PkgCreator `scripts` directory. See [[Parent Recipe Trust Information|AutoPkg-and-recipe-parent-trust-info]] for details. When a recipe changes (e.g., the author changes the recipe and you update the repo using `autopkg repo-update`), the trust information stored in the override no longer matches the recipe, so AutoPkg refuses to run the updated recipe because it is no longer trusted.
 
 Trust information is designed to let you know when things should be audited. If you get a trust error, you can audit the changes using the verb `verify-trust-info` (e.g., `autopkg verify-trust-info -vv FirefoxSignedPkg.pkg`); the `-vv` option provides a diff between the version you last trusted and the current version.
 
