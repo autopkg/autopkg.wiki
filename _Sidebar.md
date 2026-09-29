@@ -3,6 +3,8 @@
 * [[Introduction|Home]]
 * [[Getting Started]]
     * [[Windows|Getting-Started-On-Windows]]
+    * [[Linux|Getting-Started-On-Linux]]
+    * [[Platform Compatibility]]
 * [[Overview of Using AutoPkg]]
 * [[FAQ]]
 * [[More Resources]]
