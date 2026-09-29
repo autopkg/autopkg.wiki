@@ -18,6 +18,10 @@ Introduced in AutoPkg version 0.1.0.
     - **required:** False
     - **description:** When set, this forces building a new package even if a package already exists in the output directory with the same identifier and version number. Defaults to False
     - **default:** False
+- **pkgbuild\_args:**
+    - **required:** False
+    - **description:** A list of additional arguments to pass to the pkgbuild tool. For example, ['--large-payload'] for packages over 8GB. You can also override pkgbuild's default file exclusion filters. By default, pkgbuild excludes .svn, CVS, .DS\_Store, and .git from the payload. Specifying even one --filter replaces ALL default filters, so to keep .git files in your package while still filtering out .DS\_Store, use: ['--filter', '\.DS\_Store$']. Each --filter value is a regular expression (use backslash escapes for literal dots, etc.) matched against paths in the package root.
+    - **default:** None
 
 ## Output Variables
 

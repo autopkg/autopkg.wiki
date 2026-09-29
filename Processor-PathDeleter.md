@@ -14,6 +14,10 @@ Introduced in AutoPkg version 0.1.0.
 - **path\_list:**
     - **required:** True
     - **description:** An array or list of pathnames to be deleted, even if that list contains a single item.
+- **continue\_on\_error:**
+    - **required:** False
+    - **description:** If True, PathDeleter will not raise a ProcessorError when a path cannot be removed: a missing path is skipped, and a directory that still cannot be removed after retrying is force-removed with errors ignored. Useful for best-effort cleanup steps (e.g. clearing a cache) that should never fail the recipe run. Defaults to False, which preserves the original behavior of raising on any failure.
+    - **default:** False
 
 ## Output Variables
 

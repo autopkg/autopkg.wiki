@@ -17,8 +17,27 @@ Introduced in AutoPkg version 2.7.
 - **pkg\_ids\_set\_optional\_true:**
     - **required:** True
     - **description:** Array of package IDs to turn optional for Munki
+- **MUNKI\_REPO:**
+    - **required:** True
+    - **description:** Path to a mounted Munki repo.
+- **MUNKI\_REPO\_PLUGIN:**
+    - **required:** False
+    - **description:** Munki repo plugin. Defaults to FileRepo. Munki must be installed and available at MUNKILIB\_DIR if a plugin other than FileRepo is specified.
+    - **default:** FileRepo
+- **MUNKILIB\_DIR:**
+    - **required:** False
+    - **description:** Directory path that contains munkilib. Defaults to /usr/local/munki
+    - **default:** /usr/local/munki
+- **force\_munki\_repo\_lib:**
+    - **required:** False
+    - **description:** When True, munki code libraries will be utilized when the FileRepo plugin is used. Munki must be installed and available at MUNKILIB\_DIR
+    - **default:** False
+- **repo\_subdirectory:**
+    - **required:** False
+    - **description:** The subdirectory under pkgs and pkgsinfo associated with this pkginfo.
 
 ## Output Variables
 
-None.
+- **munki\_info:**
+    - **description:** The updated pkginfo dictionary.
 

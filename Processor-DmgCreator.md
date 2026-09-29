@@ -19,12 +19,12 @@ Introduced in AutoPkg version 0.1.0.
     - **description:** The dmg to be created.
 - **dmg\_format:**
     - **required:** False
-    - **description:** The dmg format. Defaults to UDZO.
-    - **default:** UDZO
+    - **description:** The dmg format. Defaults to ULFO.
+    - **default:** ULFO
 - **dmg\_filesystem:**
     - **required:** False
-    - **description:** The dmg filesystem. Defaults to HFS+.
-    - **default:** HFS+
+    - **description:** The dmg filesystem. Defaults to APFS. Note: APFS requires macOS 10.13 or later to mount.
+    - **default:** APFS
 - **dmg\_zlib\_level:**
     - **required:** False
     - **description:** Compression level between '1' and '9' to use when using UDZO. Defaults to '5', a point beyond which very little space savings is gained.

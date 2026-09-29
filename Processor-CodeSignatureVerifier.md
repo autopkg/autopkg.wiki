@@ -21,17 +21,20 @@ Introduced in AutoPkg version 0.3.1.
     - **required:** False
     - **description:** An array of strings defining a list of expected certificate authority names. Complete list of the certificate name chain is required and it needs to be in the correct order. These can be determined by running: 
 	pkgutil --check-signature <path\_to\_pkg>
+Required to verify an installer package unless DISABLE\_CODE\_SIGNATURE\_VERIFICATION is set.
 - **requirement:**
     - **required:** False
     - **description:** A requirement string to pass to codesign. This should always be set to the original designated requirement of the application and can be determined by running:
 	$ codesign --display -r- <path\_to\_app>
+Required to verify an application unless DISABLE\_CODE\_SIGNATURE\_VERIFICATION is set.
 - **deep\_verification:**
     - **required:** False
     - **description:** Boolean value to specify that any nested code content will be recursively verified as to its full content. Note that this option is ignored if the current system version is less than 10.9.
     - **default:** True
 - **strict\_verification:**
     - **required:** False
-    - **description:** Boolean value to control the strictness of signature validation. If not defined, codesign defaults are used. Note that this option is ignored if the current system version is less than 10.11.
+    - **default:** True
+    - **description:** Boolean value to control the strictness of signature validation. Defaults to True, which passes '--strict' to codesign; set to False to pass '--no-strict'. Note that this option is ignored if the current system version is less than 10.11.
 - **codesign\_additional\_arguments:**
     - **required:** False
     - **description:** Array of additional argument strings to pass to codesign.

@@ -14,7 +14,7 @@ Introduced in AutoPkg version 0.1.0.
 
 - **predicate:**
     - **required:** True
-    - **description:** NSPredicate-style comparison against an environment key. See http://developer.apple.com/library/mac/#documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html
+    - **description:** NSPredicate-style comparison against an environment key. See https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html
 
 ## Output Variables
 

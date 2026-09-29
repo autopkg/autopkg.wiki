@@ -43,12 +43,16 @@ Introduced in AutoPkg version 2.4.1.
     - **description:** Local path to the pkg/dmg we'd otherwise download. If provided, the download is skipped and we just use this package or disk image.
 - **COMPUTE\_HASHES:**
     - **required:** False
-    - **description:** Determine whether to compute md5, sha1, and sha256 hashes of the downloaded file.
     - **default:** False
+    - **description:** Determine whether to compute md5, sha1, and sha256 hashes of the downloaded file.
 - **HEADERS\_TO\_TEST:**
     - **required:** False
-    - **description:** List of HTTP headers to compare against the previous download to detect changes. If 'CHECK\_FILESIZE\_ONLY' is enabled, this list is overridden to ['Content-Length'] only.
+    - **description:** List of HTTP headers compared against the previous download to detect changes. Setting this replaces the default list for comparison purposes; if 'CHECK\_FILESIZE\_ONLY' is enabled, only Content-Length is compared. The default headers are always recorded in .info.json regardless, so narrowing this list does not discard cached metadata.
     - **default:** ['ETag', 'Last-Modified', 'Content-Length']
+- **DOWNLOAD\_MISSING\_FILE:**
+    - **required:** False
+    - **description:** If the file is missing but matching metadata is present, download the file again. Defaults to True as most current recipes expect the files to be present. This re-fetch does not mark the item as changed (download\_changed stays false); download\_changed reflects the remote resource only. Omit the key to use the default; a blank string disables it. Note that a recipe Input of null resolves to a blank string during variable substitution, and so disables it.
+    - **default:** True
 
 ## Output Variables
 
@@ -58,8 +62,20 @@ Introduced in AutoPkg version 2.4.1.
     - **description:** last-modified header for the downloaded item.
 - **etag:**
     - **description:** etag header for the downloaded item.
+- **download\_url:**
+    - **description:** The final URL the file was downloaded from (after redirects).
 - **download\_changed:**
     - **description:** Boolean indicating if the download has changed since the last time it was downloaded.
+- **download\_info:**
+    - **description:** Info from previous or current download.
+- **file\_size:**
+    - **description:** Size of the downloaded file in bytes.
+- **file\_sha1:**
+    - **description:** SHA-1 hash of the downloaded file.
+- **file\_sha256:**
+    - **description:** SHA-256 hash of the downloaded file.
+- **file\_md5:**
+    - **description:** MD5 hash of the downloaded file.
 - **url\_downloader\_summary\_result:**
     - **description:** Description of interesting results.
 

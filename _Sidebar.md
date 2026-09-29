@@ -43,8 +43,6 @@
     * [[AppPkgCreator|Processor-AppPkgCreator]]
     * [[CodeSignatureVerifier|Processor-CodeSignatureVerifier]]
     * [[Copier|Processor-Copier]]
-    * [[CURLDownloader|Processor-CURLDownloader]]
-    * [[CURLTextSearcher|Processor-CURLTextSearcher]]
     * [[DeprecationWarning|Processor-DeprecationWarning]]
     * [[DmgCreator|Processor-DmgCreator]]
     * [[DmgMounter|Processor-DmgMounter]]
